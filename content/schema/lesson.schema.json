@@ -1,0 +1,667 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fuxi-yuxi.invalid/schema/lesson.schema.json",
+  "title": "fuxi-yuxi lesson document",
+  "description": "Contract between the content session's markdown, the T3 converter and the app for one lesson JSON file under content/lessons/. Help fields the learner must not see before a recall attempt (pinyin, glosses, translations, explanations) are marked with \"x-help\": true and are hidden by default by the UI (PRD §11.1). Rules JSON Schema cannot express — unique ids, audioRef files declared in audio[], and page range start <= end — are enforced by scripts/validate-lessons.mjs; see scripts/README.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "number",
+    "title",
+    "pinyin",
+    "book",
+    "volume",
+    "edition",
+    "sourcePages",
+    "cardRules",
+    "audio",
+    "sections",
+    "vocab",
+    "sentences",
+    "exercises"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/id",
+      "description": "Stable lesson id, e.g. lesson-17."
+    },
+    "number": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Lesson number as printed in the book, e.g. 17."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Lesson title in hanzi, e.g. 第十七课 他在做什么呢."
+    },
+    "pinyin": {
+      "type": "string",
+      "minLength": 1,
+      "x-help": true,
+      "description": "HELP FIELD (x-help): pinyin of the lesson title; hidden by default."
+    },
+    "book": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Book title as printed, e.g. 汉语教程（第3版）/ Chinese Course."
+    },
+    "volume": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Volume within the book, e.g. 第一册 下 / Book 1B."
+    },
+    "edition": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Edition as printed, e.g. 第3版 / 3rd edition."
+    },
+    "sourcePages": {
+      "$ref": "#/$defs/sourcePages",
+      "description": "Inclusive page range of the whole lesson in the scanned PDF and in the printed book."
+    },
+    "cardRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version"],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Card generation rule version (PRD §10.3). Deterministic card ids depend on it."
+        }
+      },
+      "description": "Card generation rule version that generates review cards from this lesson."
+    },
+    "audio": {
+      "type": "array",
+      "description": "Audio tracks for the lesson. Sources are public Google Drive file ids mirrored at build time into public/audio/ (D5); nothing is fetched from Drive at runtime. May be empty; every non-null audioRef must name a file declared here.",
+      "items": {
+        "$ref": "#/$defs/audioEntry"
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Ordered lesson sections as printed (text, vocabulary, notes, grammar, phonetics, reading, exercise, characters).",
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    },
+    "text": {
+      "type": "array",
+      "description": "课文 reading text lines in printed order, with optional speaker, pinyin, Spanish translation and audio reference.",
+      "items": {
+        "$ref": "#/$defs/textLine"
+      }
+    },
+    "vocab": {
+      "type": "array",
+      "description": "Vocabulary items from the 生词 list (one source record per printed entry).",
+      "items": {
+        "$ref": "#/$defs/vocabItem"
+      }
+    },
+    "sentences": {
+      "type": "array",
+      "description": "Example or practice sentences with optional tokens; used as review card and cloze card sources.",
+      "items": {
+        "$ref": "#/$defs/sentence"
+      }
+    },
+    "languagePoints": {
+      "type": "array",
+      "description": "注释 / 语法 / 语音 language points with their examples.",
+      "items": {
+        "$ref": "#/$defs/languagePoint"
+      }
+    },
+    "exercises": {
+      "type": "array",
+      "description": "Book exercises; each exercise carries an instruction and checkable items.",
+      "items": {
+        "$ref": "#/$defs/exercise"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "description": "Identifier using letters, digits, dots, underscores or hyphens; lowercase kebab-case is recommended. Ids must be unique across the whole lesson (enforced by scripts/validate-lessons.mjs)."
+    },
+    "pageRange": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        }
+      ],
+      "description": "Inclusive [start, end] page range; start <= end is enforced by scripts/validate-lessons.mjs because JSON Schema cannot compare the two numbers."
+    },
+    "sourcePages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pdf", "book"],
+      "properties": {
+        "pdf": {
+          "$ref": "#/$defs/pageRange",
+          "description": "PDF page range as counted in the scanned file."
+        },
+        "book": {
+          "$ref": "#/$defs/pageRange",
+          "description": "Printed book page range."
+        }
+      }
+    },
+    "audioFile": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._-]*/)*[A-Za-z0-9][A-Za-z0-9._-]*\\.mp3$",
+      "description": "Relative mp3 path/name under public/audio/, e.g. 17-1.mp3; no leading slash, no parent traversal, no fragment."
+    },
+    "audioRef": {
+      "type": ["string", "null"],
+      "pattern": "^(?:[A-Za-z0-9][A-Za-z0-9._-]*/)*[A-Za-z0-9][A-Za-z0-9._-]*\\.mp3(?:#t=\\d+(?:\\.\\d+)?)?$",
+      "description": "Reference to a declared audio[].file, optionally with a #t=<seconds> fragment (e.g. 17-1.mp3 or 17-1.mp3#t=12.4); null renders a visible missing-audio marker and is counted by the validator. The file part must be declared in audio[] (enforced by scripts/validate-lessons.mjs)."
+    },
+    "audioEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["driveId", "file", "sections"],
+      "properties": {
+        "driveId": {
+          "type": "string",
+          "minLength": 5,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "description": "Google Drive file id of the source mp3 in the public folder (D5)."
+        },
+        "file": {
+          "$ref": "#/$defs/audioFile",
+          "description": "Local file name/path that the build mirrors from Drive into public/audio/."
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Section ids or labels covered by this audio track, e.g. [\"text-1\"] or [\"vocab\"]."
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "Section id, referenced by audio[].sections and itemIds."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "text",
+            "vocabulary",
+            "grammar",
+            "notes",
+            "phonetics",
+            "reading",
+            "exercise",
+            "characters"
+          ],
+          "description": "Printed section kind. Extend this list deliberately if the book introduces a new kind."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Printed section title in hanzi, e.g. 生词 or （一）他在做什么呢."
+        },
+        "titlePinyin": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): pinyin of the section title; hidden by default."
+        },
+        "sourcePages": {
+          "$ref": "#/$defs/sourcePages",
+          "description": "Inclusive page range of this section in the PDF and the book."
+        },
+        "itemIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "Ids of the text/vocab/sentence/language-point/exercise records belonging to this section."
+        }
+      }
+    },
+    "token": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["surface"],
+      "properties": {
+        "surface": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Surface hanzi of the token as printed."
+        },
+        "pinyin": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): token pinyin; hidden by default."
+        },
+        "gloss": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): token gloss; hidden by default."
+        },
+        "vocabId": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "description": "Id of the vocab item this token instantiates, or null. Sentences reference vocabulary items through these ids for cloze generation (PRD §10.3)."
+        },
+        "cedictId": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "description": "Optional CC-CEDICT entry string; null or absent while no CEDICT dump is available."
+        }
+      }
+    },
+    "sentence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "hanzi"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "hanzi": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Sentence in hanzi; this is the prompt, never a help field."
+        },
+        "pinyin": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): sentence pinyin; hidden by default."
+        },
+        "spanish": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): Spanish translation; hidden by default (English help is a later language setting)."
+        },
+        "audioRef": {
+          "$ref": "#/$defs/audioRef",
+          "description": "Optional audio reference; null when no audio covers this sentence."
+        },
+        "sourcePage": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Book page of the sentence, when known (PRD §10.2 traceability)."
+        },
+        "tokens": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/token"
+          },
+          "description": "Optional tokenization in printed order; required for cloze generation from a sentence."
+        }
+      }
+    },
+    "textLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "hanzi"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["title", "narration", "dialogue", "paragraph"],
+          "description": "Line kind in the printed 课文 (stage direction, title or dialogue line)."
+        },
+        "speaker": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Speaker label in hanzi as printed, e.g. 玛丽 or 爱德华."
+        },
+        "speakerPinyin": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): pinyin of the speaker label; hidden by default."
+        },
+        "hanzi": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Line text in hanzi."
+        },
+        "pinyin": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): line pinyin; hidden by default."
+        },
+        "spanish": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): Spanish translation; hidden by default."
+        },
+        "audioRef": {
+          "$ref": "#/$defs/audioRef"
+        },
+        "sourcePage": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tokens": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/token"
+          },
+          "description": "Optional tokenization of the line in printed order."
+        }
+      }
+    },
+    "vocabItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "hanzi", "pinyin", "pos", "english", "spanish", "audioRef"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "hanzi": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Word in hanzi; the recognition card prompt, never a help field."
+        },
+        "pinyin": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): pinyin; hidden by default."
+        },
+        "pos": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): part of speech as printed (e.g. 副 adv.); hidden by default."
+        },
+        "english": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): English gloss / CC-CEDICT-style meaning; hidden by default."
+        },
+        "spanish": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): Spanish learner-facing gloss; hidden by default."
+        },
+        "gloss": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): optional extra English gloss or usage note; hidden by default."
+        },
+        "audioRef": {
+          "$ref": "#/$defs/audioRef",
+          "description": "Audio reference for the word, usually the file-level 生词 track (e.g. 17-3.mp3) when no per-word timestamp is printed; null when no audio exists."
+        },
+        "cedictId": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "description": "Optional CC-CEDICT entry string; null or absent while no CEDICT dump is available to verify it."
+        },
+        "sourcePage": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Book page of the item when known; otherwise the section sourcePages covers it."
+        },
+        "hskLevel": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 9,
+          "description": "Optional HSK level; null when unknown."
+        }
+      }
+    },
+    "languagePoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "title"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["notes", "grammar", "phonetics"],
+          "description": "Printed language-point part: 注释 notes, 语法 grammar or 语音 phonetics."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Pattern or topic heading in hanzi, e.g. 动作的进行：在 / 正在 / 正 + 动词 + 宾语（+ 呢）."
+        },
+        "pinyin": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): pinyin of the heading; hidden by default."
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): Spanish explanation of the point; hidden by default."
+        },
+        "sourcePage": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/example"
+          },
+          "description": "Example sentences from the book, in printed order."
+        }
+      }
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hanzi"],
+      "properties": {
+        "hanzi": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pinyin": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): example pinyin; hidden by default."
+        },
+        "spanish": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): Spanish translation; hidden by default."
+        }
+      }
+    },
+    "instruction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zh", "en"],
+      "properties": {
+        "zh": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Printed Chinese instruction as shown to the learner."
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "description": "English instruction text."
+        }
+      }
+    },
+    "exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "section", "instruction", "type", "items"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Printed exercise section this exercise belongs to, e.g. \"3 组句 Make sentences\" or a sections[].id."
+        },
+        "instruction": {
+          "$ref": "#/$defs/instruction"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["sentence-build", "cloze", "typed-fill", "checklist"],
+          "description": "Exercise type. M1 needs sentence-build and cloze; typed-fill and checklist cover book drills that are typed or self-checked. Extend this enum deliberately when a new checking rule is implemented."
+        },
+        "sourcePage": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Book page of the exercise section."
+        },
+        "vocabIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "Optional vocab items exercised here (used for cloze/recognition card generation)."
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/exerciseItem"
+          },
+          "description": "Checkable exercise items in printed order."
+        }
+      },
+      "if": {
+        "properties": {
+          "type": {
+            "const": "sentence-build"
+          }
+        },
+        "required": ["type"]
+      },
+      "then": {
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "required": ["tokens"],
+              "properties": {
+                "tokens": {
+                  "type": "array",
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "exerciseItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "prompt", "answer", "accepted", "spotCheck"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Printed prompt as shown to the learner: the printed token line for sentence-build, or the sentence with a blank for cloze."
+        },
+        "tokens": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Printed token list in printed order. Required for sentence-build items."
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One canonical answer in hanzi. Always accepted."
+        },
+        "accepted": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "All other accepted forms (including normalized forms such as punctuation-stripped variants). Must not be empty; anything not equal to answer or listed here is rejected (PRD §10.2)."
+        },
+        "answerPinyin": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): pinyin of the answer; hidden until help is requested or after the attempt."
+        },
+        "answerSpanish": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): Spanish translation of the answer; hidden until help is requested or after the attempt."
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "x-help": true,
+          "description": "HELP FIELD (x-help): optional trap/grammar explanation; hidden until after the attempt."
+        },
+        "spotCheck": {
+          "enum": [true, false, "verified", "unverified", "pending"],
+          "description": "D8 human spot-check status: true/\"verified\" = checked against the scan, false/\"unverified\" = not yet checked, \"pending\" = awaiting check. Per-item."
+        },
+        "sourcePage": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Book page of the item when it differs from the exercise sourcePage."
+        }
+      }
+    }
+  }
+}

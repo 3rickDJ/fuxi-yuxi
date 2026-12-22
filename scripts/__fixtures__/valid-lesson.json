@@ -1,0 +1,328 @@
+{
+  "id": "lesson-17",
+  "number": 17,
+  "title": "第十七课 他在做什么呢",
+  "pinyin": "Dì shíqī kè Tā zài zuò shénme ne",
+  "book": "汉语教程（第3版）/ Chinese Course (3rd ed.)",
+  "volume": "第一册 下 / Book 1B",
+  "edition": "第3版 / 3rd edition",
+  "sourcePages": {
+    "pdf": [
+      32,
+      45
+    ],
+    "book": [
+      14,
+      27
+    ]
+  },
+  "cardRules": {
+    "version": 1
+  },
+  "audio": [
+    {
+      "driveId": "fixture-drive-17-1",
+      "file": "17-1.mp3",
+      "sections": [
+        "text-1"
+      ]
+    },
+    {
+      "driveId": "fixture-drive-17-2",
+      "file": "17-2.mp3",
+      "sections": [
+        "text-2"
+      ]
+    },
+    {
+      "driveId": "fixture-drive-17-3",
+      "file": "17-3.mp3",
+      "sections": [
+        "vocab"
+      ]
+    },
+    {
+      "driveId": "fixture-drive-17-4",
+      "file": "17-4.mp3",
+      "sections": [
+        "phonetics"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "text-1",
+      "kind": "text",
+      "title": "（一）他在做什么呢",
+      "titlePinyin": "Tā zài zuò shénme ne",
+      "sourcePages": {
+        "pdf": [
+          32,
+          33
+        ],
+        "book": [
+          14,
+          15
+        ]
+      },
+      "itemIds": [
+        "text-17-1-01",
+        "text-17-1-02"
+      ]
+    },
+    {
+      "id": "text-2",
+      "kind": "text",
+      "title": "（二）谁教你们语法",
+      "sourcePages": {
+        "pdf": [
+          33,
+          34
+        ],
+        "book": [
+          15,
+          16
+        ]
+      }
+    },
+    {
+      "id": "vocab",
+      "kind": "vocabulary",
+      "title": "生词",
+      "sourcePages": {
+        "pdf": [
+          34,
+          35
+        ],
+        "book": [
+          16,
+          17
+        ]
+      },
+      "itemIds": [
+        "vocab-17-01",
+        "vocab-17-02"
+      ]
+    },
+    {
+      "id": "phonetics",
+      "kind": "phonetics",
+      "title": "语音",
+      "sourcePages": {
+        "pdf": [
+          38,
+          39
+        ],
+        "book": [
+          20,
+          21
+        ]
+      },
+      "itemIds": [
+        "sent-17-01"
+      ]
+    },
+    {
+      "id": "exercise-3",
+      "kind": "exercise",
+      "title": "3 组句 Make sentences",
+      "sourcePages": {
+        "pdf": [
+          41,
+          41
+        ],
+        "book": [
+          23,
+          23
+        ]
+      }
+    }
+  ],
+  "text": [
+    {
+      "id": "text-17-1-01",
+      "kind": "dialogue",
+      "speaker": "玛丽",
+      "hanzi": "麦克在宿舍吗？",
+      "pinyin": "Màikè zài sùshè ma?",
+      "spanish": "¿Mike está en el dormitorio?",
+      "audioRef": "17-1.mp3",
+      "sourcePage": 14
+    },
+    {
+      "id": "text-17-1-02",
+      "kind": "narration",
+      "hanzi": "（玛丽去找麦克，她问麦克的同屋爱德华，麦克在不在宿舍……）",
+      "pinyin": "Mǎlì qù zhǎo Màikè……",
+      "spanish": "María va a buscar a Mike…",
+      "audioRef": "17-1.mp3",
+      "sourcePage": 14
+    }
+  ],
+  "vocab": [
+    {
+      "id": "vocab-17-01",
+      "hanzi": "正在",
+      "pinyin": "zhèngzài",
+      "pos": "副 adv.",
+      "english": "/in the process of; in the course of/",
+      "spanish": "estar en medio de, estar + gerundio",
+      "audioRef": "17-3.mp3",
+      "cedictId": null,
+      "sourcePage": 16,
+      "hskLevel": null
+    },
+    {
+      "id": "vocab-17-02",
+      "hanzi": "音乐",
+      "pinyin": "yīnyuè",
+      "pos": "名 n.",
+      "english": "/music/",
+      "gloss": "music",
+      "spanish": "música",
+      "audioRef": "17-3.mp3",
+      "cedictId": "音乐 音乐 [yin1 yue4] /music/",
+      "sourcePage": 16,
+      "hskLevel": 1
+    }
+  ],
+  "sentences": [
+    {
+      "id": "sent-17-01",
+      "hanzi": "他正在听音乐呢。",
+      "pinyin": "Tā zhèngzài tīng yīnyuè ne.",
+      "spanish": "Él está escuchando música.",
+      "audioRef": "17-1.mp3",
+      "sourcePage": 14,
+      "tokens": [
+        {
+          "surface": "他",
+          "pinyin": "tā",
+          "gloss": "he",
+          "vocabId": null
+        },
+        {
+          "surface": "正在",
+          "pinyin": "zhèngzài",
+          "gloss": "in the process of",
+          "vocabId": "vocab-17-01"
+        },
+        {
+          "surface": "听",
+          "pinyin": "tīng",
+          "gloss": "to listen",
+          "vocabId": null
+        },
+        {
+          "surface": "音乐",
+          "pinyin": "yīnyuè",
+          "gloss": "music",
+          "vocabId": "vocab-17-02"
+        },
+        {
+          "surface": "呢",
+          "pinyin": "ne",
+          "gloss": "(question particle)",
+          "vocabId": null
+        }
+      ]
+    }
+  ],
+  "languagePoints": [
+    {
+      "id": "grammar-17-03",
+      "kind": "grammar",
+      "title": "动作的进行：在 / 正在 / 正 + 动词 + 宾语（+ 呢）",
+      "pinyin": "Dòngzuò de jìnxíng",
+      "explanation": "Anteponiendo 在, 正在 o 正 al verbo se marca que la acción está en curso.",
+      "sourcePage": 18,
+      "examples": [
+        {
+          "hanzi": "你在做什么呢？",
+          "pinyin": "Nǐ zài zuò shénme ne?",
+          "spanish": "¿Qué estás haciendo?"
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-17-3",
+      "section": "3 组句 Make sentences",
+      "instruction": {
+        "zh": "把下列词语组成句子",
+        "en": "Arrange the words to make a sentence"
+      },
+      "type": "sentence-build",
+      "sourcePage": 23,
+      "vocabIds": [
+        "vocab-17-01"
+      ],
+      "items": [
+        {
+          "id": "ex-17-3-item-1",
+          "prompt": "教　阅读　林老师　和　我们　听力",
+          "tokens": [
+            "教",
+            "阅读",
+            "林老师",
+            "和",
+            "我们",
+            "听力"
+          ],
+          "answer": "林老师教我们阅读和听力。",
+          "accepted": [
+            "林老师教我们阅读和听力",
+            "林老师教我们阅读和听力。"
+          ],
+          "answerPinyin": "Lín lǎoshī jiāo wǒmen yuèdú hé tīnglì.",
+          "answerSpanish": "La profesora Lin nos enseña lectura y comprensión auditiva.",
+          "explanation": "双宾语句；「和」连接并列的两个直接宾语，放在「我们」之后。",
+          "spotCheck": true,
+          "sourcePage": 23
+        },
+        {
+          "id": "ex-17-3-item-5",
+          "prompt": "我　中文　图书馆　一本　借　书",
+          "tokens": [
+            "我",
+            "中文",
+            "图书馆",
+            "一本",
+            "借",
+            "书"
+          ],
+          "answer": "我在图书馆借一本中文书。",
+          "accepted": [
+            "我在图书馆借一本中文书"
+          ],
+          "explanation": "书上印的词表缺「在」，按本课语法补出。",
+          "spotCheck": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "ex-17-1-cloze",
+      "section": "1 语音 Phonetics",
+      "instruction": {
+        "zh": "选词填空",
+        "en": "Fill in the blank"
+      },
+      "type": "cloze",
+      "sourcePage": 21,
+      "items": [
+        {
+          "id": "ex-17-1-cloze-item-1",
+          "prompt": "他 ____ 听音乐呢。",
+          "answer": "正在",
+          "accepted": [
+            "正在",
+            "正"
+          ],
+          "explanation": "在/正在/正 + 动词 + 宾语（+ 呢）",
+          "spotCheck": false
+        }
+      ]
+    }
+  ]
+}

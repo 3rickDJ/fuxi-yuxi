@@ -1,0 +1,32 @@
+{
+  "id": "lesson-min",
+  "number": 1,
+  "title": "第一课",
+  "pinyin": "Dì yī kè",
+  "book": "Test Book",
+  "volume": "1",
+  "edition": "1st",
+  "sourcePages": {
+    "pdf": [
+      45,
+      32
+    ],
+    "book": [
+      14,
+      27
+    ]
+  },
+  "cardRules": {
+    "version": 1
+  },
+  "audio": [],
+  "sections": [
+    {
+      "id": "vocab",
+      "kind": "vocabulary"
+    }
+  ],
+  "vocab": [],
+  "sentences": [],
+  "exercises": []
+}

@@ -1,0 +1,51 @@
+{
+  "id": "lesson-min",
+  "number": 1,
+  "title": "第一课",
+  "pinyin": "Dì yī kè",
+  "book": "Test Book",
+  "volume": "1",
+  "edition": "1st",
+  "sourcePages": {
+    "pdf": [
+      1,
+      2
+    ],
+    "book": [
+      1,
+      2
+    ]
+  },
+  "cardRules": {
+    "version": 1
+  },
+  "audio": [],
+  "sections": [
+    {
+      "id": "vocab",
+      "kind": "vocabulary"
+    }
+  ],
+  "vocab": [],
+  "sentences": [],
+  "exercises": [
+    {
+      "id": "ex-min-1",
+      "section": "1 练习",
+      "instruction": {
+        "zh": "选词填空",
+        "en": "Fill in the blank"
+      },
+      "type": "cloze",
+      "items": [
+        {
+          "id": "ex-min-1-item-1",
+          "prompt": "他 ____ 听音乐呢。",
+          "answer": "正在",
+          "accepted": [],
+          "spotCheck": true
+        }
+      ]
+    }
+  ]
+}

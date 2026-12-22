@@ -1,0 +1,42 @@
+{
+  "id": "lesson-min",
+  "number": 1,
+  "title": "第一课",
+  "pinyin": "Dì yī kè",
+  "book": "Test Book",
+  "volume": "1",
+  "edition": "1st",
+  "sourcePages": {
+    "pdf": [
+      1,
+      2
+    ],
+    "book": [
+      1,
+      2
+    ]
+  },
+  "cardRules": {
+    "version": 1
+  },
+  "audio": [],
+  "sections": [
+    {
+      "id": "vocab",
+      "kind": "vocabulary"
+    }
+  ],
+  "vocab": [
+    {
+      "id": "vocab-min-1",
+      "hanzi": "你好",
+      "pinyin": "nǐ hǎo",
+      "pos": "interj.",
+      "english": "/hello/",
+      "spanish": "hola",
+      "audioRef": "17-1.mp3#t=abc"
+    }
+  ],
+  "sentences": [],
+  "exercises": []
+}
