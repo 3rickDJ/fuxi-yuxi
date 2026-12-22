@@ -1,0 +1,169 @@
+{
+  "source": {
+    "kind": "google-drive-public-folder",
+    "folderId": "1OtnqKG1rO96JR0HSqzL6uZpsMIoJDjhi",
+    "downloadUrlTemplate": "https://drive.google.com/uc?export=download&id={id}"
+  },
+  "files": [
+    {
+      "file": "00 汉语教程 第三版 第一册 下.mp3",
+      "driveId": "1bSPtt9bQG8j947mPYUSqhrS1Q0_9e1rX"
+    },
+    {
+      "file": "16-1.mp3",
+      "driveId": "1zOSr-jlpqVYcTRygd35mhuZrPfsZjiSp"
+    },
+    {
+      "file": "16-2.mp3",
+      "driveId": "1iixOHh1rWDROTYl6goCtxbQnkrc2fcI3"
+    },
+    {
+      "file": "16-3.mp3",
+      "driveId": "13K98x0bRoeFGFU3cc-KMzihvfEh69hkX"
+    },
+    {
+      "file": "16-4.mp3",
+      "driveId": "1R9amdhsk6Bww_cVaM1KvbIn3qPvwJX-d"
+    },
+    {
+      "file": "17-1.mp3",
+      "driveId": "1mVaZG4YFnvdzCebCnla7gR8Ncs9brAGE"
+    },
+    {
+      "file": "17-2.mp3",
+      "driveId": "13pv8QgOuIuqE8GTAij2e9cg_ewKmmlcq"
+    },
+    {
+      "file": "17-3.mp3",
+      "driveId": "1dsSEeNz8wUX_Y8pO0ijt2vq3Ej89yZAG"
+    },
+    {
+      "file": "17-4.mp3",
+      "driveId": "1vU0-ChLe8gGPNklk-N1gIwfW5f-n7iKd"
+    },
+    {
+      "file": "18-1.mp3",
+      "driveId": "10q1ZKz2-vNGfY77zUE2SXVHNXzyU90LB"
+    },
+    {
+      "file": "18-2.mp3",
+      "driveId": "1O047xphhTo9JJADJ50xGoR7uszfronW6"
+    },
+    {
+      "file": "18-3.mp3",
+      "driveId": "1hg694Og2ixJ4Dqa7FZpAtv6wG7LgUfuj"
+    },
+    {
+      "file": "18-4.mp3",
+      "driveId": "1qSqCu4p1Huzoep_3xf2gtYLjCgocHcb7"
+    },
+    {
+      "file": "19-1.mp3",
+      "driveId": "1apQwYQSkdQso9ObGhS9fSg1VK8HOMO39"
+    },
+    {
+      "file": "19-2.mp3",
+      "driveId": "1uWgcYatWUBarDwst-V2aUlfWJU5A4pGp"
+    },
+    {
+      "file": "19-3.mp3",
+      "driveId": "1HNa12Rwohw_8DYPUTzcdEthrmbP8rHWT"
+    },
+    {
+      "file": "19-4.mp3",
+      "driveId": "1x2kS9MRP7c73awV31jkIx5fiyoZZMOWq"
+    },
+    {
+      "file": "20-1.mp3",
+      "driveId": "1YDhiahH10LCb5UnIp4zddv2hpXjcbOKk"
+    },
+    {
+      "file": "20-2.mp3",
+      "driveId": "1CG5m39TL_DGR-G1rRrb-d9egFy7TzViH"
+    },
+    {
+      "file": "20-3.mp3",
+      "driveId": "10WAzIOyV_xttwzAJ_doFLWLLeyKEckM9"
+    },
+    {
+      "file": "20-4.mp3",
+      "driveId": "1DWoYPPhYKxRdjkXXVetQZXJxg62nNrn7"
+    },
+    {
+      "file": "21-1.mp3",
+      "driveId": "1G63Inr64znxRTeFtEOTFOPipkGvpRHTW"
+    },
+    {
+      "file": "21-2.mp3",
+      "driveId": "1oi_l2igG_jtZNeqOa86krvEgBZfOQwd-"
+    },
+    {
+      "file": "21-3.mp3",
+      "driveId": "1BvjeQwmPM7cVz6kiy-BdNd5g9vHTWn_q"
+    },
+    {
+      "file": "21-4.mp3",
+      "driveId": "1-aCx24Q8gCk-NBvvRopd1ImeHBZQ6mpT"
+    },
+    {
+      "file": "22-1.mp3",
+      "driveId": "1ionUOpEKv2Y4Ift8Hutt0o1zswtGJ1bM"
+    },
+    {
+      "file": "22-2.mp3",
+      "driveId": "1blfS9k5L1pf4GcMAjChgetj3UUKw1-3m"
+    },
+    {
+      "file": "22-3.mp3",
+      "driveId": "1VxIjd326ghEnIFU4_JLCCVIop60KMQl-"
+    },
+    {
+      "file": "23-1.mp3",
+      "driveId": "19FJ8g3zD1pniQuR_qd50dmEfe0kKQ8Da"
+    },
+    {
+      "file": "23-2.mp3",
+      "driveId": "163wyZ_9PbdBmQTqZcurJQ1P3sPYDzuKY"
+    },
+    {
+      "file": "23-3.mp3",
+      "driveId": "12KAqHlMLBjZ45tM52AjDeG8DVPy9onVp"
+    },
+    {
+      "file": "23-4.mp3",
+      "driveId": "116YV8cdPpN7D5BrYSWYHs0B16_d6CwKF"
+    },
+    {
+      "file": "24-1.mp3",
+      "driveId": "1fQ-A6aD7nucxhtHhcs12CRR8epkA2Umb"
+    },
+    {
+      "file": "24-2.mp3",
+      "driveId": "10oykWuH0gEkQm3Iffy8A_nqxu5q-ZQOx"
+    },
+    {
+      "file": "24-3.mp3",
+      "driveId": "13ZygeAvl8su-fofJtdtZo3l6NxXMJ-25"
+    },
+    {
+      "file": "24-4.mp3",
+      "driveId": "1tJSlrGScOTMq_0RwEidnS0zv54NAikVE"
+    },
+    {
+      "file": "25-1.mp3",
+      "driveId": "1eTP-Bm1D8CfOBMLe_M2oRW-iyZNInBEO"
+    },
+    {
+      "file": "25-2.mp3",
+      "driveId": "1LBVMl8maiTPVsunOXxm4IgbA0n7R-JTF"
+    },
+    {
+      "file": "25-3.mp3",
+      "driveId": "1xKAdsoVv3rQJCajEoDfcMcC7c-edT0AL"
+    },
+    {
+      "file": "25-4.mp3",
+      "driveId": "1fPXLqBEZfqrC-nSrczuay9_vDq4noptp"
+    }
+  ]
+}

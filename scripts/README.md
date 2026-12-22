@@ -33,6 +33,69 @@ empty `accepted`, unknown exercise type, duplicate item id, malformed audio ref,
 audio ref to an undeclared file, reversed page range, unexpected property). Each
 test asserts the exit code and the expected error fragment in the output.
 
+## Audio (public Drive → gitignored `public/audio/`)
+
+Audio mp3s are sourced from a public Google Drive folder as the origin of truth
+(PRD §12 D5). Nothing is fetched from Drive at runtime: a build-time step mirrors
+the referenced files into `apps/web/public/audio/`, which is gitignored by the
+root `.gitignore` — **audio files are never committed**.
+
+```sh
+# 1. list the public Drive folder and write the manifest
+node scripts/resolve-audio.mjs
+
+# 2. mirror the manifest files into apps/web/public/audio/
+node scripts/fetch-audio.mjs
+
+# only Lesson 17, re-downloading existing files, into another directory
+node scripts/fetch-audio.mjs --only 17- --force --dir /tmp/audio-check
+```
+
+`resolve-audio.mjs` reads the unauthenticated listing endpoint
+`https://drive.google.com/embeddedfolderview?id=<FOLDER_ID>#list` (default folder
+`1OtnqKG1rO96JR0HSqzL6uZpsMIoJDjhi`, override with `--folder <id>`, output
+`content/audio/manifest.json`, override with `--out <path>`; `--from <html-file>`
+reads a captured listing instead of the network for offline tests). Each entry is
+parsed from `<div class="flip-entry" id="entry-<FILE_ID>">` plus its
+`<div class="flip-entry-title">NAME</div>`. The manifest is deterministic: files
+sorted by name, no timestamps, stable 2-space JSON, written temp-then-rename. A
+network failure, an empty listing or a truncated listing exits non-zero and
+writes nothing.
+
+Manifest shape (`content/audio/manifest.json`):
+
+```json
+{
+  "source": {
+    "kind": "google-drive-public-folder",
+    "folderId": "1OtnqKG1rO96JR0HSqzL6uZpsMIoJDjhi",
+    "downloadUrlTemplate": "https://drive.google.com/uc?export=download&id={id}"
+  },
+  "files": [{ "file": "17-1.mp3", "driveId": "1mVaZG4YFnvdzCebCnla7gR8Ncs9brAGE" }]
+}
+```
+
+`fetch-audio.mjs` downloads each entry from
+`https://drive.google.com/uc?export=download&id=<DRIVE_ID>` (or the manifest's
+`downloadUrlTemplate`), skips files that already exist and validate, writes temp
+files then renames them, and checks that every file is larger than 1024 bytes and
+starts with an ID3 tag or an MPEG frame sync. A failing file is reported by name
+with its reason and its temp file removed; the run continues and exits non-zero
+at the end. Flags: `--only <prefix>`, `--force`, `--dir <path>` (default
+`apps/web/public/audio`; inside the repository only that gitignored directory is
+accepted) and `--manifest <path>`.
+
+Run the audio tests:
+
+```sh
+node --test scripts/audio.test.mjs
+```
+
+They use the real captured listing `scripts/__fixtures__/embeddedfolderview-mp3.html`
+(plus `-empty.html` and `-truncated.html`) to pin the four Lesson 17 Drive ids and
+manifest determinism, and exercise the magic check and the fetch CLI offline via a
+`file://` download template.
+
 ## The schema is the contract
 
 `content/schema/lesson.schema.json` (JSON Schema draft 2020-12) is the contract
