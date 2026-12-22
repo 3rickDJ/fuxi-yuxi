@@ -1,0 +1,20 @@
+{
+  "name": "fuxi-yuxi-web",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@vite-pwa/astro": "^1.2.0",
+    "astro": "^5.18.2",
+    "ts-fsrs": "^6.0.1"
+  }
+}

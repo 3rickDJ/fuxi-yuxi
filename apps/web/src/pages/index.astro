@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { placeholderLesson } from '../data/placeholder-lesson';
+---
+
+<BaseLayout title="复习预习">
+  <h1>复习预习</h1>
+  <p class="muted">每天十五分钟，复习和预习汉语课程。</p>
+
+  <h2>课程</h2>
+  <a class="lesson-link" href="/review/">
+    <strong>{placeholderLesson.title.hanzi}</strong>
+    <span class="muted"> · 词汇 {placeholderLesson.vocab.length} · 句子 {placeholderLesson.sentences.length}</span>
+    <p class="muted" style="margin: 0.5rem 0 0;">开始复习 →</p>
+  </a>
+</BaseLayout>

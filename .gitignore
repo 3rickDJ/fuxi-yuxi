@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Mirrored lesson audio (fetched at build time, never committed)
+apps/web/public/audio/
+
+# Local environment files
+.env
+.env.*
+!.env.example

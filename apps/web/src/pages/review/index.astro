@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { placeholderLesson } from '../../data/placeholder-lesson';
+
+const vocab = placeholderLesson.vocab[0];
+---
+
+<BaseLayout title="复习 · 复习预习">
+  <a class="back-link" href="/">← 返回</a>
+  <p class="muted">认读卡片</p>
+
+  <section class="card" aria-labelledby="card-hanzi">
+    <h1 id="card-hanzi" class="hanzi">{vocab?.hanzi}</h1>
+    <button
+      id="help-toggle"
+      class="primary"
+      type="button"
+      aria-expanded="false"
+      aria-controls="help-panel"
+    >
+      显示帮助
+    </button>
+    <div id="help-panel" class="help" hidden>
+      <p><span class="muted">拼音</span> <span id="help-pinyin"></span></p>
+      <p><span class="muted">English</span> <span id="help-english"></span></p>
+      <p><span class="muted">Español</span> <span id="help-spanish"></span></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { placeholderLesson } from '../../data/placeholder-lesson';
+
+  // T1 static reveal only: hover-hold, press-and-hold, settings and grading
+  // gates are implemented in T5.
+  function setupHelpToggle() {
+    const toggle = document.getElementById('help-toggle');
+    const panel = document.getElementById('help-panel');
+    const vocab = placeholderLesson.vocab[0];
+    if (!toggle || !panel || !vocab) return;
+    if (toggle.dataset.ready === 'true') return;
+    toggle.dataset.ready = 'true';
+
+    const pinyin = document.getElementById('help-pinyin');
+    const english = document.getElementById('help-english');
+    const spanish = document.getElementById('help-spanish');
+
+    toggle.addEventListener('click', () => {
+      const show = panel.hasAttribute('hidden');
+      if (show) {
+        if (pinyin) pinyin.textContent = vocab.pinyin;
+        if (english) english.textContent = vocab.english;
+        if (spanish) spanish.textContent = vocab.spanish;
+        panel.removeAttribute('hidden');
+      } else {
+        panel.setAttribute('hidden', '');
+      }
+      toggle.setAttribute('aria-expanded', String(show));
+      toggle.textContent = show ? '隐藏帮助' : '显示帮助';
+    });
+  }
+
+  document.addEventListener('astro:page-load', setupHelpToggle);
+  if (document.readyState !== 'loading') setupHelpToggle();
+</script>
