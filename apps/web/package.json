@@ -7,10 +7,14 @@
     "node": ">=22"
   },
   "scripts": {
+    "predev": "node ../../scripts/sync-lessons.mjs",
     "dev": "astro dev",
+    "prebuild": "node ../../scripts/sync-lessons.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "pretest": "node ../../scripts/sync-lessons.mjs",
+    "test": "node --test src/lib/*.test.ts"
   },
   "dependencies": {
     "@vite-pwa/astro": "^1.2.0",

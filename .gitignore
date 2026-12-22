@@ -5,6 +5,9 @@ node_modules/
 dist/
 .astro/
 
+# Generated lesson copies (synced from content/lessons/ by scripts/sync-lessons.mjs)
+apps/web/src/generated/
+
 # Mirrored lesson audio (fetched at build time, never committed)
 apps/web/public/audio/
 
