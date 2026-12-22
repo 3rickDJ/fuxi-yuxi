@@ -160,3 +160,149 @@ button.primary {
     padding-top: 2.5rem;
   }
 }
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.6rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+}
+
+.summary-item strong {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.review-card {
+  padding: 1.25rem;
+}
+
+.card-meta {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+}
+
+.prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.prompt.hanzi {
+  margin: 0.25rem 0 0.75rem;
+}
+
+.recall-prompt {
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  line-height: 1.35;
+  margin: 0.25rem 0 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.prompt-instruction {
+  font-size: 0.95rem;
+}
+
+.exercise-prompt {
+  margin: 0;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.token-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.token {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  font-size: 1.15rem;
+}
+
+.audio-area {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.audio-button.small {
+  min-height: 2.25rem;
+  min-width: 2.25rem;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+.audio-status {
+  font-size: 0.9rem;
+}
+
+.audio-unavailable {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.help-hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+}
+
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.skip-button {
+  align-self: flex-start;
+}
+
+.grade-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.grade-button {
+  padding: 0.6rem 0.35rem;
+  font-size: 0.95rem;
+}
+
+.grade-button.good {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+button:disabled:hover {
+  border-color: var(--border);
+}
+
+@media (max-width: 24rem) {
+  .grade-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

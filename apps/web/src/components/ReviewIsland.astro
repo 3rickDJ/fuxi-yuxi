@@ -1,0 +1,50 @@
+---
+// One review island: this file renders only the Chinese shell. Card data, help
+// strings and engine modules are imported by the external client module so the
+// pre-rendered HTML never contains pinyin or glosses.
+---
+
+<section class="review-island" id="review-island">
+  <section class="summary" aria-label="今日复习概览">
+    <div class="summary-item">
+      <span class="muted">剩余</span>
+      <strong id="summary-remaining">0</strong>
+    </div>
+    <div class="summary-item">
+      <span class="muted">今日到期</span>
+      <strong id="summary-due-today">0</strong>
+    </div>
+    <div class="summary-item">
+      <span class="muted">已学</span>
+      <strong id="summary-learned">0</strong>
+    </div>
+  </section>
+
+  <p id="review-status" class="muted" role="status"></p>
+
+  <section id="card-panel" class="card review-card" aria-labelledby="card-prompt">
+    <p id="card-meta" class="muted card-meta"></p>
+    <div id="card-prompt" class="prompt" role="heading" aria-level="1"></div>
+    <div id="card-audio" class="audio-area" hidden></div>
+    <p id="help-hint" class="muted help-hint">长按或悬停片刻，或按住 ? 键查看帮助</p>
+    <div id="help-panel" class="help" hidden></div>
+    <div class="card-actions">
+      <button id="skip-button" type="button" class="skip-button">跳过</button>
+      <div class="grade-buttons" role="group" aria-label="评分">
+        <button type="button" class="grade-button" data-grade="again" disabled>重来</button>
+        <button type="button" class="grade-button" data-grade="hard" disabled>困难</button>
+        <button type="button" class="grade-button good" data-grade="good" disabled>良好</button>
+        <button type="button" class="grade-button" data-grade="easy" disabled>容易</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="session-done" class="card" hidden>
+    <h2>今日复习完成</h2>
+    <p class="muted">休息一下吧，明天再来。</p>
+  </section>
+</section>
+
+<script>
+  import '../islands/review';
+</script>

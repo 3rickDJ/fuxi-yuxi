@@ -1,6 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { placeholderLesson } from '../data/placeholder-lesson';
+import lessonData from '../generated/lessons/17-他在做什么呢.json';
+import { generateCards, type LessonInput } from '../lib/cards.ts';
+
+const lesson = lessonData as unknown as LessonInput & { title?: string };
+const cards = generateCards(lesson);
+const lessonTitle = lesson.title ?? lesson.id;
 ---
 
 <BaseLayout title="复习预习">
@@ -9,8 +14,8 @@ import { placeholderLesson } from '../data/placeholder-lesson';
 
   <h2>课程</h2>
   <a class="lesson-link" href="/review/">
-    <strong>{placeholderLesson.title.hanzi}</strong>
-    <span class="muted"> · 词汇 {placeholderLesson.vocab.length} · 句子 {placeholderLesson.sentences.length}</span>
+    <strong>{lessonTitle}</strong>
+    <span class="muted"> · 词汇 {lesson.vocab.length} · 练习 {lesson.exercises.length} · 卡片 {cards.length}</span>
     <p class="muted" style="margin: 0.5rem 0 0;">开始复习 →</p>
   </a>
 </BaseLayout>
