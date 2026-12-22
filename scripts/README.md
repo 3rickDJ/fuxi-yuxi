@@ -96,6 +96,43 @@ They use the real captured listing `scripts/__fixtures__/embeddedfolderview-mp3.
 manifest determinism, and exercise the magic check and the fetch CLI offline via a
 `file://` download template.
 
+## Markdown to JSON
+
+Each lesson Markdown under `content/lessons/` (written to
+`docs/lesson-content-template.md`) is converted to the sibling lesson JSON:
+
+```sh
+# writes content/lessons/17-他在做什么呢.json (same stem)
+node scripts/md-to-lesson-json.mjs content/lessons/17-他在做什么呢.md
+
+# explicit output path, or print JSON to stdout without writing a file
+node scripts/md-to-lesson-json.mjs content/lessons/17-他在做什么呢.md --out /tmp/17.json
+node scripts/md-to-lesson-json.mjs content/lessons/17-他在做什么呢.md --stdout
+```
+
+The converter is zero-dependency Node 24 ESM. It parses the metadata table, 课文 with
+its 拼音 and Spanish translation, the 生词 table, 语言点, 朗读, all 练习 sections with
+their 答案 Answers, and the 待核对 checklist. `audio[]` is filled from
+`content/audio/manifest.json` using the Markdown's audio→section mapping; a
+referenced file missing from the manifest is a hard error. An exercise item whose
+answer or justification marks `unverified` gets `spotCheck: "unverified"`; items
+without that marker get `"verified"`. Before writing, the CLI runs
+`scripts/validate-lessons.mjs` on the produced JSON, so output is always
+validator-clean. An unparseable block, missing required block, empty answer or
+unrecoverable printed token list exits non-zero naming the source line.
+
+Run the converter tests:
+
+```sh
+node --test scripts/md-to-lesson-json.test.mjs
+```
+
+They convert the real Lesson 17 Markdown, assert the vocabulary count, exercise
+answers/accepted lists, the 组句 erratum explanation, the four 17-* audio manifest
+ids/section mapping and `unverified` spot-check markers, and check that the
+malformed fixture `scripts/__fixtures__/malformed-lesson.md` fails loudly naming
+the section and line.
+
 ## The schema is the contract
 
 `content/schema/lesson.schema.json` (JSON Schema draft 2020-12) is the contract

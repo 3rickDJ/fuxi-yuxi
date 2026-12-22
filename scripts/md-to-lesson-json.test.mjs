@@ -1,0 +1,164 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const scriptsDir = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(scriptsDir, '..');
+const converterCli = path.join(scriptsDir, 'md-to-lesson-json.mjs');
+const validatorCli = path.join(scriptsDir, 'validate-lessons.mjs');
+const lessonMd = path.join(repoRoot, 'content', 'lessons', '17-他在做什么呢.md');
+const manifestPath = path.join(repoRoot, 'content', 'audio', 'manifest.json');
+const malformedFixture = path.join(scriptsDir, '__fixtures__', 'malformed-lesson.md');
+
+function output(result) {
+  return (result.stdout ?? '') + (result.stderr ?? '');
+}
+
+function scratch(t) {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'fuxi-md2json-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
+
+function runCli(args) {
+  return spawnSync(process.execPath, [converterCli, ...args], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+  });
+}
+
+function convertRealLesson(t) {
+  const dir = scratch(t);
+  const out = path.join(dir, '17.json');
+  const result = runCli([lessonMd, '--out', out]);
+  assert.equal(result.status, 0, output(result));
+  return { out, json: JSON.parse(readFileSync(out, 'utf8')) };
+}
+
+test('converts the real lesson-17 markdown into a validator-clean lesson JSON', (t) => {
+  const dir = scratch(t);
+  const out = path.join(dir, '17.json');
+  const result = runCli([lessonMd, '--out', out]);
+  assert.equal(result.status, 0, output(result));
+  assert.ok(existsSync(out), 'expected the converted JSON file to exist');
+
+  const validation = spawnSync(process.execPath, [validatorCli, '--file', out], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+  });
+  assert.equal(validation.status, 0, output(validation));
+  assert.match(output(validation), /valid \(0 errors\)/);
+});
+
+test('vocab item count equals the data rows in the 生词 table', (t) => {
+  const { json } = convertRealLesson(t);
+  const md = readFileSync(lessonMd, 'utf8');
+  const start = md.indexOf('## 生词 New words');
+  const end = md.indexOf('\n## ', start + 1);
+  const section = md.slice(start, end);
+  const tableRows = section
+    .split('\n')
+    .filter((line) => /^\|/.test(line.trim()))
+    .map((line) => line.trim().slice(1, -1).split('|').map((cell) => cell.trim()));
+  const dataRows = tableRows.slice(2);
+  assert.equal(dataRows.length, 26);
+  assert.equal(json.vocab.length, dataRows.length);
+});
+
+test('every exercise item has a non-empty answer and accepted list', (t) => {
+  const { json } = convertRealLesson(t);
+  assert.equal(json.exercises.length, 9);
+  for (const exercise of json.exercises) {
+    assert.ok(exercise.items.length > 0, `${exercise.id} has no items`);
+    for (const item of exercise.items) {
+      assert.equal(typeof item.answer, 'string', `${item.id} answer type`);
+      assert.ok(item.answer.trim().length > 0, `${item.id} has an empty answer`);
+      assert.ok(Array.isArray(item.accepted), `${item.id} accepted must be an array`);
+      assert.ok(item.accepted.length > 0, `${item.id} has an empty accepted list`);
+      for (const accepted of item.accepted) {
+        assert.equal(typeof accepted, 'string', `${item.id} accepted entry type`);
+        assert.ok(accepted.trim().length > 0, `${item.id} has an empty accepted entry`);
+      }
+    }
+  }
+});
+
+test('the 组句 item with the printed list missing 在 explains the erratum', (t) => {
+  const { json } = convertRealLesson(t);
+  const exercise = json.exercises.find((entry) => entry.type === 'sentence-build');
+  assert.ok(exercise, 'expected a sentence-build exercise');
+  const item = exercise.items.find((entry) => entry.tokens?.includes('图书馆'));
+  assert.ok(item, 'expected the 图书馆 sentence-build item');
+  assert.ok(!item.tokens.includes('在'), 'printed tokens must stay as printed (without 在)');
+  assert.ok(item.explanation, 'expected an explanation');
+  assert.match(item.explanation, /在/);
+  assert.ok(
+    item.explanation.includes('我在图书馆借一本中文书'),
+    `expected the corrected sentence in explanation, got:\n${item.explanation}`,
+  );
+});
+
+test('audio[] keeps the four 17-* manifest ids and the markdown section mapping', (t) => {
+  const { json } = convertRealLesson(t);
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  const driveIdByFile = new Map(manifest.files.map((entry) => [entry.file, entry.driveId]));
+
+  assert.equal(json.audio.length, 4);
+  const expectedSections = {
+    '17-1.mp3': ['text-1'],
+    '17-2.mp3': ['text-2'],
+    '17-3.mp3': ['vocab'],
+    '17-4.mp3': ['exercise-1'],
+  };
+  for (const [file, sections] of Object.entries(expectedSections)) {
+    const entry = json.audio.find((candidate) => candidate.file === file);
+    assert.ok(entry, `missing audio entry for ${file}`);
+    assert.equal(entry.driveId, driveIdByFile.get(file));
+    assert.deepEqual(entry.sections, sections);
+  }
+});
+
+test('marks unverified exercise items as unverified and keeps verified ones verified', (t) => {
+  const { json } = convertRealLesson(t);
+  const ex1 = json.exercises.find((entry) => entry.id === 'ex-17-1');
+  assert.equal(ex1.items[0].spotCheck, 'unverified');
+  assert.equal(ex1.items[1].spotCheck, 'unverified');
+  const ex3 = json.exercises.find((entry) => entry.id === 'ex-17-3');
+  const item5 = ex3.items.find((entry) => entry.tokens?.includes('图书馆'));
+  assert.equal(item5.spotCheck, 'verified');
+  const ex5 = json.exercises.find((entry) => entry.id === 'ex-17-5');
+  assert.equal(ex5.items[0].spotCheck, 'unverified');
+  assert.equal(ex5.items[1].spotCheck, 'verified');
+});
+
+test('fails loudly on the malformed markdown fixture naming the section and line', (t) => {
+  const dir = scratch(t);
+  const out = path.join(dir, 'malformed.json');
+  const result = runCli([malformedFixture, '--out', out]);
+  assert.notEqual(result.status, 0, output(result));
+  const text = output(result);
+  assert.match(text, /line 331/);
+  assert.match(text, /3 组句 Make sentences/);
+  assert.ok(!existsSync(out), 'should not write output when parsing fails');
+});
+
+test('--stdout prints the converted JSON without writing a sibling file', (t) => {
+  const dir = scratch(t);
+  const copy = path.join(dir, '17-copy.md');
+  writeFileSync(copy, readFileSync(lessonMd, 'utf8'));
+  const result = runCli([copy, '--stdout']);
+  assert.equal(result.status, 0, output(result));
+  const parsed = JSON.parse(result.stdout);
+  assert.equal(parsed.id, 'lesson-17');
+  assert.ok(!existsSync(path.join(dir, '17-copy.json')));
+});
