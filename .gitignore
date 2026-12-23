@@ -15,3 +15,6 @@ apps/web/public/audio/
 .env
 .env.*
 !.env.example
+.vercel
+.vercel/
+.env*
