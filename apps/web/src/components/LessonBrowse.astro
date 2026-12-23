@@ -1,0 +1,61 @@
+---
+import type { BrowseLesson } from '../lib/lesson-browse.ts';
+
+interface Props {
+  lesson: BrowseLesson;
+}
+
+const { lesson } = Astro.props;
+---
+
+<section class="lesson-browse" id="lesson-browse" data-lesson-id={lesson.id}>
+  <p class="muted">
+    生词 {lesson.vocab.length} · 语言点 {lesson.languagePoints.length}
+  </p>
+
+  <section class="browse-section" aria-labelledby="vocab-heading">
+    <h2 id="vocab-heading">生词</h2>
+    <p class="muted browse-hint">
+      悬停或长按片刻，或按住 ? 键查看拼音和释义
+    </p>
+    <ul class="vocab-list">
+      {lesson.vocab.map((item) => (
+        <li class="vocab-item browse-item" data-vocab-id={item.id} tabindex="0">
+          <span class="vocab-hanzi">{item.hanzi}</span>
+          <div class="browse-help" hidden></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="browse-section" aria-labelledby="language-points-heading">
+    <h2 id="language-points-heading">语言点</h2>
+    <p class="muted browse-hint">
+      悬停或长按片刻，或按住 ? 键查看说明
+    </p>
+    <ul class="language-point-list">
+      {lesson.languagePoints.map((point) => (
+        <li
+          class="language-point browse-item"
+          data-language-point-id={point.id}
+          tabindex="0"
+        >
+          <span class="language-point-title">{point.title}</span>
+          <div class="browse-help" hidden></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <nav class="browse-actions" aria-label="学习操作">
+    <a class="lesson-link" href="/review/">
+      <strong>开始复习</strong>
+      <span class="muted"> · 进入复习 →</span>
+    </a>
+    <a class="back-link" href="/lessons/">← 返回课程列表</a>
+  </nav>
+</section>
+
+<script>
+  import '../islands/lesson-browse';
+</script>

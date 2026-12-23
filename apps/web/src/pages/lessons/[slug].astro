@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LessonBrowse from '../../components/LessonBrowse.astro';
+import type { BrowseLesson } from '../../lib/lesson-browse.ts';
+
+export function getStaticPaths() {
+  const lessonModules = import.meta.glob('../../generated/lessons/*.json', {
+    eager: true,
+    import: 'default',
+  });
+  const allLessons = Object.values(lessonModules) as BrowseLesson[];
+  return allLessons.map((lesson) => ({
+    params: { slug: lesson.id },
+    props: { lesson },
+  }));
+}
+
+const { lesson } = Astro.props;
+---
+
+<BaseLayout title={`${lesson.title} · 复习预习`}>
+  <a class="back-link" href="/lessons/">← 返回课程</a>
+  <h1>{lesson.title}</h1>
+  <LessonBrowse lesson={lesson} />
+</BaseLayout>

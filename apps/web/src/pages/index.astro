@@ -12,6 +12,11 @@ const lessonTitle = lesson.title ?? lesson.id;
   <h1>复习预习</h1>
   <p class="muted">每天十五分钟，复习和预习汉语课程。</p>
 
+  <nav class="home-nav" aria-label="导航">
+    <a href="/lessons/">课程浏览</a>
+    <a href="/settings/">设置与进度</a>
+  </nav>
+
   <h2>课程</h2>
   <a class="lesson-link" href="/review/">
     <strong>{lessonTitle}</strong>

@@ -98,3 +98,22 @@ test('save normalizes invalid input before persisting', () => {
   });
   assert.deepEqual(partial, { language: 'es', hoverThresholdMs: 900 });
 });
+
+test('hover thresholds outside the allowed range fall back to the default', () => {
+  assert.deepEqual(
+    parseHelpSettings(JSON.stringify({ language: 'en', hoverThresholdMs: 299 })),
+    { language: 'en', hoverThresholdMs: 1500 },
+  );
+  assert.deepEqual(
+    parseHelpSettings(JSON.stringify({ language: 'en', hoverThresholdMs: 10001 })),
+    { language: 'en', hoverThresholdMs: 1500 },
+  );
+  assert.deepEqual(
+    parseHelpSettings(JSON.stringify({ language: 'en', hoverThresholdMs: 300 })),
+    { language: 'en', hoverThresholdMs: 300 },
+  );
+  assert.deepEqual(
+    parseHelpSettings(JSON.stringify({ language: 'en', hoverThresholdMs: 10000 })),
+    { language: 'en', hoverThresholdMs: 10000 },
+  );
+});

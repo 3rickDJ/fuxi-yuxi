@@ -1,0 +1,48 @@
+---
+import {
+  HOVER_THRESHOLD_MAX_MS,
+  HOVER_THRESHOLD_MIN_MS,
+} from '../lib/settings-form.ts';
+---
+
+<section id="settings-island" class="card settings-panel">
+  <form id="settings-form" class="settings-form" novalidate>
+    <fieldset class="settings-fieldset">
+      <legend>帮助语言</legend>
+      <label class="radio-row">
+        <input type="radio" name="language" value="es" checked />
+        <span>Español（西班牙语）</span>
+      </label>
+      <label class="radio-row">
+        <input type="radio" name="language" value="en" />
+        <span>English（英语）</span>
+      </label>
+    </fieldset>
+
+    <label class="field-label" for="hover-threshold">
+      悬停显示帮助的时间（毫秒）
+    </label>
+    <input
+      id="hover-threshold"
+      class="text-input"
+      name="hoverThresholdMs"
+      type="number"
+      inputmode="numeric"
+      min={HOVER_THRESHOLD_MIN_MS}
+      max={HOVER_THRESHOLD_MAX_MS}
+      step="100"
+      value="1500"
+      aria-describedby="hover-threshold-help"
+    />
+    <p id="hover-threshold-help" class="muted field-help">
+      范围 {HOVER_THRESHOLD_MIN_MS}–{HOVER_THRESHOLD_MAX_MS} 毫秒（默认 1500）。也可以按住 ? 键或长按屏幕查看帮助。
+    </p>
+
+    <button type="submit" class="primary">保存设置</button>
+    <p id="settings-status" class="muted status-line" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<script>
+  import '../islands/settings';
+</script>

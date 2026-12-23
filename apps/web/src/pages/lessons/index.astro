@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { lessonPath, type BrowseLesson } from '../../lib/lesson-browse.ts';
+
+const lessonModules = import.meta.glob('../../generated/lessons/*.json', {
+  eager: true,
+  import: 'default',
+});
+const lessons = (Object.values(lessonModules) as BrowseLesson[]).sort(
+  (a, b) => (a.number ?? 0) - (b.number ?? 0) || a.id.localeCompare(b.id),
+);
+---
+
+<BaseLayout title="课程 · 复习预习">
+  <a class="back-link" href="/">← 返回</a>
+  <h1>课程</h1>
+  <p class="muted">浏览生词和语言点，再进入复习。</p>
+
+  <ul class="lesson-list">
+    {lessons.map((lesson) => (
+      <li class="lesson-list-item">
+        <a class="lesson-link" href={lessonPath(lesson.id)}>
+          <strong>{lesson.title}</strong>
+          <span class="muted">
+            {' '}· 生词 {lesson.vocab.length} · 语言点 {lesson.languagePoints.length}
+          </span>
+        </a>
+        <a class="review-link" href="/review/">去复习 →</a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

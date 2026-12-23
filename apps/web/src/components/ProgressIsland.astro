@@ -1,0 +1,23 @@
+---
+---
+
+<section id="progress-island" class="card settings-panel">
+  <p class="muted">
+    进度只保存在这台设备的浏览器里。导出 JSON 文件备份；换设备或清除浏览器数据后，可以再导入。
+  </p>
+  <div class="button-row">
+    <button id="export-progress" type="button" class="primary">导出进度</button>
+    <button id="import-progress" type="button">导入进度</button>
+  </div>
+  <input
+    id="import-progress-file"
+    type="file"
+    accept="application/json,.json"
+    hidden
+  />
+  <p id="progress-status" class="muted status-line" role="status" aria-live="polite"></p>
+</section>
+
+<script>
+  import '../islands/progress';
+</script>

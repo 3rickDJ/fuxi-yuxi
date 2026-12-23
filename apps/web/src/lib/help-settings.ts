@@ -11,6 +11,8 @@ export interface SettingsStorage {
 }
 
 export const HELP_SETTINGS_KEY = 'fuxi-yuxi:help-settings';
+export const HELP_HOVER_THRESHOLD_MIN_MS = 300;
+export const HELP_HOVER_THRESHOLD_MAX_MS = 10000;
 
 export const DEFAULT_HELP_SETTINGS: Readonly<HelpSettings> = {
   language: 'es',
@@ -22,7 +24,12 @@ function isHelpLanguage(value: unknown): value is HelpLanguage {
 }
 
 function isPositiveFinite(value: unknown): value is number {
-  return typeof value === 'number' && Number.isFinite(value) && value > 0;
+  return (
+    typeof value === 'number' &&
+    Number.isFinite(value) &&
+    value >= HELP_HOVER_THRESHOLD_MIN_MS &&
+    value <= HELP_HOVER_THRESHOLD_MAX_MS
+  );
 }
 
 function normalizeHelpSettings(value: Partial<Record<keyof HelpSettings, unknown>>): HelpSettings {

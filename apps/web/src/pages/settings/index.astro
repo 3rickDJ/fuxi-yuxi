@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SettingsIsland from '../../components/SettingsIsland.astro';
+import ProgressIsland from '../../components/ProgressIsland.astro';
+---
+
+<BaseLayout title="设置 · 复习预习">
+  <a class="back-link" href="/">← 返回</a>
+  <h1>设置</h1>
+  <p class="muted">
+    修改帮助语言和查看帮助前需要悬停的时间。设置保存在本机，下次进入复习时生效。
+  </p>
+
+  <h2>帮助</h2>
+  <SettingsIsland />
+
+  <h2>进度数据</h2>
+  <ProgressIsland />
+</BaseLayout>
