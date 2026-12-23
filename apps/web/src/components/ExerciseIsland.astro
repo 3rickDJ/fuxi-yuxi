@@ -1,0 +1,19 @@
+---
+// Exercise shell only: exercise items and help strings are imported by the
+// external client module so the pre-rendered HTML never contains pinyin or glosses.
+interface Props {
+  lessonId: string;
+}
+
+const { lessonId } = Astro.props;
+---
+
+<section class="exercise-island" id="exercise-island" data-lesson-id={lessonId}>
+  <h2>练习</h2>
+  <p class="muted exercise-hint">组句与填空</p>
+  <div id="exercise-list"></div>
+</section>
+
+<script>
+  import '../islands/exercises';
+</script>

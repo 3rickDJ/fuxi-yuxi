@@ -493,3 +493,126 @@ button:disabled:hover {
 .browse-actions .back-link {
   margin-bottom: 0;
 }
+
+.exercise-island {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.exercise-hint {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.exercise-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.exercise-section h3 {
+  font-size: 1.05rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.exercise-instruction {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.exercise-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.exercise-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.exercise-item-head .exercise-prompt {
+  margin: 0;
+  font-size: 1.15rem;
+  flex: 1 1 auto;
+}
+
+.spot-check {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.sentence-selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.45rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.6rem;
+  background: var(--bg);
+}
+
+.token-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.token-button {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.8rem;
+  font-size: 1.1rem;
+}
+
+.token.selected {
+  border-color: var(--accent);
+}
+
+.exercise-controls {
+  margin: 0;
+}
+
+.exercise-input {
+  width: 100%;
+}
+
+.exercise-item > button.primary {
+  align-self: flex-start;
+}
+
+.exercise-status {
+  margin: 0;
+  min-height: 1.6rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.exercise-status.correct {
+  color: #15803d;
+}
+
+.exercise-status.wrong {
+  color: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  .exercise-status.correct {
+    color: #4ade80;
+  }
+}
+
+.exercise-help p:last-child {
+  margin-bottom: 0;
+}
