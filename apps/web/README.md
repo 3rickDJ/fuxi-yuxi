@@ -15,24 +15,27 @@ Run from `apps/web`:
 
 ## Vercel deployment
 
-- Project root directory: `apps/web`
+- Project root directory: repository root (not `apps/web`)
 - Framework preset: Astro (static output)
-- Build command: `node ../../scripts/fetch-audio.mjs --only 17- --manifest ../../content/audio/manifest.json --dir public/audio && npm run build`
-- Output directory: `dist`
-- Install command: `npm install`
+- Install command: `npm --prefix apps/web ci`
+- Build command: `node scripts/fetch-audio.mjs --only 17- --manifest content/audio/manifest.json --dir apps/web/public/audio && npm --prefix apps/web run build`
+- Output directory: `apps/web/dist`
 
-`vercel.json` records the same settings. Before Astro builds, the build command
-runs `scripts/fetch-audio.mjs` from the repository checkout two levels up. It
-reads `content/audio/manifest.json` and downloads the Lesson 17 audio entries
+Root `vercel.json` records these settings. The Vercel project must be linked
+from the repository root so the upload includes `scripts/`, `content/` and
+`apps/web/`. Before Astro builds, the build command runs
+`scripts/fetch-audio.mjs` from the repository root. It reads
+`content/audio/manifest.json` and downloads the Lesson 17 audio entries
 (`17-1.mp3` through `17-4.mp3`, matched by the `17-` prefix) from the public
 Google Drive folder into `apps/web/public/audio/`. That directory is gitignored
 by the root `.gitignore` — **audio files are never committed** — and Astro copies
-it into `dist/audio/` so Vercel serves it statically from the deployment.
+it into `apps/web/dist/audio/` so Vercel serves it statically from the
+deployment.
 
 If Google Drive is unreachable, returns an error, or serves a file that fails
 the audio validation check, `fetch-audio.mjs` exits non-zero and the `&&` stops
-the build before `npm run build`. The Vercel deployment fails instead of
-publishing a site with missing or partial audio.
+the build before `npm --prefix apps/web run build`. The Vercel deployment fails
+instead of publishing a site with missing or partial audio.
 
 The actual Vercel project creation and deploy are tracked in T7 and require the
 owner's account.

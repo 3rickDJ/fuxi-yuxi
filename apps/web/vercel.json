@@ -1,6 +1,0 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "astro",
-  "buildCommand": "node ../../scripts/fetch-audio.mjs --only 17- --manifest ../../content/audio/manifest.json --dir public/audio && npm run build",
-  "outputDirectory": "dist"
-}
