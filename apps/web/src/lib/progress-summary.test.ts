@@ -42,6 +42,42 @@ test('summary reports remaining, due today, learned and next due time', () => {
   });
 });
 
+test('fresh store with unseen queued cards is not reported as zero', () => {
+  const cardIds = Array.from({ length: 90 }, (_, index) => `card-${index + 1}`);
+  const summary = summarizeProgress(
+    { version: 1, cards: {}, reviews: [] },
+    '2026-01-10T12:00:00.000Z',
+    { cardIds },
+  );
+  assert.deepEqual(summary, {
+    remaining: 90,
+    dueToday: 90,
+    learned: 0,
+    nextDue: null,
+  });
+});
+
+test('grading one unseen card decrements remaining and counts it as learned', () => {
+  const cardIds = Array.from({ length: 90 }, (_, index) => `card-${index + 1}`);
+  const summary = summarizeProgress(
+    {
+      version: 1,
+      cards: {
+        'card-1': cardState('2026-01-11T12:00:00.000Z', 1),
+      },
+      reviews: [],
+    },
+    '2026-01-10T12:00:00.000Z',
+    { cardIds },
+  );
+  assert.deepEqual(summary, {
+    remaining: 89,
+    dueToday: 89,
+    learned: 1,
+    nextDue: '2026-01-11T12:00:00.000Z',
+  });
+});
+
 test('empty progress has zero counts and no next due time', () => {
   const summary = summarizeProgress(
     { version: 1, cards: {}, reviews: [] },

@@ -29,6 +29,7 @@ const TYPE_LABELS: Record<CardType, string> = {
 const LESSON = lessonData as unknown as LessonInput;
 const LESSON_VOCAB = LESSON.vocab;
 const CARDS = generateCards(LESSON);
+const CARD_IDS = CARDS.map((card) => card.id);
 const CARD_BY_ID = new Map(CARDS.map((card) => [card.id, card]));
 const VOCAB_BY_ID = new Map(LESSON_VOCAB.map((vocab) => [vocab.id, vocab]));
 
@@ -167,7 +168,9 @@ function initReview(root: HTMLElement): () => void {
   let activeAudio: HTMLAudioElement | null = null;
 
   function updateSummary(): void {
-    const summary = summarizeProgress(store.getDocument(), new Date());
+    const summary = summarizeProgress(store.getDocument(), new Date(), {
+      cardIds: CARD_IDS,
+    });
     summaryRemaining.textContent = String(summary.remaining);
     summaryDueToday.textContent = String(summary.dueToday);
     summaryLearned.textContent = String(summary.learned);

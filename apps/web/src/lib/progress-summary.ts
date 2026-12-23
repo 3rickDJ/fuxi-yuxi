@@ -7,6 +7,26 @@ export interface ProgressSummary {
   nextDue: string | null;
 }
 
+export interface ProgressSummaryOptions {
+  /**
+   * Card ids that make up the current lesson/session. Ids with no stored state
+   * are unseen: the review session queues them immediately, so they count as
+   * remaining and due today until they are first graded.
+   */
+  cardIds?: readonly string[];
+}
+
+/**
+ * Progress counts as the learner faces them in a review session:
+ * - remaining: cards available right now — stored states due at or before
+ *   `now`, plus unseen queued cards (no stored state yet).
+ * - dueToday: cards whose due time falls in the UTC day of `now`, plus unseen
+ *   queued cards, which are queued inside that day.
+ * - learned: stored states with reps > 0.
+ * - nextDue: earliest stored due time after `now`; unseen cards are already
+ *   due, so they never push nextDue into the future.
+ */
+
 function normalizeDate(now: Date | string): Date {
   const date = now instanceof Date ? new Date(now.getTime()) : new Date(now);
   if (Number.isNaN(date.getTime())) {
@@ -18,6 +38,7 @@ function normalizeDate(now: Date | string): Date {
 export function summarizeProgress(
   document: ProgressDocument,
   now: Date | string,
+  options: ProgressSummaryOptions = {},
 ): ProgressSummary {
   const nowDate = normalizeDate(now);
   const nowMs = nowDate.getTime();
@@ -28,8 +49,12 @@ export function summarizeProgress(
   );
   const dayEndMs = dayStartMs + 24 * 60 * 60 * 1000 - 1;
 
-  let remaining = 0;
-  let dueToday = 0;
+  const unseenCount = options.cardIds
+    ? options.cardIds.filter((cardId) => !(cardId in document.cards)).length
+    : 0;
+
+  let remaining = unseenCount;
+  let dueToday = unseenCount;
   let learned = 0;
   let nextDueMs: number | null = null;
 
