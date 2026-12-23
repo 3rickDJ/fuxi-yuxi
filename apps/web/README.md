@@ -17,11 +17,22 @@ Run from `apps/web`:
 
 - Project root directory: `apps/web`
 - Framework preset: Astro (static output)
-- Build command: `npm run build`
+- Build command: `node ../../scripts/fetch-audio.mjs --only 17- --manifest ../../content/audio/manifest.json --dir public/audio && npm run build`
 - Output directory: `dist`
 - Install command: `npm install`
 
-`vercel.json` records the same settings. Mirrored lesson audio is fetched into
-`apps/web/public/audio/` before build (gitignored) and served statically from the
-deployment. The actual Vercel project creation and deploy are tracked in T7 and
-require the owner's account.
+`vercel.json` records the same settings. Before Astro builds, the build command
+runs `scripts/fetch-audio.mjs` from the repository checkout two levels up. It
+reads `content/audio/manifest.json` and downloads the Lesson 17 audio entries
+(`17-1.mp3` through `17-4.mp3`, matched by the `17-` prefix) from the public
+Google Drive folder into `apps/web/public/audio/`. That directory is gitignored
+by the root `.gitignore` — **audio files are never committed** — and Astro copies
+it into `dist/audio/` so Vercel serves it statically from the deployment.
+
+If Google Drive is unreachable, returns an error, or serves a file that fails
+the audio validation check, `fetch-audio.mjs` exits non-zero and the `&&` stops
+the build before `npm run build`. The Vercel deployment fails instead of
+publishing a site with missing or partial audio.
+
+The actual Vercel project creation and deploy are tracked in T7 and require the
+owner's account.
