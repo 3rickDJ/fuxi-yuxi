@@ -17,6 +17,7 @@ const repoRoot = path.resolve(scriptsDir, '..');
 const converterCli = path.join(scriptsDir, 'md-to-lesson-json.mjs');
 const validatorCli = path.join(scriptsDir, 'validate-lessons.mjs');
 const lessonMd = path.join(repoRoot, 'content', 'lessons', '17-他在做什么呢.md');
+const lesson17Json = path.join(repoRoot, 'content', 'lessons', '17-他在做什么呢.json');
 const manifestPath = path.join(repoRoot, 'content', 'audio', 'manifest.json');
 const malformedFixture = path.join(scriptsDir, '__fixtures__', 'malformed-lesson.md');
 
@@ -149,6 +150,70 @@ test('fails loudly on the malformed markdown fixture naming the section and line
   const text = output(result);
   assert.match(text, /line 331/);
   assert.match(text, /3 组句 Make sentences/);
+  assert.ok(!existsSync(out), 'should not write output when parsing fails');
+});
+
+test('re-converting lesson 17 produces a JSON byte-identical to the committed file', (t) => {
+  const { out } = convertRealLesson(t);
+  assert.equal(
+    readFileSync(out, 'utf8'),
+    readFileSync(lesson17Json, 'utf8'),
+  );
+});
+
+test('uses an explicit case-insensitive Title pinyin metadata row when present', (t) => {
+  const dir = scratch(t);
+  const copy = path.join(dir, '17-title-pinyin.md');
+  let md = readFileSync(lessonMd, 'utf8');
+  md = md.replace(/^# 第十七课 .+$/m, '# 第十七课 我去超市买东西');
+  md = md.replace(
+    '| Lesson number | 17 |',
+    '| Lesson number | 17 |\n| title Pinyin | Wǒ qù chāoshì mǎi dōngxi |',
+  );
+  writeFileSync(copy, md);
+  const out = path.join(dir, '17-title-pinyin.json');
+  const result = runCli([copy, '--out', out]);
+  assert.equal(result.status, 0, output(result));
+  const json = JSON.parse(readFileSync(out, 'utf8'));
+  assert.equal(json.pinyin, 'Dì shíqī kè Wǒ qù chāoshì mǎi dōngxi');
+});
+
+test('exercise heading keeps single-letter A/B in the Chinese part and splits at the English word', (t) => {
+  const dir = scratch(t);
+  const copy = path.join(dir, '17-ab-heading.md');
+  let md = readFileSync(lessonMd, 'utf8');
+  md = md.replace(
+    '### 6 根据实际情况回答问题 Answer the questions according to the actual situations (book p.25)',
+    '### 6 将A和B两部分连成一个句子 Match A and B to make up a sentence (book p.25)',
+  );
+  writeFileSync(copy, md);
+  const out = path.join(dir, '17-ab-heading.json');
+  const result = runCli([copy, '--out', out]);
+  assert.equal(result.status, 0, output(result));
+  const json = JSON.parse(readFileSync(out, 'utf8'));
+  const exercise = json.exercises.find((entry) => entry.id === 'ex-17-6');
+  assert.ok(exercise, 'expected ex-17-6');
+  assert.deepEqual(exercise.instruction, {
+    zh: '将A和B两部分连成一个句子',
+    en: 'Match A and B to make up a sentence',
+  });
+});
+
+test('fails loudly with the line number when an exercise heading still cannot be split', (t) => {
+  const dir = scratch(t);
+  const copy = path.join(dir, '17-bad-heading.md');
+  let md = readFileSync(lessonMd, 'utf8');
+  md = md.replace(
+    '### 6 根据实际情况回答问题 Answer the questions according to the actual situations (book p.25)',
+    '### 6 将A和B两部分连成一个句子',
+  );
+  writeFileSync(copy, md);
+  const lineNo = md.split('\n').findIndex((line) => line.startsWith('### 6 将A和B')) + 1;
+  const out = path.join(dir, '17-bad-heading.json');
+  const result = runCli([copy, '--out', out]);
+  assert.notEqual(result.status, 0, output(result));
+  assert.match(output(result), new RegExp(`line ${lineNo}`));
+  assert.match(output(result), /unparseable exercise title/);
   assert.ok(!existsSync(out), 'should not write output when parsing fails');
 });
 

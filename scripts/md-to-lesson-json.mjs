@@ -770,7 +770,7 @@ function parseExerciseHeading(group, label, number, manifestFiles, pdfOffset) {
     meta = paren[1];
     rest = rest.slice(0, paren.index).trim();
   }
-  const titleMatch = rest.match(/^([^A-Za-z]+?)\s+([A-Za-z].*)$/);
+  const titleMatch = rest.match(/^(.+?)\s+([A-Za-z]{2,}.*)$/);
   if (!titleMatch) {
     fail(label, group.line, `unparseable exercise title ${JSON.stringify(rest)} (expected Chinese + English)`);
   }
@@ -1341,18 +1341,30 @@ function convertLessonMarkdown(text, label) {
     pdfOffset,
   );
 
-  // Lesson title pinyin: derive from the 课文 line matching the title subtitle.
-  const subtitleLine = textParsed.text.find(
-    (line) => line.hanzi.replace(/[。？！?!]+$/u, '') === subtitle,
-  );
-  if (!subtitleLine?.pinyin) {
-    fail(
-      label,
-      h1Idx + 1,
-      `cannot derive lesson title pinyin: no 课文 line with pinyin matches title subtitle ${JSON.stringify(subtitle)}`,
+  // Lesson title pinyin: explicit "Title pinyin" metadata row, else derive from the
+  // 课文 line matching the title subtitle.
+  const titlePinyinEntry = [...metaFields]
+    .map(([name, entry]) => ({ name, ...entry }))
+    .find((entry) => /^title\s+pinyin$/i.test(entry.name)) ?? null;
+  let subtitlePinyin;
+  if (titlePinyinEntry) {
+    subtitlePinyin = titlePinyinEntry.value.trim();
+    if (!subtitlePinyin) {
+      fail(label, titlePinyinEntry.line, `metadata row "${titlePinyinEntry.name}" is empty`);
+    }
+  } else {
+    const subtitleLine = textParsed.text.find(
+      (line) => line.hanzi.replace(/[。？！?!]+$/u, '') === subtitle,
     );
+    if (!subtitleLine?.pinyin) {
+      fail(
+        label,
+        h1Idx + 1,
+        `cannot derive lesson title pinyin: no 课文 line with pinyin matches title subtitle ${JSON.stringify(subtitle)}`,
+      );
+    }
+    subtitlePinyin = subtitleLine.pinyin.replace(/[。？！?!]+$/u, '').trim();
   }
-  const subtitlePinyin = subtitleLine.pinyin.replace(/[。？！?!]+$/u, '').trim();
   const lessonPinyin = `Dì ${pinyinNumber(number)} kè ${subtitlePinyin}`;
 
   const vocabParsed = parseVocabSection(
