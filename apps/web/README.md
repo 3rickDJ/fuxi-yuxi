@@ -18,15 +18,16 @@ Run from `apps/web`:
 - Project root directory: repository root (not `apps/web`)
 - Framework preset: Astro (static output)
 - Install command: `npm --prefix apps/web ci`
-- Build command: `node scripts/fetch-audio.mjs --only 17- --manifest content/audio/manifest.json --dir apps/web/public/audio && npm --prefix apps/web run build`
+- Build command: `node scripts/fetch-audio.mjs --only 17- --manifest content/audio/manifest.json --dir apps/web/public/audio && node scripts/fetch-audio.mjs --only 18- --manifest content/audio/manifest.json --dir apps/web/public/audio && npm --prefix apps/web run build`
 - Output directory: `apps/web/dist`
 
 Root `vercel.json` records these settings. The Vercel project must be linked
 from the repository root so the upload includes `scripts/`, `content/` and
 `apps/web/`. Before Astro builds, the build command runs
 `scripts/fetch-audio.mjs` from the repository root. It reads
-`content/audio/manifest.json` and downloads the Lesson 17 audio entries
-(`17-1.mp3` through `17-4.mp3`, matched by the `17-` prefix) from the public
+`content/audio/manifest.json` and downloads the Lesson 17 and Lesson 18 audio
+entries (`17-1.mp3` through `17-4.mp3` and `18-1.mp3` through `18-4.mp3`,
+matched by the `17-` and `18-` prefixes in two `--only` runs) from the public
 Google Drive folder into `apps/web/public/audio/`. That directory is gitignored
 by the root `.gitignore` — **audio files are never committed** — and Astro copies
 it into `apps/web/dist/audio/` so Vercel serves it statically from the

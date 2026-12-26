@@ -2,6 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
   "installCommand": "npm --prefix apps/web ci",
-  "buildCommand": "node scripts/fetch-audio.mjs --only 17- --manifest content/audio/manifest.json --dir apps/web/public/audio && npm --prefix apps/web run build",
+  "buildCommand": "node scripts/fetch-audio.mjs --only 17- --manifest content/audio/manifest.json --dir apps/web/public/audio && node scripts/fetch-audio.mjs --only 18- --manifest content/audio/manifest.json --dir apps/web/public/audio && npm --prefix apps/web run build",
   "outputDirectory": "apps/web/dist"
 }
