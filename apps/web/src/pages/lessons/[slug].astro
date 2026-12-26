@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import LessonBrowse from '../../components/LessonBrowse.astro';
 import ExerciseIsland from '../../components/ExerciseIsland.astro';
 import type { BrowseLesson } from '../../lib/lesson-browse.ts';
+import type { ExerciseSectionSummary } from '../../lib/exercise-sections.ts';
 
 export function getStaticPaths() {
   const lessonModules = import.meta.glob('../../generated/lessons/*.json', {
@@ -17,11 +18,13 @@ export function getStaticPaths() {
 }
 
 const { lesson } = Astro.props;
+const exercises =
+  (lesson as unknown as { exercises?: ExerciseSectionSummary[] }).exercises ?? [];
 ---
 
 <BaseLayout title={`${lesson.title} · 复习预习`}>
   <a class="back-link" href="/lessons/">← 返回课程</a>
   <h1>{lesson.title}</h1>
   <LessonBrowse lesson={lesson} />
-  <ExerciseIsland lessonId={lesson.id} />
+  <ExerciseIsland lessonId={lesson.id} exercises={exercises} />
 </BaseLayout>

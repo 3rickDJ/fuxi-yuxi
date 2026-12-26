@@ -14,6 +14,15 @@ import {
   loadHelpSettings,
   type HelpSettings,
 } from '../lib/help-settings.ts';
+import {
+  emptyChecklistProgress,
+  isChecklistItemDone,
+  loadChecklistProgress,
+  saveChecklistProgress,
+  setChecklistItemDone,
+  type ChecklistProgressDocument,
+} from '../lib/checklist-progress.ts';
+import { exerciseHeading } from '../lib/exercise-sections.ts';
 
 const HOLD_KEY = '?';
 
@@ -50,6 +59,7 @@ interface ItemUi {
   element: HTMLElement;
   helpEl: HTMLElement;
   item: ExerciseItem;
+  extraHelp: HelpLine[];
   state: DisclosureState;
   result: CheckResult | null;
   clearResult: () => void;
@@ -65,11 +75,6 @@ for (const raw of Object.values(lessonModules)) {
   const lesson = raw as ExerciseLesson;
   LESSONS_BY_ID.set(lesson.id, lesson);
 }
-
-const TYPE_LABELS: Record<string, string> = {
-  'sentence-build': '组句',
-  'typed-fill': '填空',
-};
 
 function isEditableTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
@@ -97,8 +102,12 @@ function spotCheckLabel(item: ExerciseItem): string | null {
   return null;
 }
 
-function buildHelpLines(item: ExerciseItem, result: CheckResult | null): HelpLine[] {
-  const lines: HelpLine[] = [{ label: '答案', value: item.answer }];
+function buildHelpLines(
+  item: ExerciseItem,
+  result: CheckResult | null,
+  extraHelp: HelpLine[] = [],
+): HelpLine[] {
+  const lines: HelpLine[] = [...extraHelp, { label: '答案', value: item.answer }];
   if (item.answerPinyin) {
     lines.push({ label: '拼音', value: item.answerPinyin });
   }
@@ -119,6 +128,13 @@ function initExercises(root: HTMLElement, lesson: ExerciseLesson): () => void {
   const list = root.querySelector<HTMLElement>('#exercise-list');
   if (!list) return () => {};
 
+  let checklist: ChecklistProgressDocument = emptyChecklistProgress();
+  try {
+    checklist = loadChecklistProgress(localStorage);
+  } catch {
+    checklist = emptyChecklistProgress();
+  }
+
   const uiByElement = new Map<HTMLElement, ItemUi>();
   const uiList: ItemUi[] = [];
   let active: ItemUi | null = null;
@@ -137,7 +153,7 @@ function initExercises(root: HTMLElement, lesson: ExerciseLesson): () => void {
   }
 
   function renderHelp(ui: ItemUi): void {
-    const lines = buildHelpLines(ui.item, ui.result);
+    const lines = buildHelpLines(ui.item, ui.result, ui.extraHelp);
     const nodes = lines.map((line) => {
       const p = document.createElement('p');
       const label = document.createElement('span');
@@ -239,11 +255,18 @@ function initExercises(root: HTMLElement, lesson: ExerciseLesson): () => void {
     });
   }
 
-  function makeItemUi(element: HTMLElement, item: ExerciseItem, helpEl: HTMLElement, clearResult: () => void): ItemUi {
+  function makeItemUi(
+    element: HTMLElement,
+    item: ExerciseItem,
+    helpEl: HTMLElement,
+    clearResult: () => void,
+    extraHelp: HelpLine[] = [],
+  ): ItemUi {
     const ui: ItemUi = {
       element,
       helpEl,
       item,
+      extraHelp,
       state: initialDisclosureState(),
       result: null,
       clearResult,
@@ -404,25 +427,58 @@ function initExercises(root: HTMLElement, lesson: ExerciseLesson): () => void {
     update();
   }
 
+  function renderChecklist(
+    itemEl: HTMLElement,
+    done: boolean,
+    onToggle: (done: boolean) => void,
+  ): void {
+    const wrapper = document.createElement('label');
+    wrapper.className = 'checklist-toggle';
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = done;
+    checkbox.addEventListener('change', () => {
+      onToggle(checkbox.checked);
+    });
+    const text = document.createElement('span');
+    text.textContent = '完成';
+    wrapper.append(checkbox, text);
+    itemEl.append(wrapper);
+    itemEl.classList.toggle('done', done);
+  }
+
+  const sectionByExerciseId = new Map<string, HTMLElement>();
+  for (const sectionEl of list.querySelectorAll<HTMLElement>(
+    'section.exercise-section[data-exercise-id]',
+  )) {
+    const id = sectionEl.dataset.exerciseId;
+    if (id) sectionByExerciseId.set(id, sectionEl);
+  }
+
   for (const exercise of lesson.exercises) {
-    if (exercise.type !== 'sentence-build' && exercise.type !== 'typed-fill') {
-      continue;
+    let section = sectionByExerciseId.get(exercise.id);
+    if (!section) {
+      section = document.createElement('section');
+      section.className = 'exercise-section';
+      section.dataset.exerciseId = exercise.id;
+
+      const heading = document.createElement('h3');
+      heading.textContent = exerciseHeading(exercise);
+      section.append(heading);
+
+      if (exercise.instruction?.zh) {
+        const instruction = document.createElement('p');
+        instruction.className = 'muted exercise-instruction';
+        instruction.textContent = exercise.instruction.zh;
+        section.append(instruction);
+      }
+
+      list.append(section);
     }
 
-    const section = document.createElement('section');
-    section.className = 'exercise-section';
-    section.dataset.exerciseId = exercise.id;
-
-    const heading = document.createElement('h3');
-    const label = TYPE_LABELS[exercise.type] ?? exercise.type;
-    heading.textContent = `${label} · ${exercise.items.length} 题`;
-    section.append(heading);
-
-    if (exercise.instruction?.zh) {
-      const instruction = document.createElement('p');
-      instruction.className = 'muted exercise-instruction';
-      instruction.textContent = exercise.instruction.zh;
-      section.append(instruction);
+    const extraHelp: HelpLine[] = [];
+    if (exercise.type === 'checklist' && exercise.instruction?.en) {
+      extraHelp.push({ label: '指令', value: exercise.instruction.en });
     }
 
     for (const item of exercise.items) {
@@ -434,6 +490,7 @@ function initExercises(root: HTMLElement, lesson: ExerciseLesson): () => void {
       head.className = 'exercise-item-head';
       const prompt = document.createElement('p');
       prompt.className = 'exercise-prompt';
+      if (exercise.type === 'checklist') prompt.classList.add('checklist-prompt');
       prompt.textContent = exercise.type === 'sentence-build' ? '排列词序' : item.prompt;
       head.append(prompt);
 
@@ -457,8 +514,18 @@ function initExercises(root: HTMLElement, lesson: ExerciseLesson): () => void {
       const uiRef: { ui: ItemUi | null } = { ui: null };
       if (exercise.type === 'sentence-build') {
         renderSentenceBuild(item, itemEl, uiRef);
-      } else {
+      } else if (exercise.type === 'typed-fill') {
         renderTypedFill(item, itemEl, uiRef);
+      } else {
+        renderChecklist(itemEl, isChecklistItemDone(checklist, item.id), (done) => {
+          checklist = setChecklistItemDone(checklist, item.id, done);
+          try {
+            checklist = saveChecklistProgress(localStorage, checklist);
+          } catch {
+            // Keep the in-memory tick state when storage is unavailable.
+          }
+          itemEl.classList.toggle('done', done);
+        });
       }
       itemEl.append(hint, helpEl);
 
@@ -472,12 +539,10 @@ function initExercises(root: HTMLElement, lesson: ExerciseLesson): () => void {
         }
         if (ui?.state.helpVisible) renderHelp(ui);
       };
-      uiRef.ui = makeItemUi(itemEl, item, helpEl, clearResult);
+      uiRef.ui = makeItemUi(itemEl, item, helpEl, clearResult, extraHelp);
 
       section.append(itemEl);
     }
-
-    list.append(section);
   }
 
   function handleKeyDown(event: KeyboardEvent): void {

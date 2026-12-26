@@ -1,17 +1,31 @@
 ---
-// Exercise shell only: exercise items and help strings are imported by the
-// external client module so the pre-rendered HTML never contains pinyin or glosses.
+// Exercise shell only: exercise item prompts and help strings are imported by
+// the external client module so the pre-rendered HTML never contains pinyin,
+// glosses, explanations or answers. Section titles and Chinese instructions
+// are pre-rendered so every exercise section is visible without JavaScript.
+import { exerciseHeading, type ExerciseSectionSummary } from '../lib/exercise-sections.ts';
+
 interface Props {
   lessonId: string;
+  exercises?: ExerciseSectionSummary[];
 }
 
-const { lessonId } = Astro.props;
+const { lessonId, exercises = [] } = Astro.props;
 ---
 
 <section class="exercise-island" id="exercise-island" data-lesson-id={lessonId}>
   <h2>练习</h2>
-  <p class="muted exercise-hint">组句与填空</p>
-  <div id="exercise-list"></div>
+  <p class="muted exercise-hint">组句、填空与清单</p>
+  <div id="exercise-list">
+    {exercises.map((exercise) => (
+      <section class="exercise-section" data-exercise-id={exercise.id}>
+        <h3>{exerciseHeading(exercise)}</h3>
+        {exercise.instruction?.zh && (
+          <p class="muted exercise-instruction">{exercise.instruction.zh}</p>
+        )}
+      </section>
+    ))}
+  </div>
 </section>
 
 <script>
