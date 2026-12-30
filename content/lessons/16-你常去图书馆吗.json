@@ -1,0 +1,2513 @@
+{
+  "id": "lesson-16",
+  "number": 16,
+  "title": "第十六课 你常去图书馆吗",
+  "pinyin": "Dì shíliù kè Nǐ cháng qù túshūguǎn ma",
+  "book": "汉语教程（第3版） / Chinese Course (3rd Edition)",
+  "volume": "第一册 下 / Book 1B",
+  "edition": "第3版 (3rd edition)",
+  "sourcePages": {
+    "pdf": [
+      19,
+      31
+    ],
+    "book": [
+      1,
+      13
+    ]
+  },
+  "cardRules": {
+    "version": 1
+  },
+  "audio": [
+    {
+      "driveId": "1zOSr-jlpqVYcTRygd35mhuZrPfsZjiSp",
+      "file": "16-1.mp3",
+      "sections": [
+        "text-1"
+      ]
+    },
+    {
+      "driveId": "1iixOHh1rWDROTYl6goCtxbQnkrc2fcI3",
+      "file": "16-2.mp3",
+      "sections": [
+        "text-2"
+      ]
+    },
+    {
+      "driveId": "13K98x0bRoeFGFU3cc-KMzihvfEh69hkX",
+      "file": "16-3.mp3",
+      "sections": [
+        "vocab"
+      ]
+    },
+    {
+      "driveId": "1R9amdhsk6Bww_cVaM1KvbIn3qPvwJX-d",
+      "file": "16-4.mp3",
+      "sections": [
+        "exercise-1"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "text-1",
+      "kind": "text",
+      "title": "（一）你常去图书馆吗",
+      "sourcePages": {
+        "book": [
+          1,
+          1
+        ],
+        "pdf": [
+          19,
+          19
+        ]
+      },
+      "itemIds": [
+        "text-16-1-01",
+        "text-16-1-02",
+        "text-16-1-03",
+        "text-16-1-04",
+        "text-16-1-05",
+        "text-16-1-06"
+      ]
+    },
+    {
+      "id": "text-2",
+      "kind": "text",
+      "title": "（二）晚上你常做什么",
+      "sourcePages": {
+        "book": [
+          2,
+          2
+        ],
+        "pdf": [
+          20,
+          20
+        ]
+      },
+      "itemIds": [
+        "text-16-2-01",
+        "text-16-2-02",
+        "text-16-2-03",
+        "text-16-2-04",
+        "text-16-2-05",
+        "text-16-2-06"
+      ]
+    },
+    {
+      "id": "vocab",
+      "kind": "vocabulary",
+      "title": "生词",
+      "sourcePages": {
+        "book": [
+          3,
+          4
+        ],
+        "pdf": [
+          21,
+          22
+        ]
+      },
+      "itemIds": [
+        "vocab-16-01",
+        "vocab-16-02",
+        "vocab-16-03",
+        "vocab-16-04",
+        "vocab-16-05",
+        "vocab-16-06",
+        "vocab-16-07",
+        "vocab-16-08",
+        "vocab-16-09",
+        "vocab-16-10",
+        "vocab-16-11",
+        "vocab-16-12",
+        "vocab-16-13",
+        "vocab-16-14",
+        "vocab-16-15",
+        "vocab-16-16",
+        "vocab-16-17",
+        "vocab-16-18",
+        "vocab-16-19",
+        "vocab-16-20",
+        "vocab-16-21",
+        "vocab-16-22",
+        "vocab-16-23",
+        "vocab-16-24",
+        "vocab-16-25",
+        "vocab-16-26",
+        "vocab-16-27",
+        "vocab-16-28",
+        "vocab-16-29",
+        "vocab-16-30",
+        "vocab-16-31",
+        "vocab-16-32",
+        "vocab-16-33",
+        "vocab-16-34",
+        "vocab-16-35",
+        "vocab-16-36"
+      ]
+    },
+    {
+      "id": "notes",
+      "kind": "notes",
+      "title": "注释",
+      "sourcePages": {
+        "book": [
+          4,
+          5
+        ],
+        "pdf": [
+          22,
+          23
+        ]
+      },
+      "itemIds": [
+        "notes-16-01",
+        "notes-16-02",
+        "notes-16-03",
+        "notes-16-04"
+      ]
+    },
+    {
+      "id": "grammar",
+      "kind": "grammar",
+      "title": "语法",
+      "sourcePages": {
+        "book": [
+          6,
+          7
+        ],
+        "pdf": [
+          24,
+          25
+        ]
+      },
+      "itemIds": [
+        "grammar-16-05",
+        "grammar-16-06"
+      ]
+    },
+    {
+      "id": "phonetics",
+      "kind": "phonetics",
+      "title": "语音",
+      "sourcePages": {
+        "book": [
+          7,
+          7
+        ],
+        "pdf": [
+          25,
+          25
+        ]
+      },
+      "itemIds": [
+        "phonetics-16-07"
+      ]
+    },
+    {
+      "id": "reading",
+      "kind": "reading",
+      "title": "朗读",
+      "sourcePages": {
+        "book": [
+          7,
+          7
+        ],
+        "pdf": [
+          25,
+          25
+        ]
+      },
+      "itemIds": [
+        "sent-16-01",
+        "sent-16-02",
+        "sent-16-03",
+        "sent-16-04",
+        "sent-16-05",
+        "sent-16-06",
+        "sent-16-07",
+        "sent-16-08",
+        "sent-16-09",
+        "sent-16-10",
+        "sent-16-11",
+        "sent-16-12",
+        "sent-16-13",
+        "sent-16-14",
+        "sent-16-15",
+        "sent-16-16",
+        "sent-16-17",
+        "sent-16-18",
+        "sent-16-19",
+        "sent-16-20",
+        "sent-16-21",
+        "sent-16-22",
+        "sent-16-23",
+        "sent-16-24",
+        "sent-16-25",
+        "sent-16-26",
+        "sent-16-27",
+        "sent-16-28",
+        "sent-16-29"
+      ]
+    },
+    {
+      "id": "exercise-1",
+      "kind": "exercise",
+      "title": "1 语音 Phonetics",
+      "sourcePages": {
+        "book": [
+          8,
+          8
+        ],
+        "pdf": [
+          26,
+          26
+        ]
+      },
+      "itemIds": [
+        "ex-16-1"
+      ]
+    },
+    {
+      "id": "exercise-2",
+      "kind": "exercise",
+      "title": "2 替换 Substitution exercises",
+      "sourcePages": {
+        "book": [
+          8,
+          9
+        ],
+        "pdf": [
+          26,
+          27
+        ]
+      },
+      "itemIds": [
+        "ex-16-2"
+      ]
+    },
+    {
+      "id": "exercise-3",
+      "kind": "exercise",
+      "title": "3 选词填空 Choose the right words to fill in the blanks",
+      "sourcePages": {
+        "book": [
+          9,
+          9
+        ],
+        "pdf": [
+          27,
+          27
+        ]
+      },
+      "itemIds": [
+        "ex-16-3"
+      ]
+    },
+    {
+      "id": "exercise-4",
+      "kind": "exercise",
+      "title": "4 给下列动词加上适当的宾语 Add proper objects after the following verbs",
+      "sourcePages": {
+        "book": [
+          9,
+          10
+        ],
+        "pdf": [
+          27,
+          28
+        ]
+      },
+      "itemIds": [
+        "ex-16-4"
+      ]
+    },
+    {
+      "id": "exercise-5",
+      "kind": "exercise",
+      "title": "5 组句 Make sentences",
+      "sourcePages": {
+        "book": [
+          10,
+          10
+        ],
+        "pdf": [
+          28,
+          28
+        ]
+      },
+      "itemIds": [
+        "ex-16-5"
+      ]
+    },
+    {
+      "id": "exercise-6",
+      "kind": "exercise",
+      "title": "6 根据实际情况回答问题 Answer the questions according to the actual situations",
+      "sourcePages": {
+        "book": [
+          10,
+          11
+        ],
+        "pdf": [
+          28,
+          29
+        ]
+      },
+      "itemIds": [
+        "ex-16-6"
+      ]
+    },
+    {
+      "id": "exercise-7",
+      "kind": "exercise",
+      "title": "7 改错句 Correct the sentences",
+      "sourcePages": {
+        "book": [
+          11,
+          11
+        ],
+        "pdf": [
+          29,
+          29
+        ]
+      },
+      "itemIds": [
+        "ex-16-7"
+      ]
+    },
+    {
+      "id": "exercise-8",
+      "kind": "exercise",
+      "title": "8 交际会话 Communication",
+      "sourcePages": {
+        "book": [
+          11,
+          12
+        ],
+        "pdf": [
+          29,
+          30
+        ]
+      },
+      "itemIds": [
+        "ex-16-8"
+      ]
+    },
+    {
+      "id": "exercise-9",
+      "kind": "exercise",
+      "title": "9 读后复述 Read and retell",
+      "sourcePages": {
+        "book": [
+          12,
+          12
+        ],
+        "pdf": [
+          30,
+          30
+        ]
+      },
+      "itemIds": [
+        "ex-16-9"
+      ]
+    },
+    {
+      "id": "exercise-10",
+      "kind": "exercise",
+      "title": "10 写汉字 Write the characters",
+      "sourcePages": {
+        "book": [
+          12,
+          13
+        ],
+        "pdf": [
+          30,
+          31
+        ]
+      },
+      "itemIds": [
+        "ex-16-10"
+      ]
+    }
+  ],
+  "text": [
+    {
+      "id": "text-16-1-01",
+      "kind": "dialogue",
+      "speaker": "玛丽",
+      "hanzi": "我现在去图书馆，你跟我一起去，好吗？",
+      "audioRef": "16-1.mp3",
+      "sourcePage": 1,
+      "pinyin": "Wǒ xiànzài qù túshūguǎn, nǐ gēn wǒ yìqǐ qù, hǎo ma?",
+      "speakerPinyin": "Mǎlì",
+      "spanish": "Voy ahora a la biblioteca; ¿venís conmigo, os parece?"
+    },
+    {
+      "id": "text-16-1-02",
+      "kind": "dialogue",
+      "speaker": "麦克",
+      "hanzi": "好，咱们走吧。…… 你常去图书馆吗？",
+      "audioRef": "16-1.mp3",
+      "sourcePage": 1,
+      "pinyin": "Hǎo, zánmen zǒu ba. …… Nǐ cháng qù túshūguǎn ma?",
+      "speakerPinyin": "Màikè",
+      "spanish": "Bien, vamos. …… ¿Vas a menudo a la biblioteca?"
+    },
+    {
+      "id": "text-16-1-03",
+      "kind": "dialogue",
+      "speaker": "玛丽",
+      "hanzi": "常去。我常借书，也常在那儿看书。你呢？常去吗？",
+      "audioRef": "16-1.mp3",
+      "sourcePage": 1,
+      "pinyin": "Cháng qù. Wǒ cháng jiè shū, yě cháng zài nàr kàn shū. Nǐ ne? Cháng qù ma?",
+      "speakerPinyin": "Mǎlì",
+      "spanish": "Sí, voy a menudo. A menudo pido libros prestados y también leo allí. ¿Y tú? ¿Vas a menudo?"
+    },
+    {
+      "id": "text-16-1-04",
+      "kind": "dialogue",
+      "speaker": "麦克",
+      "hanzi": "我也常去。有时候借书，有时候上网查资料，但不常在那儿看书。我总在宿舍看书。",
+      "audioRef": "16-1.mp3",
+      "sourcePage": 1,
+      "pinyin": "Wǒ yě cháng qù. Yǒu shíhou jiè shū, yǒu shíhou shàng wǎng chá zīliào, dàn bù cháng zài nàr kàn shū. Wǒ zǒng zài sùshè kàn shū.",
+      "speakerPinyin": "Màikè",
+      "spanish": "Yo también voy a menudo. A veces pido libros prestados, a veces uso internet para buscar información, pero no leo mucho allí. Siempre leo en el dormitorio."
+    },
+    {
+      "id": "text-16-1-05",
+      "kind": "dialogue",
+      "speaker": "玛丽",
+      "hanzi": "你的宿舍安静吗？",
+      "audioRef": "16-1.mp3",
+      "sourcePage": 1,
+      "pinyin": "Nǐ de sùshè ānjìng ma?",
+      "speakerPinyin": "Mǎlì",
+      "spanish": "¿Tu dormitorio es tranquilo?"
+    },
+    {
+      "id": "text-16-1-06",
+      "kind": "dialogue",
+      "speaker": "麦克",
+      "hanzi": "很安静。",
+      "audioRef": "16-1.mp3",
+      "sourcePage": 1,
+      "pinyin": "Hěn ānjìng.",
+      "speakerPinyin": "Màikè",
+      "spanish": "Muy tranquilo."
+    },
+    {
+      "id": "text-16-2-01",
+      "kind": "dialogue",
+      "speaker": "A",
+      "hanzi": "晚上你常做什么？",
+      "audioRef": "16-2.mp3",
+      "sourcePage": 2,
+      "pinyin": "Wǎnshang nǐ cháng zuò shénme?",
+      "speakerPinyin": "A",
+      "spanish": "¿Qué haces a menudo por la noche?"
+    },
+    {
+      "id": "text-16-2-02",
+      "kind": "dialogue",
+      "speaker": "B",
+      "hanzi": "复习课文，预习生词，或者做练习。有时候上网跟朋友聊天儿，有时候发微信或者收发邮件。",
+      "audioRef": "16-2.mp3",
+      "sourcePage": 2,
+      "pinyin": "Fùxí kèwén, yùxí shēngcí, huòzhě zuò liànxí. Yǒu shíhou shàng wǎng gēn péngyou liáo tiānr, yǒu shíhou fā wēixìn huòzhě shōufā yóujiàn.",
+      "speakerPinyin": "B",
+      "spanish": "Repaso el texto, preparo el vocabulario nuevo o hago ejercicios. A veces uso internet para charlar con amigos; a veces envío mensajes de WeChat o correos."
+    },
+    {
+      "id": "text-16-2-03",
+      "kind": "dialogue",
+      "speaker": "A",
+      "hanzi": "我也是。我还常看中文电影和电视剧。你常看吗？",
+      "audioRef": "16-2.mp3",
+      "sourcePage": 2,
+      "pinyin": "Wǒ yě shì. Wǒ hái cháng kàn Zhōngwén diànyǐng hé diànshìjù. Nǐ cháng kàn ma?",
+      "speakerPinyin": "A",
+      "spanish": "Yo también. Además, a menudo veo películas y series chinas. ¿Las ves a menudo?"
+    },
+    {
+      "id": "text-16-2-04",
+      "kind": "dialogue",
+      "speaker": "B",
+      "hanzi": "我很少看。",
+      "audioRef": "16-2.mp3",
+      "sourcePage": 2,
+      "pinyin": "Wǒ hěn shǎo kàn.",
+      "speakerPinyin": "B",
+      "spanish": "Yo las veo muy poco."
+    },
+    {
+      "id": "text-16-2-05",
+      "kind": "dialogue",
+      "speaker": "A",
+      "hanzi": "星期六和星期日你做什么？",
+      "audioRef": "16-2.mp3",
+      "sourcePage": 2,
+      "pinyin": "Xīngqīliù hé Xīngqīrì nǐ zuò shénme?",
+      "speakerPinyin": "A",
+      "spanish": "¿Qué haces los sábados y domingos?"
+    },
+    {
+      "id": "text-16-2-06",
+      "kind": "dialogue",
+      "speaker": "B",
+      "hanzi": "有时候在宿舍休息，有时候跟朋友一起去公园玩儿或者去超市买东西。",
+      "audioRef": "16-2.mp3",
+      "sourcePage": 2,
+      "pinyin": "Yǒu shíhou zài sùshè xiūxi, yǒu shíhou gēn péngyou yìqǐ qù gōngyuán wánr huòzhě qù chāoshì mǎi dōngxi.",
+      "speakerPinyin": "B",
+      "spanish": "A veces descanso en el dormitorio; a veces voy con amigos al parque a pasear o al supermercado a comprar cosas."
+    }
+  ],
+  "vocab": [
+    {
+      "id": "vocab-16-01",
+      "hanzi": "现在",
+      "pinyin": "xiànzài",
+      "pos": "名 n.",
+      "english": "/now/",
+      "spanish": "ahora",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-02",
+      "hanzi": "跟",
+      "pinyin": "gēn",
+      "pos": "介、动 prep./v.",
+      "english": "/with; to follow/",
+      "spanish": "con; seguir",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-03",
+      "hanzi": "一起",
+      "pinyin": "yìqǐ",
+      "pos": "副 adv.",
+      "english": "/together/",
+      "spanish": "juntos, junto con",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-04",
+      "hanzi": "咱们",
+      "pinyin": "zánmen",
+      "pos": "代 pron.",
+      "english": "/we; us/ (including the listener)",
+      "spanish": "nosotros (incluyendo al oyente)",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-05",
+      "hanzi": "走",
+      "pinyin": "zǒu",
+      "pos": "动 v.",
+      "english": "/to walk; to go/",
+      "spanish": "caminar; irse, marcharse",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-06",
+      "hanzi": "常（常）",
+      "pinyin": "cháng (cháng)",
+      "pos": "副 adv.",
+      "english": "/often; frequently/",
+      "spanish": "a menudo, con frecuencia",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-07",
+      "hanzi": "借",
+      "pinyin": "jiè",
+      "pos": "动 v.",
+      "english": "/to borrow; to lend/",
+      "spanish": "pedir prestado; prestar",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-08",
+      "hanzi": "有时候",
+      "pinyin": "yǒu shíhou",
+      "pos": "— (libro no imprime 词性)",
+      "english": "/sometimes; now and then/",
+      "spanish": "a veces, de vez en cuando",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-09",
+      "hanzi": "时候",
+      "pinyin": "shíhou",
+      "pos": "名 n.",
+      "english": "/time/",
+      "spanish": "momento, tiempo",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-10",
+      "hanzi": "上网",
+      "pinyin": "shàng wǎng",
+      "pos": "动 v.",
+      "english": "/to get online; to surf the Internet/",
+      "spanish": "conectarse a internet, navegar por internet",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-11",
+      "hanzi": "网",
+      "pinyin": "wǎng",
+      "pos": "名 n.",
+      "english": "/net; Internet/",
+      "spanish": "red; internet",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-12",
+      "hanzi": "查",
+      "pinyin": "chá",
+      "pos": "动 v.",
+      "english": "/to consult; to look up/",
+      "spanish": "consultar, buscar",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-13",
+      "hanzi": "资料",
+      "pinyin": "zīliào",
+      "pos": "名 n.",
+      "english": "/material; data/",
+      "spanish": "material, datos, información",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-14",
+      "hanzi": "总（是）",
+      "pinyin": "zǒng (shì)",
+      "pos": "副 adv.",
+      "english": "/always/",
+      "spanish": "siempre",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-15",
+      "hanzi": "宿舍",
+      "pinyin": "sùshè",
+      "pos": "名 n.",
+      "english": "/dormitory/",
+      "spanish": "dormitorio",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-16",
+      "hanzi": "安静",
+      "pinyin": "ānjìng",
+      "pos": "形 adj.",
+      "english": "/quiet; peaceful/",
+      "spanish": "tranquilo, silencioso",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-17",
+      "hanzi": "晚上",
+      "pinyin": "wǎnshang",
+      "pos": "名 n.",
+      "english": "/evening; night/",
+      "spanish": "noche, por la noche",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-18",
+      "hanzi": "复习",
+      "pinyin": "fùxí",
+      "pos": "动 v.",
+      "english": "/to review/",
+      "spanish": "repasar",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-19",
+      "hanzi": "课文",
+      "pinyin": "kèwén",
+      "pos": "名 n.",
+      "english": "/text/",
+      "spanish": "texto (de la lección)",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-20",
+      "hanzi": "预习",
+      "pinyin": "yùxí",
+      "pos": "动 v.",
+      "english": "/to preview/",
+      "spanish": "preparar (la lección), preestudiar",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-21",
+      "hanzi": "生词",
+      "pinyin": "shēngcí",
+      "pos": "名 n.",
+      "english": "/new word/",
+      "spanish": "palabra nueva, vocabulario",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-22",
+      "hanzi": "或者",
+      "pinyin": "huòzhě",
+      "pos": "连 conj.",
+      "english": "/or/",
+      "spanish": "o, u (en oraciones enunciativas)",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-23",
+      "hanzi": "练习",
+      "pinyin": "liànxí",
+      "pos": "名、动 n./v.",
+      "english": "/exercise; to practice/",
+      "spanish": "ejercicio; practicar",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-24",
+      "hanzi": "聊天儿",
+      "pinyin": "liáo tiānr",
+      "pos": "动 v.",
+      "english": "/to chat/",
+      "spanish": "charlar",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-25",
+      "hanzi": "发",
+      "pinyin": "fā",
+      "pos": "动 v.",
+      "english": "/to send (out)/",
+      "spanish": "enviar",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-26",
+      "hanzi": "微信",
+      "pinyin": "wēixìn",
+      "pos": "名 n.",
+      "english": "/WeChat message/",
+      "spanish": "WeChat (mensaje)",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-27",
+      "hanzi": "收发",
+      "pinyin": "shōufā",
+      "pos": "动 v.",
+      "english": "/to receive and send (letters, messages, etc.)/",
+      "spanish": "recibir y enviar (cartas, mensajes, etc.)",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-28",
+      "hanzi": "收",
+      "pinyin": "shōu",
+      "pos": "动 v.",
+      "english": "/to receive/",
+      "spanish": "recibir",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-29",
+      "hanzi": "邮件",
+      "pinyin": "yóujiàn",
+      "pos": "名 n.",
+      "english": "/mail; email/",
+      "spanish": "correo, correo electrónico",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-30",
+      "hanzi": "电影",
+      "pinyin": "diànyǐng",
+      "pos": "名 n.",
+      "english": "/film; movie/",
+      "spanish": "película",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-31",
+      "hanzi": "电视剧",
+      "pinyin": "diànshìjù",
+      "pos": "名 n.",
+      "english": "/TV drama; TV play/",
+      "spanish": "serie de televisión, telenovela",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-32",
+      "hanzi": "电视",
+      "pinyin": "diànshì",
+      "pos": "名 n.",
+      "english": "/television; TV/",
+      "spanish": "televisión",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-33",
+      "hanzi": "休息",
+      "pinyin": "xiūxi",
+      "pos": "动 v.",
+      "english": "/to rest/",
+      "spanish": "descansar",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-34",
+      "hanzi": "公园",
+      "pinyin": "gōngyuán",
+      "pos": "名 n.",
+      "english": "/park/",
+      "spanish": "parque",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-35",
+      "hanzi": "超市",
+      "pinyin": "chāoshì",
+      "pos": "名 n.",
+      "english": "/supermarket/",
+      "spanish": "supermercado",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    },
+    {
+      "id": "vocab-16-36",
+      "hanzi": "东西",
+      "pinyin": "dōngxi",
+      "pos": "名 n.",
+      "english": "/thing; stuff/",
+      "spanish": "cosa, cosas",
+      "audioRef": "16-3.mp3",
+      "cedictId": null,
+      "hskLevel": null,
+      "sourcePage": 3
+    }
+  ],
+  "sentences": [
+    {
+      "id": "sent-16-01",
+      "hanzi": "她'常常去图书馆。",
+      "pinyin": "Tā chángcháng qù túshūguǎn.",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-02",
+      "hanzi": "我'很少看电视。",
+      "pinyin": "Wǒ hěn shǎo kàn diànshì.",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-03",
+      "hanzi": "你'晚上做什么？",
+      "pinyin": "Nǐ wǎnshang zuò shénme?",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-04",
+      "hanzi": "她不常看电影。",
+      "pinyin": "Tā bù cháng kàn diànyǐng.",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-05",
+      "hanzi": "你跟我一起去，'好吗？↗",
+      "pinyin": "Nǐ gēn wǒ yìqǐ qù, hǎo ma?",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-06",
+      "hanzi": "好吧",
+      "pinyin": "hǎo ba",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-07",
+      "hanzi": "去吧",
+      "pinyin": "qù ba",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-08",
+      "hanzi": "走吧",
+      "pinyin": "zǒu ba",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-09",
+      "hanzi": "喝吧",
+      "pinyin": "hē ba",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-10",
+      "hanzi": "跟爸爸一起去",
+      "pinyin": "gēn bàba yìqǐ qù",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-11",
+      "hanzi": "跟同学一起学",
+      "pinyin": "gēn tóngxué yìqǐ xué",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-12",
+      "hanzi": "跟朋友一起看",
+      "pinyin": "gēn péngyou yìqǐ kàn",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-13",
+      "hanzi": "跟老师一起读",
+      "pinyin": "gēn lǎoshī yìqǐ dú",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-14",
+      "hanzi": "复习课文",
+      "pinyin": "fùxí kèwén",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-15",
+      "hanzi": "复习语法",
+      "pinyin": "fùxí yǔfǎ",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-16",
+      "hanzi": "预习生词",
+      "pinyin": "yùxí shēngcí",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-17",
+      "hanzi": "预习语法",
+      "pinyin": "yùxí yǔfǎ",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-18",
+      "hanzi": "常看电影",
+      "pinyin": "cháng kàn diànyǐng",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-19",
+      "hanzi": "常看电视",
+      "pinyin": "cháng kàn diànshì",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-20",
+      "hanzi": "常复习课文",
+      "pinyin": "cháng fùxí kèwén",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-21",
+      "hanzi": "常预习生词",
+      "pinyin": "cháng yùxí shēngcí",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-22",
+      "hanzi": "不常吃馒头",
+      "pinyin": "bù cháng chī mántou",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-23",
+      "hanzi": "不常喝啤酒",
+      "pinyin": "bù cháng hē píjiǔ",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-24",
+      "hanzi": "不常看电影",
+      "pinyin": "bù cháng kàn diànyǐng",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-25",
+      "hanzi": "不常去公园",
+      "pinyin": "bù cháng qù gōngyuán",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-26",
+      "hanzi": "很少看书",
+      "pinyin": "hěn shǎo kàn shū",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-27",
+      "hanzi": "很少喝酒",
+      "pinyin": "hěn shǎo hē jiǔ",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-28",
+      "hanzi": "很少去图书馆",
+      "pinyin": "hěn shǎo qù túshūguǎn",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    },
+    {
+      "id": "sent-16-29",
+      "hanzi": "很少吃面条儿",
+      "pinyin": "hěn shǎo chī miàntiáor",
+      "audioRef": "16-4.mp3",
+      "sourcePage": 7
+    }
+  ],
+  "languagePoints": [
+    {
+      "id": "notes-16-01",
+      "kind": "notes",
+      "title": "句末用「好吗？」征求意见",
+      "explanation": "una oración enunciativa seguida de 好吗？ propone una sugerencia o pide la opinión del interlocutor; tiene sentido de consulta o petición.",
+      "sourcePage": 4,
+      "examples": [
+        {
+          "hanzi": "晚上咱们去看电影，好吗？",
+          "pinyin": "Wǎnshang zánmen qù kàn diànyǐng, hǎo ma?",
+          "spanish": "¿Esta noche vamos juntos al cine, te parece?"
+        },
+        {
+          "hanzi": "我们一起去超市，好吗？",
+          "pinyin": "Wǒmen yìqǐ qù chāoshì, hǎo ma?",
+          "spanish": "¿Vamos juntos al supermercado, te parece?"
+        }
+      ]
+    },
+    {
+      "id": "notes-16-02",
+      "kind": "notes",
+      "title": "「咱们」与「我们」",
+      "explanation": "咱们 incluye siempre al hablante y al oyente; 我们 puede incluir al oyente o excluirlo.",
+      "sourcePage": 4,
+      "examples": [
+        {
+          "hanzi": "晚上咱们（我们）一起去吧。",
+          "pinyin": "Wǎnshang zánmen (wǒmen) yìqǐ qù ba.",
+          "spanish": "Esta noche vamos juntos."
+        },
+        {
+          "hanzi": "你们是留学生，我们是中国学生，咱们是朋友。",
+          "pinyin": "Nǐmen shì liúxuéshēng, wǒmen shì Zhōngguó xuésheng, zánmen shì péngyou.",
+          "spanish": "Ustedes son estudiantes extranjeros, nosotros somos estudiantes chinos; todos somos amigos."
+        }
+      ]
+    },
+    {
+      "id": "notes-16-03",
+      "kind": "notes",
+      "title": "语气助词「吧」",
+      "explanation": "la partícula 吧 al final de la oración indica consulta, propuesta, petición o asentimiento.",
+      "sourcePage": 4,
+      "examples": [
+        {
+          "hanzi": "A：咱们一起去吧。",
+          "pinyin": "A: Zánmen yìqǐ qù ba.",
+          "spanish": "Vayamos juntos, ¿te parece?"
+        },
+        {
+          "hanzi": "B：好吧。",
+          "pinyin": "B: Hǎo ba.",
+          "spanish": "Está bien."
+        },
+        {
+          "hanzi": "A：咱们走吧。",
+          "pinyin": "A: Zánmen zǒu ba.",
+          "spanish": "Vámonos."
+        },
+        {
+          "hanzi": "B：走吧。",
+          "pinyin": "B: Zǒu ba.",
+          "spanish": "Vámonos."
+        }
+      ]
+    },
+    {
+      "id": "notes-16-04",
+      "kind": "notes",
+      "title": "「很少」作状语",
+      "explanation": "很少 significa 不常 (\"no a menudo\"); puede usarse como adverbio en la oración, pero 很多 no puede ser adverbio.\n不能说：* 很多吃馒头　* 很多看电影　* 很多看电视",
+      "sourcePage": 4,
+      "examples": [
+        {
+          "hanzi": "很少吃馒头",
+          "pinyin": "hěn shǎo chī mántou",
+          "spanish": "rara vez come pan al vapor"
+        },
+        {
+          "hanzi": "很少看电影",
+          "pinyin": "hěn shǎo kàn diànyǐng",
+          "spanish": "rara vez ve películas"
+        },
+        {
+          "hanzi": "很少看电视",
+          "pinyin": "hěn shǎo kàn diànshì",
+          "spanish": "rara vez ve la televisión"
+        }
+      ]
+    },
+    {
+      "id": "grammar-16-05",
+      "kind": "grammar",
+      "title": "时间词语作状语",
+      "explanation": "las palabras de tiempo se colocan delante del verbo o delante del sujeto para indicar cuándo ocurre la acción.",
+      "sourcePage": 6,
+      "examples": [
+        {
+          "hanzi": "你晚上做什么？",
+          "pinyin": "Nǐ wǎnshang zuò shénme?",
+          "spanish": "¿Qué haces por la noche?"
+        },
+        {
+          "hanzi": "我晚上做练习。",
+          "pinyin": "Wǒ wǎnshang zuò liànxí.",
+          "spanish": "Por la noche hago ejercicios."
+        },
+        {
+          "hanzi": "下午你常去哪儿？",
+          "pinyin": "Xiàwǔ nǐ cháng qù nǎr?",
+          "spanish": "¿Adónde vas a menudo por la tarde?"
+        },
+        {
+          "hanzi": "我常去图书馆。",
+          "pinyin": "Wǒ cháng qù túshūguǎn.",
+          "spanish": "Suelo ir a la biblioteca."
+        }
+      ]
+    },
+    {
+      "id": "grammar-16-06",
+      "kind": "grammar",
+      "title": "「还是」与「或者」",
+      "explanation": "还是 se usa en preguntas alternativas; 或者 se usa en oraciones enunciativas. Ambos significan «o».",
+      "sourcePage": 6,
+      "examples": [
+        {
+          "hanzi": "你喝茶还是喝咖啡？",
+          "pinyin": "Nǐ hē chá háishi hē kāfēi?",
+          "spanish": "¿Tomás té o café?"
+        },
+        {
+          "hanzi": "我喝咖啡。",
+          "pinyin": "Wǒ hē kāfēi.",
+          "spanish": "Tomo café."
+        },
+        {
+          "hanzi": "你是日本人还是韩国人？",
+          "pinyin": "Nǐ shì Rìběn rén háishi Hánguó rén?",
+          "spanish": "¿Eres japonés o coreano?"
+        },
+        {
+          "hanzi": "茶或者咖啡都行。",
+          "pinyin": "Chá huòzhě kāfēi dōu xíng.",
+          "spanish": "Té o café, cualquiera de los dos está bien."
+        },
+        {
+          "hanzi": "你上午去还是下午去？",
+          "pinyin": "Nǐ shàngwǔ qù háishi xiàwǔ qù?",
+          "spanish": "¿Vas por la mañana o por la tarde?"
+        },
+        {
+          "hanzi": "下午去。",
+          "pinyin": "Xiàwǔ qù.",
+          "spanish": "Por la tarde."
+        },
+        {
+          "hanzi": "星期天你常做什么？",
+          "pinyin": "Xīngqītiān nǐ cháng zuò shénme?",
+          "spanish": "¿Qué haces a menudo los domingos?"
+        },
+        {
+          "hanzi": "我常在宿舍看书或者跟朋友聊天儿。",
+          "pinyin": "Wǒ cháng zài sùshè kàn shū huòzhě gēn péngyou liáo tiānr.",
+          "spanish": "Suelo leer en el dormitorio o charlar con amigos."
+        },
+        {
+          "hanzi": "晚上我常常听音乐或者看电视。",
+          "pinyin": "Wǎnshang wǒ chángcháng tīng yīnyuè huòzhě kàn diànshì.",
+          "spanish": "Por la noche a menudo escucho música o veo la televisión."
+        }
+      ]
+    },
+    {
+      "id": "phonetics-16-07",
+      "kind": "phonetics",
+      "title": "句重音（4）",
+      "explanation": "los adverbios y complementos adverbiales suelen llevar el acento de frase; los adverbios negativos no se acentúan cuando no enfatizan la negación; en las preguntas con 好吗？ se acentúa 好 y la entonación final sube.",
+      "sourcePage": 7,
+      "examples": [
+        {
+          "hanzi": "她'常常去图书馆。",
+          "pinyin": "Tā chángcháng qù túshūguǎn.",
+          "spanish": "Acento en 常常."
+        },
+        {
+          "hanzi": "我'很少看电视。",
+          "pinyin": "Wǒ hěn shǎo kàn diànshì.",
+          "spanish": "Acento en 很少."
+        },
+        {
+          "hanzi": "你'晚上做什么？",
+          "pinyin": "Nǐ wǎnshang zuò shénme?",
+          "spanish": "Acento en 晚上."
+        },
+        {
+          "hanzi": "她不常看电影。",
+          "pinyin": "Tā bù cháng kàn diànyǐng.",
+          "spanish": "否定副词不重读."
+        },
+        {
+          "hanzi": "你跟我一起去，'好吗？↗",
+          "pinyin": "Nǐ gēn wǒ yìqǐ qù, hǎo ma?",
+          "spanish": "好重读，句尾升调."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-16-1",
+      "section": "1 语音 Phonetics",
+      "instruction": {
+        "zh": "语音",
+        "en": "Phonetics"
+      },
+      "type": "checklist",
+      "sourcePage": 8,
+      "items": [
+        {
+          "id": "ex-16-1-item-1",
+          "prompt": "辨音辨调：wǎnshang / wǎng shang / xiūxi / xiūlǐ / liànxí / liánxì / zīliào / zhīliáo / shēngcí / shēngzì / yùxí / fùxí",
+          "answer": "晚上",
+          "accepted": [
+            "晚上",
+            "网上",
+            "休息",
+            "修理",
+            "练习",
+            "联系",
+            "资料",
+            "治疗",
+            "生词",
+            "生字",
+            "预习",
+            "复习"
+          ],
+          "explanation": "书只印拼音，汉字为本文件转写；wǎng shang→网上、xiūlǐ→修理、liánxì→联系、zhīliáo→治疗、shēngzì→生字 为推断转写，均标记 `unverified`。陷阱是 wǎn/wǎng、xiūxi/xiūlǐ、liàn/lián、zī/zhi、shēngcí/shēngzì、yù/fù 的声母、韵母与声调成对对比，须成对朗读，不是词义练习。",
+          "spotCheck": "unverified",
+          "sourcePage": 8
+        },
+        {
+          "id": "ex-16-1-item-2",
+          "prompt": "多音节连读：túshūguǎn / bówùguǎn / dàshǐguǎn / zhǎnlǎnguǎn / měishùguǎn / tǐyùguǎn / wénhuàguǎn / tiānwénguǎn",
+          "answer": "图书馆",
+          "accepted": [
+            "图书馆",
+            "博物馆",
+            "大使馆",
+            "展览馆",
+            "美术馆",
+            "体育馆",
+            "文化馆",
+            "天文馆"
+          ],
+          "explanation": "书只印拼音，八个连读词的汉字为据拼音转写，书上未印，标记 `unverified`；练习目标是三音节、四音节连读（馆 guǎn 作场所后缀），不是拼写。",
+          "spotCheck": "unverified",
+          "sourcePage": 8
+        },
+        {
+          "id": "ex-16-1-item-3",
+          "prompt": "朗读：见上列三组短语（另见「朗读 Reading aloud」表）",
+          "answer": "见「朗读 Reading aloud」表（书上 五 语音 5 个重音/语调句 + 练习 1（3）24 个朗读短语）。",
+          "accepted": [
+            "见「朗读 Reading aloud」表（书上 五 语音 5 个重音/语调句 + 练习 1（3）24 个朗读短语）。",
+            "见「朗读 Reading aloud」表（书上 五 语音 5 个重音/语调句 + 练习 1（3）24 个朗读短语）"
+          ],
+          "explanation": "朗读题无唯一文字答案；要按 16-4.mp3 跟读，注意状语重读、否定副词不重读、好吗？的「好」重读与句尾升调，以及「跟……一起去」「常/不常/很少 + 动词短语」的搭配。",
+          "spotCheck": "verified",
+          "sourcePage": 8
+        }
+      ]
+    },
+    {
+      "id": "ex-16-2",
+      "section": "2 替换 Substitution exercises",
+      "instruction": {
+        "zh": "替换",
+        "en": "Substitution exercises"
+      },
+      "type": "checklist",
+      "sourcePage": 8,
+      "items": [
+        {
+          "id": "ex-16-2-item-1",
+          "prompt": "（1）你跟我一起去，好吗？—— 好吧。替换：玛丽 / 我朋友 / 她 / 他们 / 我们 / 老师",
+          "answer": "你跟玛丽一起去，好吗？—— 好吧。",
+          "accepted": [
+            "你跟玛丽一起去，好吗？—— 好吧。",
+            "你跟玛丽一起去，好吗？—— 好吧",
+            "Nǐ gēn Mǎlì yìqǐ qù, hǎo ma? —— Hǎo ba.",
+            "¿Vas con María, te parece?",
+            "¿Vas con María, te parece",
+            "你跟我朋友一起去，好吗？—— 好吧。",
+            "你跟我朋友一起去，好吗？—— 好吧",
+            "Nǐ gēn wǒ péngyou yìqǐ qù, hǎo ma? —— Hǎo ba.",
+            "¿Vas con mi amigo, te parece?",
+            "¿Vas con mi amigo, te parece",
+            "你跟她一起去，好吗？—— 好吧。",
+            "你跟她一起去，好吗？—— 好吧",
+            "Nǐ gēn tā yìqǐ qù, hǎo ma? —— Hǎo ba.",
+            "¿Vas con ella, te parece?",
+            "¿Vas con ella, te parece",
+            "你跟他们一起去，好吗？—— 好吧。",
+            "你跟他们一起去，好吗？—— 好吧",
+            "Nǐ gēn tāmen yìqǐ qù, hǎo ma? —— Hǎo ba.",
+            "¿Vas con ellos, te parece?",
+            "¿Vas con ellos, te parece",
+            "你跟我们一起去，好吗？—— 好吧。",
+            "你跟我们一起去，好吗？—— 好吧",
+            "Nǐ gēn wǒmen yìqǐ qù, hǎo ma? —— Hǎo ba.",
+            "¿Vas con nosotros, te parece?",
+            "¿Vas con nosotros, te parece",
+            "你跟老师一起去，好吗？—— 好吧。",
+            "你跟老师一起去，好吗？—— 好吧",
+            "Nǐ gēn lǎoshī yìqǐ qù, hǎo ma? —— Hǎo ba.",
+            "¿Vas con el profesor, te parece?",
+            "¿Vas con el profesor, te parece"
+          ],
+          "explanation": "替换的是「跟我」中的「我」：把替换词放在「跟」后；「好吗？」问句和建议不变，答句仍用「好吧」。",
+          "spotCheck": "verified",
+          "sourcePage": 8
+        },
+        {
+          "id": "ex-16-2-item-2",
+          "prompt": "（2）我常去超市。你呢？—— 我也常去。替换：去公园 / 看电视 / 写汉字 / 预习生词 / 复习课文",
+          "answer": "我常去公园。你呢？—— 我也常去。",
+          "accepted": [
+            "我常去公园。你呢？—— 我也常去。",
+            "我常去公园。你呢？—— 我也常去",
+            "Wǒ cháng qù gōngyuán. Nǐ ne? —— Wǒ yě cháng qù.",
+            "Suelo ir al parque. ¿Y tú?",
+            "Suelo ir al parque. ¿Y tú",
+            "我常看电视。你呢？—— 我也常看。",
+            "我常看电视。你呢？—— 我也常看",
+            "Wǒ cháng kàn diànshì. Nǐ ne? —— Wǒ yě cháng kàn.",
+            "Suelo ver la televisión. ¿Y tú?",
+            "Suelo ver la televisión. ¿Y tú",
+            "我常写汉字。你呢？—— 我也常写。",
+            "我常写汉字。你呢？—— 我也常写",
+            "Wǒ cháng xiě Hànzì. Nǐ ne? —— Wǒ yě cháng xiě.",
+            "Suelo escribir caracteres chinos. ¿Y tú?",
+            "Suelo escribir caracteres chinos. ¿Y tú",
+            "我常预习生词。你呢？—— 我也常预习。",
+            "我常预习生词。你呢？—— 我也常预习",
+            "Wǒ cháng yùxí shēngcí. Nǐ ne? —— Wǒ yě cháng yùxí.",
+            "Suelo preparar el vocabulario. ¿Y tú?",
+            "Suelo preparar el vocabulario. ¿Y tú",
+            "我常复习课文。你呢？—— 我也常复习。",
+            "我常复习课文。你呢？—— 我也常复习",
+            "Wǒ cháng fùxí kèwén. Nǐ ne? —— Wǒ yě cháng fùxí.",
+            "Suelo repasar el texto. ¿Y tú?",
+            "Suelo repasar el texto. ¿Y tú"
+          ],
+          "explanation": "陷阱：答句 B 只重复动词（去/看/写/预习/复习），不能把宾语（公园/电视/汉字/生词/课文）也照抄到「我也常……」后；「常」在动词前。",
+          "spotCheck": "verified",
+          "sourcePage": 8
+        },
+        {
+          "id": "ex-16-2-item-3",
+          "prompt": "（3）你晚上常做什么？—— 我常做练习。替换：去图书馆 / 看电视 / 复习语法 / 预习课文 / 写汉字",
+          "answer": "我常去图书馆。",
+          "accepted": [
+            "我常去图书馆。",
+            "我常去图书馆",
+            "我常看电视。",
+            "我常看电视",
+            "我常复习语法。",
+            "我常复习语法",
+            "我常预习课文。",
+            "我常预习课文",
+            "我常写汉字。",
+            "我常写汉字"
+          ],
+          "answerPinyin": "Wǒ cháng qù túshūguǎn.",
+          "answerSpanish": "Suelo ir a la biblioteca.",
+          "explanation": "问「晚上常做什么」，答「我常 + 动词短语」；替换项整体替换「做练习」。",
+          "spotCheck": "verified",
+          "sourcePage": 8
+        },
+        {
+          "id": "ex-16-2-item-4",
+          "prompt": "（4）你常不常去图书馆？—— 我常去图书馆。替换：看电影 / 复习课文 / 预习生词 / 借书 / 看电视 / 去超市",
+          "answer": "你常不常看电影？—— 我常看电影。",
+          "accepted": [
+            "你常不常看电影？—— 我常看电影。",
+            "你常不常看电影？—— 我常看电影",
+            "Nǐ cháng bu cháng kàn diànyǐng? —— Wǒ cháng kàn diànyǐng.",
+            "¿Ves películas a menudo?",
+            "¿Ves películas a menudo",
+            "你常不常复习课文？—— 我常复习课文。",
+            "你常不常复习课文？—— 我常复习课文",
+            "Nǐ cháng bu cháng fùxí kèwén? —— Wǒ cháng fùxí kèwén.",
+            "¿Repasas el texto a menudo?",
+            "¿Repasas el texto a menudo",
+            "你常不常预习生词？—— 我常预习生词。",
+            "你常不常预习生词？—— 我常预习生词",
+            "Nǐ cháng bu cháng yùxí shēngcí? —— Wǒ cháng yùxí shēngcí.",
+            "¿Preparas el vocabulario a menudo?",
+            "¿Preparas el vocabulario a menudo",
+            "你常不常借书？—— 我常借书。",
+            "你常不常借书？—— 我常借书",
+            "Nǐ cháng bu cháng jiè shū? —— Wǒ cháng jiè shū.",
+            "¿Pides libros prestados a menudo?",
+            "¿Pides libros prestados a menudo",
+            "你常不常看电视？—— 我常看电视。",
+            "你常不常看电视？—— 我常看电视",
+            "Nǐ cháng bu cháng kàn diànshì? —— Wǒ cháng kàn diànshì.",
+            "¿Ves la televisión a menudo?",
+            "¿Ves la televisión a menudo",
+            "你常不常去超市？—— 我常去超市。",
+            "你常不常去超市？—— 我常去超市",
+            "Nǐ cháng bu cháng qù chāoshì? —— Wǒ cháng qù chāoshì.",
+            "¿Vas al supermercado a menudo?",
+            "¿Vas al supermercado a menudo"
+          ],
+          "explanation": "正反疑问句「常不常 + 动词短语」；答句用肯定式「我常 + 动词短语」，不重复「不常」。",
+          "spotCheck": "verified",
+          "sourcePage": 8
+        }
+      ]
+    },
+    {
+      "id": "ex-16-3",
+      "section": "3 选词填空 Choose the right words to fill in the blanks",
+      "instruction": {
+        "zh": "选词填空",
+        "en": "Choose the right words to fill in the blanks"
+      },
+      "type": "typed-fill",
+      "sourcePage": 9,
+      "items": [
+        {
+          "id": "ex-16-3-item-1",
+          "prompt": "晚上我不______看电视。",
+          "answer": "常",
+          "accepted": [
+            "常"
+          ],
+          "answerPinyin": "cháng",
+          "answerSpanish": "a menudo",
+          "explanation": "晚上我不常看电视。 「不常」表示频率低；词库中只有「常」能与「不」构成「不常」。",
+          "spotCheck": "verified",
+          "sourcePage": 9
+        },
+        {
+          "id": "ex-16-3-item-2",
+          "prompt": "明天你______我一起去，怎么样？",
+          "answer": "跟",
+          "accepted": [
+            "跟"
+          ],
+          "answerPinyin": "gēn",
+          "answerSpanish": "con",
+          "explanation": "明天你跟我一起去，怎么样？ 「跟 + 人 + 一起 + 动词」表示 accompaniment；问句用「怎么样」征求意见。",
+          "spotCheck": "verified",
+          "sourcePage": 9
+        },
+        {
+          "id": "ex-16-3-item-3",
+          "prompt": "晚上我做练习______看电视。",
+          "answer": "或者",
+          "accepted": [
+            "或者"
+          ],
+          "answerPinyin": "huòzhě",
+          "answerSpanish": "o",
+          "explanation": "晚上我做练习或者看电视。 这是陈述句，连接两个并列活动用「或者」，不用「还是」。",
+          "spotCheck": "verified",
+          "sourcePage": 9
+        },
+        {
+          "id": "ex-16-3-item-4",
+          "prompt": "今天晚上你复习课文______预习生词？",
+          "answer": "还是",
+          "accepted": [
+            "还是"
+          ],
+          "answerPinyin": "háishi",
+          "answerSpanish": "o",
+          "explanation": "今天晚上你复习课文还是预习生词？ 这是选择问句，必须用「还是」。",
+          "spotCheck": "verified",
+          "sourcePage": 9
+        },
+        {
+          "id": "ex-16-3-item-5",
+          "prompt": "我______在宿舍做练习。",
+          "answer": "总",
+          "accepted": [
+            "总"
+          ],
+          "answerPinyin": "zǒng",
+          "answerSpanish": "siempre",
+          "explanation": "我总在宿舍做练习。 「总（是）」表示一贯如此；副词放在动词「做」前。",
+          "spotCheck": "verified",
+          "sourcePage": 9
+        },
+        {
+          "id": "ex-16-3-item-6",
+          "prompt": "星期天，______我在宿舍休息，______跟朋友一起去公园玩儿。",
+          "answer": "有时候",
+          "accepted": [
+            "有时候"
+          ],
+          "answerPinyin": "Yǒu shíhou",
+          "answerSpanish": "a veces",
+          "explanation": "星期天，有时候我在宿舍休息，有时候跟朋友一起去公园玩儿。 「有时候……有时候……」列举交替的情况；两空填同一个词。",
+          "spotCheck": "verified",
+          "sourcePage": 9
+        },
+        {
+          "id": "ex-16-3-item-7",
+          "prompt": "我总上网跟朋友______。",
+          "answer": "聊天儿",
+          "accepted": [
+            "聊天儿"
+          ],
+          "answerPinyin": "liáo tiānr",
+          "answerSpanish": "charlar",
+          "explanation": "我总上网跟朋友聊天儿。 「跟 + 人 + 聊天儿」固定搭配；「聊天儿」后不能再带宾语。",
+          "spotCheck": "verified",
+          "sourcePage": 9
+        }
+      ]
+    },
+    {
+      "id": "ex-16-4",
+      "section": "4 给下列动词加上适当的宾语 Add proper objects after the following verbs",
+      "instruction": {
+        "zh": "给下列动词加上适当的宾语",
+        "en": "Add proper objects after the following verbs"
+      },
+      "type": "typed-fill",
+      "sourcePage": 9,
+      "items": [
+        {
+          "id": "ex-16-4-item-1",
+          "prompt": "学习　______　______　______　______",
+          "answer": "学习汉语",
+          "accepted": [
+            "学习汉语",
+            "学习课文",
+            "学习生词",
+            "学习语法"
+          ],
+          "explanation": "学习 是及物动词，后接学习的内容（名词短语）；也可说 学习写汉字 等动词短语。",
+          "spotCheck": "verified",
+          "sourcePage": 9
+        },
+        {
+          "id": "ex-16-4-item-2",
+          "prompt": "住　______　______　______　______",
+          "answer": "住宿舍",
+          "accepted": [
+            "住宿舍",
+            "住公寓",
+            "住楼",
+            "住宾馆"
+          ],
+          "explanation": "住 后接居住的处所；本课词汇有 宿舍（sùshè）。",
+          "spotCheck": "verified",
+          "sourcePage": 9
+        },
+        {
+          "id": "ex-16-4-item-3",
+          "prompt": "吃　______　______　______　______",
+          "answer": "吃米饭",
+          "accepted": [
+            "吃米饭",
+            "吃馒头",
+            "吃面条儿",
+            "吃面包"
+          ],
+          "explanation": "吃 的宾语是食物；馒头、面条儿 出现在本课朗读与练习中，未列入生词表。",
+          "spotCheck": "verified",
+          "sourcePage": 9
+        },
+        {
+          "id": "ex-16-4-item-4",
+          "prompt": "喝　______　______　______　______",
+          "answer": "喝水",
+          "accepted": [
+            "喝水",
+            "喝茶",
+            "喝咖啡",
+            "喝啤酒"
+          ],
+          "explanation": "喝 的宾语是饮料；茶、咖啡 出现在语法例句，啤酒 出现在朗读与练习。",
+          "spotCheck": "verified",
+          "sourcePage": 9
+        },
+        {
+          "id": "ex-16-4-item-5",
+          "prompt": "买　______　______　______　______",
+          "answer": "买东西",
+          "accepted": [
+            "买东西",
+            "买书",
+            "买水果",
+            "买衣服"
+          ],
+          "explanation": "买 后接购买的东西；本课词汇有 东西（dōngxi）。",
+          "spotCheck": "verified",
+          "sourcePage": 9
+        },
+        {
+          "id": "ex-16-4-item-6",
+          "prompt": "找　______　______　______　______",
+          "answer": "找老师",
+          "accepted": [
+            "找老师",
+            "找同学",
+            "找朋友",
+            "找词典"
+          ],
+          "explanation": "找 后可接人（寻找某人）或物（寻找某物）；「找老师」也可理解为「问老师」，须看语境。",
+          "spotCheck": "verified",
+          "sourcePage": 9
+        },
+        {
+          "id": "ex-16-4-item-7",
+          "prompt": "借　______　______　______　______",
+          "answer": "借书",
+          "accepted": [
+            "借书",
+            "借词典",
+            "借钱",
+            "借笔"
+          ],
+          "explanation": "借 可指「借入」也可指「借出」；本课「我常借书」指借书（借入）。",
+          "spotCheck": "verified",
+          "sourcePage": 9
+        },
+        {
+          "id": "ex-16-4-item-8",
+          "prompt": "有　______　______　______　______",
+          "answer": "有汉语词典",
+          "accepted": [
+            "有汉语词典",
+            "有书",
+            "有朋友",
+            "有时间"
+          ],
+          "explanation": "有 的宾语可以是具体物品或抽象事物；不能说 *有上课。",
+          "spotCheck": "verified",
+          "sourcePage": 9
+        }
+      ]
+    },
+    {
+      "id": "ex-16-5",
+      "section": "5 组句 Make sentences",
+      "instruction": {
+        "zh": "组句",
+        "en": "Make sentences"
+      },
+      "type": "sentence-build",
+      "sourcePage": 10,
+      "items": [
+        {
+          "id": "ex-16-5-item-1",
+          "prompt": "跟　你　图书馆　一起　去　吧　我",
+          "tokens": [
+            "跟",
+            "你",
+            "图书馆",
+            "一起",
+            "去",
+            "吧",
+            "我"
+          ],
+          "answer": "我跟你一起去图书馆吧。",
+          "accepted": [
+            "我跟你一起去图书馆吧。",
+            "我跟你一起去图书馆吧"
+          ],
+          "answerPinyin": "Wǒ gēn nǐ yìqǐ qù túshūguǎn ba.",
+          "answerSpanish": "Vamos juntos a la biblioteca, ¿te parece?",
+          "explanation": "「跟 + 人 + 一起 + 去 + 地点 + 吧」；也可说「你跟我一起去图书馆吧」，但主语「我」已在词表中，按此排序。",
+          "spotCheck": "verified",
+          "sourcePage": 10
+        },
+        {
+          "id": "ex-16-5-item-2",
+          "prompt": "我　电影　看　很少　电视　也　看　不常",
+          "tokens": [
+            "我",
+            "电影",
+            "看",
+            "很少",
+            "电视",
+            "也",
+            "看",
+            "不常"
+          ],
+          "answer": "我很少看电影，也不常看电视。",
+          "accepted": [
+            "我很少看电影，也不常看电视。",
+            "我很少看电影，也不常看电视"
+          ],
+          "answerPinyin": "Wǒ hěn shǎo kàn diànyǐng, yě bù cháng kàn diànshì.",
+          "answerSpanish": "Rara vez veo películas y tampoco veo mucho la televisión.",
+          "explanation": "「很少 + 动词短语」与「不常 + 动词短语」并列，副词都在动词前；「也」提出另一项同样情况。",
+          "spotCheck": "verified",
+          "sourcePage": 10
+        },
+        {
+          "id": "ex-16-5-item-3",
+          "prompt": "我　上网　或者　资料　查　跟　聊天儿　朋友　常",
+          "tokens": [
+            "我",
+            "上网",
+            "或者",
+            "资料",
+            "查",
+            "跟",
+            "聊天儿",
+            "朋友",
+            "常"
+          ],
+          "answer": "我常上网查资料或者跟朋友聊天儿。",
+          "accepted": [
+            "我常上网查资料或者跟朋友聊天儿。",
+            "我常上网查资料或者跟朋友聊天儿"
+          ],
+          "answerPinyin": "Wǒ cháng shàngwǎng chá zīliào huòzhě gēn péngyou liáo tiānr.",
+          "answerSpanish": "Suelo buscar información en internet o charlar con amigos.",
+          "explanation": "陈述句连接两个活动用「或者」；「常」统辖两个并列动词短语，放在「上网」前。",
+          "spotCheck": "verified",
+          "sourcePage": 10
+        },
+        {
+          "id": "ex-16-5-item-4",
+          "prompt": "下午　玛丽　我　一起　去　跟　银行",
+          "tokens": [
+            "下午",
+            "玛丽",
+            "我",
+            "一起",
+            "去",
+            "跟",
+            "银行"
+          ],
+          "answer": "下午我跟玛丽一起去银行。",
+          "accepted": [
+            "下午我跟玛丽一起去银行。",
+            "下午我跟玛丽一起去银行"
+          ],
+          "answerPinyin": "Xiàwǔ wǒ gēn Mǎlì yìqǐ qù yínháng.",
+          "answerSpanish": "Por la tarde voy con María al banco.",
+          "explanation": "时间词「下午」可位于主语前；「跟 + 人 + 一起 + 去 + 地点」；也可说「下午玛丽跟我一起去银行」。",
+          "spotCheck": "verified",
+          "sourcePage": 10
+        },
+        {
+          "id": "ex-16-5-item-5",
+          "prompt": "我　不　太　宿舍楼　住　的　安静　那个",
+          "tokens": [
+            "我",
+            "不",
+            "太",
+            "宿舍楼",
+            "住",
+            "的",
+            "安静",
+            "那个"
+          ],
+          "answer": "我住的那个宿舍楼不太安静。",
+          "accepted": [
+            "我住的那个宿舍楼不太安静。",
+            "我住的那个宿舍楼不太安静"
+          ],
+          "answerPinyin": "Wǒ zhù de nàge sùshèlóu bú tài ānjìng.",
+          "answerSpanish": "Ese edificio de dormitorios donde vivo no es muy tranquilo.",
+          "explanation": "陷阱：语序是「我住的那个宿舍楼」（主语 + 住的 + 那个 + 名词）+ 「不太安静」（不 + 太 + 形容词）；「的」不能丢。",
+          "spotCheck": "verified",
+          "sourcePage": 10
+        },
+        {
+          "id": "ex-16-5-item-6",
+          "prompt": "她　常　在　不　图书馆　看　中文杂志",
+          "tokens": [
+            "她",
+            "常",
+            "在",
+            "不",
+            "图书馆",
+            "看",
+            "中文杂志"
+          ],
+          "answer": "她不常在图书馆看中文杂志。",
+          "accepted": [
+            "她不常在图书馆看中文杂志。",
+            "她不常在图书馆看中文杂志"
+          ],
+          "answerPinyin": "Tā bù cháng zài túshūguǎn kàn Zhōngwén zázhì.",
+          "answerSpanish": "Ella no suele leer revistas chinas en la biblioteca.",
+          "explanation": "「不常」作状语修饰「在图书馆看中文杂志」；地点短语「在图书馆」在动词「看」前；不说 *她常不在图书馆看书。",
+          "spotCheck": "verified",
+          "sourcePage": 10
+        },
+        {
+          "id": "ex-16-5-item-7",
+          "prompt": "我　生词　晚上　预习　课文　复习",
+          "tokens": [
+            "我",
+            "生词",
+            "晚上",
+            "预习",
+            "课文",
+            "复习"
+          ],
+          "answer": "晚上我预习生词，复习课文。",
+          "accepted": [
+            "晚上我预习生词，复习课文。",
+            "晚上我预习生词，复习课文"
+          ],
+          "answerPinyin": "Wǎnshang wǒ yùxí shēngcí, fùxí kèwén.",
+          "answerSpanish": "Por la noche preparo el vocabulario y repaso el texto.",
+          "explanation": "时间词「晚上」可在句首或主语后；「预习生词」与「复习课文」是两个并列动宾短语，顺序按课本搭配。",
+          "spotCheck": "verified",
+          "sourcePage": 10
+        }
+      ]
+    },
+    {
+      "id": "ex-16-6",
+      "section": "6 根据实际情况回答问题 Answer the questions according to the actual situations",
+      "instruction": {
+        "zh": "根据实际情况回答问题",
+        "en": "Answer the questions according to the actual situations"
+      },
+      "type": "checklist",
+      "sourcePage": 10,
+      "items": [
+        {
+          "id": "ex-16-6-item-1",
+          "prompt": "你常看中国电影吗？",
+          "answer": "我常看中国电影。",
+          "accepted": [
+            "我常看中国电影。",
+            "我常看中国电影"
+          ],
+          "answerPinyin": "Wǒ cháng kàn Zhōngguó diànyǐng.",
+          "answerSpanish": "Suelo ver películas chinas.",
+          "explanation": "问「常……吗？」用频率副词回答；也可答 我很少看中国电影。",
+          "spotCheck": "verified",
+          "sourcePage": 10
+        },
+        {
+          "id": "ex-16-6-item-2",
+          "prompt": "你常去超市吗？",
+          "answer": "我常去超市。",
+          "accepted": [
+            "我常去超市。",
+            "我常去超市"
+          ],
+          "answerPinyin": "Wǒ cháng qù chāoshì.",
+          "answerSpanish": "Suelo ir al supermercado.",
+          "explanation": "问「常去……吗？」答「我常去 + 地点」或「我不常去……」。",
+          "spotCheck": "verified",
+          "sourcePage": 10
+        },
+        {
+          "id": "ex-16-6-item-3",
+          "prompt": "晚上你常做什么？",
+          "answer": "晚上我常复习课文，预习生词，或者做练习。",
+          "accepted": [
+            "晚上我常复习课文，预习生词，或者做练习。",
+            "晚上我常复习课文，预习生词，或者做练习"
+          ],
+          "answerPinyin": "Wǎnshang wǒ cháng fùxí kèwén, yùxí shēngcí, huòzhě zuò liànxí.",
+          "answerSpanish": "Por la noche suelo repasar el texto, preparar el vocabulario o hacer ejercicios.",
+          "explanation": "时间词「晚上」放句首或主语后；陈述句并列用「或者」。",
+          "spotCheck": "verified",
+          "sourcePage": 10
+        },
+        {
+          "id": "ex-16-6-item-4",
+          "prompt": "你常跟同学一起聊天儿吗？",
+          "answer": "我常跟同学一起聊天儿。",
+          "accepted": [
+            "我常跟同学一起聊天儿。",
+            "我常跟同学一起聊天儿"
+          ],
+          "answerPinyin": "Wǒ cháng gēn tóngxué yìqǐ liáo tiānr.",
+          "answerSpanish": "Suelo charlar con mis compañeros.",
+          "explanation": "「跟 + 人 + 一起 + 聊天儿」；「常」放在「跟……」前。",
+          "spotCheck": "verified",
+          "sourcePage": 10
+        },
+        {
+          "id": "ex-16-6-item-5",
+          "prompt": "你常预习生词吗？",
+          "answer": "我常预习生词。",
+          "accepted": [
+            "我常预习生词。",
+            "我常预习生词"
+          ],
+          "answerPinyin": "Wǒ cháng yùxí shēngcí.",
+          "answerSpanish": "Suelo preparar el vocabulario nuevo.",
+          "explanation": "直接重复问句的动词短语即可。",
+          "spotCheck": "verified",
+          "sourcePage": 10
+        },
+        {
+          "id": "ex-16-6-item-6",
+          "prompt": "你常上网吗？你上网做什么？",
+          "answer": "我常上网查资料。",
+          "accepted": [
+            "我常上网查资料。",
+            "我常上网查资料"
+          ],
+          "answerPinyin": "Wǒ cháng shàngwǎng chá zīliào.",
+          "answerSpanish": "Suelo buscar información en internet.",
+          "explanation": "两个问题分别回答「常上网」和「上网做什么」；也可答 我常上网跟朋友聊天儿。",
+          "spotCheck": "verified",
+          "sourcePage": 10
+        },
+        {
+          "id": "ex-16-6-item-7",
+          "prompt": "上课的时候，老师常问你问题（wèntí, question）吗？",
+          "answer": "上课的时候，老师常问我问题。",
+          "accepted": [
+            "上课的时候，老师常问我问题。",
+            "上课的时候，老师常问我问题"
+          ],
+          "answerPinyin": "Shàngkè de shíhou, lǎoshī cháng wèn wǒ wèntí.",
+          "answerSpanish": "En clase el profesor suele hacerme preguntas.",
+          "explanation": "「上课的时候」作时间状语；「问 + 人 + 问题」双宾语。",
+          "spotCheck": "verified",
+          "sourcePage": 10
+        },
+        {
+          "id": "ex-16-6-item-8",
+          "prompt": "你常问老师问题吗？",
+          "answer": "我常问老师问题。",
+          "accepted": [
+            "我常问老师问题。",
+            "我常问老师问题"
+          ],
+          "answerPinyin": "Wǒ cháng wèn lǎoshī wèntí.",
+          "answerSpanish": "Suelo hacerle preguntas al profesor.",
+          "explanation": "与上一题方向相反：「问 + 老师 + 问题」；不要说 *我问问题老师。",
+          "spotCheck": "verified",
+          "sourcePage": 10
+        },
+        {
+          "id": "ex-16-6-item-9",
+          "prompt": "你常喝啤酒吗？",
+          "answer": "我不常喝啤酒。",
+          "accepted": [
+            "我不常喝啤酒。",
+            "我不常喝啤酒"
+          ],
+          "answerPinyin": "Wǒ bù cháng hē píjiǔ.",
+          "answerSpanish": "No suelo beber cerveza.",
+          "explanation": "「不常」表示频率低；也可答 我很少喝啤酒。",
+          "spotCheck": "verified",
+          "sourcePage": 10
+        },
+        {
+          "id": "ex-16-6-item-10",
+          "prompt": "星期六或者星期日你常做什么？",
+          "answer": "星期六或者星期日我有时候在宿舍休息，有时候跟朋友一起去公园玩儿。",
+          "accepted": [
+            "星期六或者星期日我有时候在宿舍休息，有时候跟朋友一起去公园玩儿。",
+            "星期六或者星期日我有时候在宿舍休息，有时候跟朋友一起去公园玩儿"
+          ],
+          "answerPinyin": "Xīngqīliù huòzhě Xīngqīrì wǒ yǒu shíhou zài sùshè xiūxi, yǒu shíhou gēn péngyou yìqǐ qù gōngyuán wánr.",
+          "answerSpanish": "Los sábados o domingos a veces descanso en el dormitorio y a veces voy con amigos al parque a pasear.",
+          "explanation": "问「什么时候常做什么」，时间词在句首；「有时候……有时候……」列举两种活动；陈述句连接星期用「或者」。",
+          "spotCheck": "verified",
+          "sourcePage": 10
+        }
+      ]
+    },
+    {
+      "id": "ex-16-7",
+      "section": "7 改错句 Correct the sentences",
+      "instruction": {
+        "zh": "改错句",
+        "en": "Correct the sentences"
+      },
+      "type": "checklist",
+      "sourcePage": 11,
+      "items": [
+        {
+          "id": "ex-16-7-item-1",
+          "prompt": "我们班有十八个留学生们。",
+          "answer": "我们班有十八个留学生。",
+          "accepted": [
+            "我们班有十八个留学生。",
+            "我们班有十八个留学生"
+          ],
+          "answerPinyin": "Wǒmen bān yǒu shíbā ge liúxuéshēng.",
+          "answerSpanish": "En nuestra clase hay dieciocho estudiantes extranjeros.",
+          "explanation": "数量词「十八个」后不能再用复数「们」；名词前已有具体数量时去掉「们」。",
+          "spotCheck": "verified",
+          "sourcePage": 11
+        },
+        {
+          "id": "ex-16-7-item-2",
+          "prompt": "我有一汉语词典。",
+          "answer": "我有一本汉语词典。",
+          "accepted": [
+            "我有一本汉语词典。",
+            "我有一本汉语词典"
+          ],
+          "answerPinyin": "Wǒ yǒu yì běn Hànyǔ cídiǎn.",
+          "answerSpanish": "Tengo un diccionario de chino.",
+          "explanation": "陷阱：单数可数名词「词典」前要加量词「本」；「一本」不能省略。",
+          "spotCheck": "verified",
+          "sourcePage": 11
+        },
+        {
+          "id": "ex-16-7-item-3",
+          "prompt": "我们的学校是很大。",
+          "answer": "我们的学校很大。",
+          "accepted": [
+            "我们的学校很大。",
+            "我们的学校很大"
+          ],
+          "answerPinyin": "Wǒmen de xuéxiào hěn dà.",
+          "answerSpanish": "Nuestra escuela es muy grande.",
+          "explanation": "形容词谓语句不用「是」；「很大」直接作谓语（「是……的」结构除外）。",
+          "spotCheck": "verified",
+          "sourcePage": 11
+        },
+        {
+          "id": "ex-16-7-item-4",
+          "prompt": "我明天下午有上课。",
+          "answer": "我明天下午上课。",
+          "accepted": [
+            "我明天下午上课。",
+            "我明天下午上课"
+          ],
+          "answerPinyin": "Wǒ míngtiān xiàwǔ shàngkè.",
+          "answerSpanish": "Mañana por la tarde tengo clase.",
+          "explanation": "「上课」本身是动词，前面不能加「有」；时间状语「明天下午」放在动词前。",
+          "spotCheck": "verified",
+          "sourcePage": 11
+        },
+        {
+          "id": "ex-16-7-item-5",
+          "prompt": "我是这个大学的学生，也我弟弟是。",
+          "answer": "我是这个大学的学生，我弟弟也是。",
+          "accepted": [
+            "我是这个大学的学生，我弟弟也是。",
+            "我是这个大学的学生，我弟弟也是"
+          ],
+          "answerPinyin": "Wǒ shì zhège dàxué de xuésheng, wǒ dìdi yě shì.",
+          "answerSpanish": "Soy estudiante de esta universidad, y mi hermano también.",
+          "explanation": "「也」是副词，要放在主语「我弟弟」后、动词「是」前；不能说 *也我弟弟是。",
+          "spotCheck": "verified",
+          "sourcePage": 11
+        },
+        {
+          "id": "ex-16-7-item-6",
+          "prompt": "都我爸爸妈妈是大夫。",
+          "answer": "我爸爸妈妈都是大夫。",
+          "accepted": [
+            "我爸爸妈妈都是大夫。",
+            "我爸爸妈妈都是大夫"
+          ],
+          "answerPinyin": "Wǒ bàba māma dōu shì dàifu.",
+          "answerSpanish": "Mis padres son ambos médicos.",
+          "explanation": "「都」是副词，放在主语「我爸爸妈妈」后、动词「是」前；不能说 *都我爸爸妈妈是大夫。",
+          "spotCheck": "verified",
+          "sourcePage": 11
+        }
+      ]
+    },
+    {
+      "id": "ex-16-8",
+      "section": "8 交际会话 Communication",
+      "instruction": {
+        "zh": "交际会话",
+        "en": "Communication"
+      },
+      "type": "checklist",
+      "sourcePage": 11,
+      "items": [
+        {
+          "id": "ex-16-8-item-1",
+          "prompt": "（1）商量 Discussing\n① A: 晚上你有事儿（shìr, matter, business）吗？\nB: 没有。\nA: 咱们一起去公园，好吗？\nB: 好啊。\n② A: 晚上有个好电影，你看吗？\nB: 看。你呢？\nA: 我也看。咱们一起去吧。\nB: 好。",
+          "answer": "晚上你有事儿吗？—— B: 没有。—— A: 咱们一起去公园，好吗？—— B: 好啊。",
+          "accepted": [
+            "晚上你有事儿吗？—— B: 没有。—— A: 咱们一起去公园，好吗？—— B: 好啊。",
+            "晚上你有事儿吗？—— B: 没有。—— A: 咱们一起去公园，好吗？—— B: 好啊",
+            "Wǎnshang nǐ yǒu shìr ma? —— B: Méiyǒu. —— A: Zánmen yìqǐ qù gōngyuán, hǎo ma? —— B: Hǎo a.",
+            "¿Esta noche tienes algo que hacer?",
+            "¿Esta noche tienes algo que hacer",
+            "晚上有个好电影，你看吗？—— B: 看。你呢？—— A: 我也看。咱们一起去吧。—— B: 好。",
+            "晚上有个好电影，你看吗？—— B: 看。你呢？—— A: 我也看。咱们一起去吧。—— B: 好",
+            "Wǎnshang yǒu ge hǎo diànyǐng, nǐ kàn ma? —— B: Kàn. Nǐ ne? —— A: Wǒ yě kàn. Zánmen yìqǐ qù ba. —— B: Hǎo.",
+            "Esta noche dan una buena película, ¿la ves?",
+            "Esta noche dan una buena película, ¿la ves"
+          ],
+          "explanation": "商量用「好吗？」或「……吧」提出建议；答应用「好啊」「好」。注意 ② 的「你呢？」是省略问句，承接上文「你看吗？」。",
+          "spotCheck": "verified",
+          "sourcePage": 11
+        }
+      ]
+    },
+    {
+      "id": "ex-16-9",
+      "section": "9 读后复述 Read and retell",
+      "instruction": {
+        "zh": "读后复述",
+        "en": "Read and retell"
+      },
+      "type": "checklist",
+      "sourcePage": 12,
+      "items": [
+        {
+          "id": "ex-16-9-item-1",
+          "prompt": "我的宿舍不太安静，所以（suǒyǐ, so）下午我常去图书馆学习。我在那儿看书，看中文杂志，有时候还在那儿看中国电影和电视剧（现在我很少看英文的东西）。有时候上网跟朋友聊天儿，有时候发微信或者收发邮件。晚上，我常复习课文，预习生词，或者做练习，写汉字。星期六和星期日，我在宿舍休息，有时候跟朋友去公园玩儿，或者去超市买东西。",
+          "answer": "我的宿舍不太安静，所以下午我常去图书馆学习；我在那儿看书、看中文杂志，有时候还看中国电影和电视剧。我有时候上网跟朋友聊天儿，有时候发微信或者收发邮件。晚上我常复习课文、预习生词、做练习或者写汉字。星期六和星期日我在宿舍休息，有时候跟朋友去公园玩儿，或者去超市买东西。",
+          "accepted": [
+            "我的宿舍不太安静，所以下午我常去图书馆学习；我在那儿看书、看中文杂志，有时候还看中国电影和电视剧。我有时候上网跟朋友聊天儿，有时候发微信或者收发邮件。晚上我常复习课文、预习生词、做练习或者写汉字。星期六和星期日我在宿舍休息，有时候跟朋友去公园玩儿，或者去超市买东西。",
+            "我的宿舍不太安静，所以下午我常去图书馆学习；我在那儿看书、看中文杂志，有时候还看中国电影和电视剧。我有时候上网跟朋友聊天儿，有时候发微信或者收发邮件。晚上我常复习课文、预习生词、做练习或者写汉字。星期六和星期日我在宿舍休息，有时候跟朋友去公园玩儿，或者去超市买东西"
+          ],
+          "answerPinyin": "Wǒ de sùshè bú tài ānjìng, suǒyǐ xiàwǔ wǒ cháng qù túshūguǎn xuéxí; wǒ zài nàr kàn shū, kàn Zhōngwén zázhì, yǒu shíhou hái kàn Zhōngguó diànyǐng hé diànshìjù. Wǒ yǒu shíhou shàngwǎng gēn péngyou liáo tiānr, yǒu shíhou fā wēixìn huòzhě shōufā yóujiàn. Wǎnshang wǒ cháng fùxí kèwén, yùxí shēngcí, zuò liànxí huòzhě xiě Hànzì. Xīngqīliù hé Xīngqīrì wǒ zài sùshè xiūxi, yǒu shíhou gēn péngyou qù gōngyuán wánr, huòzhě qù chāoshì mǎi dōngxi.",
+          "answerSpanish": "Mi dormitorio no es muy tranquilo, así que por la tarde suelo ir a la biblioteca a estudiar; allí leo libros, leo revistas chinas y a veces también veo películas y series chinas. A veces uso internet para charlar con amigos, a veces envío mensajes de WeChat o correos. Por la noche suelo repasar el texto, preparar el vocabulario nuevo, hacer ejercicios o escribir caracteres. Los sábados y domingos descanso en el dormitorio; a veces voy con amigos al parque a pasear o al supermercado a comprar cosas.",
+          "explanation": "复述保持第一人称「我」和原文顺序（宿舍 → 图书馆 → 上网 → 晚上 → 周末），保留「常/有时候/很少」等频率副词和「或者」的陈述句用法。",
+          "spotCheck": "verified",
+          "sourcePage": 12
+        }
+      ]
+    },
+    {
+      "id": "ex-16-10",
+      "section": "10 写汉字 Write the characters",
+      "instruction": {
+        "zh": "写汉字",
+        "en": "Write the characters"
+      },
+      "type": "checklist",
+      "sourcePage": 12,
+      "items": [
+        {
+          "id": "ex-16-10-item-1",
+          "prompt": "安 ān",
+          "answer": "安",
+          "accepted": [
+            "安"
+          ],
+          "answerPinyin": "ān",
+          "answerSpanish": "paz, tranquilo; 安静",
+          "spotCheck": "verified",
+          "sourcePage": 12
+        },
+        {
+          "id": "ex-16-10-item-2",
+          "prompt": "常 cháng",
+          "answer": "常",
+          "accepted": [
+            "常"
+          ],
+          "answerPinyin": "cháng",
+          "answerSpanish": "a menudo, frecuente; 常常",
+          "spotCheck": "verified",
+          "sourcePage": 12
+        },
+        {
+          "id": "ex-16-10-item-3",
+          "prompt": "跟 gēn",
+          "answer": "跟",
+          "accepted": [
+            "跟"
+          ],
+          "answerPinyin": "gēn",
+          "answerSpanish": "con; seguir",
+          "spotCheck": "verified",
+          "sourcePage": 12
+        },
+        {
+          "id": "ex-16-10-item-4",
+          "prompt": "走 zǒu",
+          "answer": "走",
+          "accepted": [
+            "走"
+          ],
+          "answerPinyin": "zǒu",
+          "answerSpanish": "caminar, irse",
+          "spotCheck": "verified",
+          "sourcePage": 12
+        },
+        {
+          "id": "ex-16-10-item-5",
+          "prompt": "超 chāo",
+          "answer": "超",
+          "accepted": [
+            "超"
+          ],
+          "answerPinyin": "chāo",
+          "answerSpanish": "superar, exceder; 超市",
+          "spotCheck": "verified",
+          "sourcePage": 12
+        },
+        {
+          "id": "ex-16-10-item-6",
+          "prompt": "市 shì",
+          "answer": "市",
+          "accepted": [
+            "市"
+          ],
+          "answerPinyin": "shì",
+          "answerSpanish": "mercado, ciudad; 超市",
+          "spotCheck": "verified",
+          "sourcePage": 12
+        },
+        {
+          "id": "ex-16-10-item-7",
+          "prompt": "练 liàn",
+          "answer": "练",
+          "accepted": [
+            "练"
+          ],
+          "answerPinyin": "liàn",
+          "answerSpanish": "practicar; 练习",
+          "spotCheck": "verified",
+          "sourcePage": 12
+        },
+        {
+          "id": "ex-16-10-item-8",
+          "prompt": "网 wǎng",
+          "answer": "网",
+          "accepted": [
+            "网"
+          ],
+          "answerPinyin": "wǎng",
+          "answerSpanish": "red; 上网",
+          "spotCheck": "verified",
+          "sourcePage": 12
+        },
+        {
+          "id": "ex-16-10-item-9",
+          "prompt": "借 jiè",
+          "answer": "借",
+          "accepted": [
+            "借"
+          ],
+          "answerPinyin": "jiè",
+          "answerSpanish": "pedir prestado, prestar",
+          "spotCheck": "verified",
+          "sourcePage": 12
+        },
+        {
+          "id": "ex-16-10-item-10",
+          "prompt": "时 shí",
+          "answer": "时",
+          "accepted": [
+            "时"
+          ],
+          "answerPinyin": "shí",
+          "answerSpanish": "tiempo; 时候",
+          "spotCheck": "verified",
+          "sourcePage": 12
+        },
+        {
+          "id": "ex-16-10-item-11",
+          "prompt": "候 hòu",
+          "answer": "候",
+          "accepted": [
+            "候"
+          ],
+          "answerPinyin": "hòu",
+          "answerSpanish": "tiempo; 时候",
+          "spotCheck": "verified",
+          "sourcePage": 12
+        },
+        {
+          "id": "ex-16-10-item-12",
+          "prompt": "查 chá",
+          "answer": "查",
+          "accepted": [
+            "查"
+          ],
+          "answerPinyin": "chá",
+          "answerSpanish": "consultar, buscar",
+          "spotCheck": "verified",
+          "sourcePage": 12
+        },
+        {
+          "id": "ex-16-10-item-13",
+          "prompt": "视 shì",
+          "answer": "视",
+          "accepted": [
+            "视"
+          ],
+          "answerPinyin": "shì",
+          "answerSpanish": "mirar, observar; 电视",
+          "explanation": "写汉字题没有判断性答案：按书上的笔顺格描摹即可（书 p.12 印 安 常 跟，书 p.13 印 走 超 市 练 网 借 时 候 查 视），须注意 跟/超/候 的笔顺；本表西班牙语释义为参考义，不是书上印的释义。",
+          "spotCheck": "verified",
+          "sourcePage": 12
+        }
+      ]
+    }
+  ]
+}
