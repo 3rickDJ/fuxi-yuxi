@@ -1,0 +1,1239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>学习 · 四个方向</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --text: #1c1917;
+  --muted: #57534e;
+  --accent: #b91c1c;
+  --accent-text: #ffffff;
+  --border: #e7e0d8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171412;
+    --surface: #211d1a;
+    --text: #f5f0e8;
+    --muted: #c7bdb1;
+    --accent: #ef4444;
+    --accent-text: #1c1917;
+    --border: #3a332d;
+  }
+}
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  font-size: 100%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+}
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: min(100%, 40rem);
+  margin: 0 auto;
+}
+.top {
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem 0.5rem;
+}
+.title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+h1 {
+  font-size: 1.6rem;
+  line-height: 1.3;
+  margin: 0 0 0.5rem;
+}
+h2 {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  margin: 0 0 0.5rem;
+}
+p { margin: 0 0 0.75rem; }
+p:last-child { margin-bottom: 0; }
+.card-meta {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.prompt-instruction { font-size: 0.95rem; margin: 0; }
+.help-hint { font-size: 0.85rem; margin: 0.5rem 0 0; color: var(--muted); }
+.audio-status { font-size: 0.9rem; color: var(--muted); }
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.streak-inline { margin: 0.35rem 0 0; text-align: right; }
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.6rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  text-align: center;
+}
+.summary-item strong {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+.metric-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.metric-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+main {
+  flex: 1 1 auto;
+  padding: 0.25rem 1rem 1rem;
+  overflow-y: auto;
+}
+
+.btn {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.btn.wide { width: 100%; }
+.btn.small {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.9rem;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.btn:disabled:hover { border-color: var(--border); }
+.btn[aria-pressed="true"] { border-color: var(--accent); }
+
+.fronts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.5rem 0 0.75rem;
+}
+.front {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.6rem 0.7rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.front:hover { border-color: var(--accent); }
+.front[aria-pressed="true"] { border-color: var(--accent); }
+.front-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.front-name { font-size: 1.05rem; font-weight: 600; }
+.front-due { font-size: 0.8rem; color: var(--muted); }
+.front-task { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+.front-flag {
+  align-self: flex-start;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.priority-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+
+.session-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.5rem;
+}
+.session-head h2 { margin: 0 0 0.25rem; }
+.mix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mix-item {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.mix-item.lead {
+  border-color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.card {
+  display: block;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+.item-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.item-meta .card-meta { margin: 0; }
+.meta-actions { display: flex; align-items: center; gap: 0.5rem; }
+.spot-check {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.help-btn {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+.help-btn:hover { border-color: var(--accent); }
+.stem { padding: 0.25rem 0; border-radius: 0.6rem; }
+.stem .prompt-instruction { font-weight: 600; }
+
+.audio-area {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.5rem 0 0.75rem;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.option:hover { border-color: var(--accent); }
+.option[aria-pressed="true"] { border-color: var(--accent); }
+.option[aria-disabled="true"] { cursor: default; }
+.opt-key {
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.opt-text { flex: 1 1 auto; font-size: 0.95rem; }
+.opt-mark { flex: 0 0 auto; font-size: 0.85rem; font-weight: 600; }
+.option.correct { border-color: #15803d; }
+.option.correct .opt-mark { color: #15803d; }
+.option.wrong { border-color: var(--accent); background: var(--bg); }
+.option.wrong .opt-mark { color: var(--accent); }
+@media (prefers-color-scheme: dark) {
+  .option.correct { border-color: #4ade80; }
+  .option.correct .opt-mark { color: #4ade80; }
+}
+
+.transcript-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.transcript {
+  padding: 0.6rem 0.7rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.6rem;
+  background: var(--bg);
+  font-size: 1.15rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.transcript .transcript-pinyin {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.transcript.masked { filter: blur(5px); user-select: none; }
+
+.feedback {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+.exercise-status {
+  margin: 0 0 0.5rem;
+  min-height: 1.6rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.exercise-status.correct { color: #15803d; }
+.exercise-status.wrong {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--accent);
+}
+@media (prefers-color-scheme: dark) {
+  .exercise-status.correct { color: #4ade80; }
+}
+.answer-line { font-size: 1.05rem; font-weight: 600; margin: 0 0 0.4rem; }
+.answer-gloss { font-size: 0.95rem; font-weight: 400; color: var(--muted); }
+.rule-line { font-size: 0.9rem; margin: 0 0 0.4rem; }
+.recycle-line { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+.due-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.due-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--bg);
+  font-size: 0.95rem;
+}
+.due-list .due-name { font-weight: 600; }
+.prompt-hanzi {
+  font-size: clamp(2.75rem, 12vw, 4.5rem);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  margin: 0.5rem 0 1rem;
+}
+.recall-prompt {
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  line-height: 1.35;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+.footer-hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+
+.sheet-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+}
+.sheet {
+  width: min(100%, 40rem);
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--border);
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: var(--surface);
+  color: var(--text);
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.sheet-head h2 { margin: 0; }
+.lang-toggle { display: flex; gap: 0.5rem; margin: 0.5rem 0 0.75rem; }
+.lang-toggle .btn[aria-pressed="true"] { border-color: var(--accent); font-weight: 600; }
+.help-line { font-size: 0.95rem; margin: 0 0 0.5rem; }
+.front-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+}
+.front-stats div {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--bg);
+}
+.front-stats dt { font-size: 0.8rem; color: var(--muted); }
+.front-stats dd { margin: 0; font-size: 0.95rem; overflow-wrap: anywhere; }
+.sheet .btn.wide { margin-top: 0.75rem; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="title-row">
+      <div>
+        <p class="card-meta">第 17–18 课 · 汉语教程 1下</p>
+        <h1>今日学习</h1>
+      </div>
+      <button type="button" class="btn small" id="escapeBtn" aria-pressed="false">只做到期复习</button>
+    </div>
+    <div class="summary" aria-label="学习进度概览">
+      <div class="summary-item">
+        <span class="metric-label">到期</span>
+        <strong>23</strong>
+        <span class="metric-sub">张卡片</span>
+      </div>
+      <div class="summary-item">
+        <span class="metric-label">记忆保持</span>
+        <strong>87%</strong>
+        <span class="metric-sub">期望 90%</span>
+      </div>
+    </div>
+    <p class="metric-sub streak-inline">连续 4 天（次要指标）</p>
+  </header>
+
+  <main id="main">
+    <div id="mixedView">
+      <nav class="fronts" aria-label="四个方向">
+        <button type="button" class="front" data-front="listen" aria-haspopup="dialog">
+          <span class="front-head">
+            <span class="front-name">听 · 听力</span>
+            <span class="front-due">到期 5</span>
+          </span>
+          <span class="front-task">下次：听句子选意思</span>
+          <span class="front-flag" data-flag="listen" hidden>✓ 本次优先</span>
+        </button>
+        <button type="button" class="front" data-front="speak" aria-haspopup="dialog">
+          <span class="front-head">
+            <span class="front-name">说 · 口语</span>
+            <span class="front-due">到期 4</span>
+          </span>
+          <span class="front-task">下次：跟读句子</span>
+          <span class="front-flag" data-flag="speak" hidden>✓ 本次优先</span>
+        </button>
+        <button type="button" class="front" data-front="read" aria-haspopup="dialog">
+          <span class="front-head">
+            <span class="front-name">读 · 阅读</span>
+            <span class="front-due">到期 8</span>
+          </span>
+          <span class="front-task">下次：读句子</span>
+          <span class="front-flag" data-flag="read" hidden>✓ 本次优先</span>
+        </button>
+        <button type="button" class="front" data-front="write" aria-haspopup="dialog">
+          <span class="front-head">
+            <span class="front-name">写 · 写作</span>
+            <span class="front-due">到期 6</span>
+          </span>
+          <span class="front-task">下次：组句</span>
+          <span class="front-flag" data-flag="write" hidden>✓ 本次优先</span>
+        </button>
+      </nav>
+      <p class="priority-note" id="priorityNote" hidden></p>
+
+      <div class="session-head">
+        <div>
+          <h2>本次混学</h2>
+          <p class="card-meta" id="remainMeta">剩余 15 分钟 · 今日 15 分钟</p>
+        </div>
+        <ul class="mix" aria-label="本次方向时间分配：听 5 分钟，说 4 分钟，读 4 分钟，写 2 分钟">
+          <li class="mix-item lead">听 5′</li>
+          <li class="mix-item lead">说 4′</li>
+          <li class="mix-item">读 4′</li>
+          <li class="mix-item">写 2′</li>
+        </ul>
+      </div>
+
+      <section class="card" id="listenCard" aria-labelledby="listenHeading">
+        <div class="item-meta">
+          <p class="card-meta" id="itemMeta">听力 · 第 1/3 项</p>
+          <div class="meta-actions">
+            <span class="spot-check">离线可用</span>
+            <button type="button" class="help-btn" id="itemHelpBtn" aria-label="打开题目提示：拼音与意思">?</button>
+          </div>
+        </div>
+        <div class="stem" id="listenStem">
+          <p class="prompt-instruction" id="listenHeading">听录音，选出意思。长按题目或点 ? 看提示。</p>
+        </div>
+
+        <div class="audio-area">
+          <button type="button" class="btn primary" id="playNative">▶ 播放录音</button>
+          <span class="audio-status" id="playStatus" role="status">已播 0 次 · 0:00 / 0:02</span>
+          <button type="button" class="btn small" id="speedBtn" aria-pressed="false">1×</button>
+        </div>
+
+        <div class="options" id="options" role="group" aria-labelledby="listenHeading"></div>
+
+        <div class="transcript-row">
+          <button type="button" class="btn small" id="peekBtn" aria-expanded="false">看一眼原文</button>
+          <span class="audio-status" id="peekStatus">原文已遮住，先听后看</span>
+        </div>
+        <p class="transcript masked" id="transcript" aria-hidden="true"></p>
+
+        <section class="feedback" id="feedback" hidden aria-live="polite">
+          <p class="exercise-status" id="fbStatus"></p>
+          <p class="answer-line" id="fbAnswer"></p>
+          <p class="rule-line" id="fbRule"></p>
+          <p class="recycle-line" id="fbRecycle"></p>
+        </section>
+      </section>
+
+      <section class="card" id="doneCard" hidden aria-live="polite">
+        <h2>听力块完成</h2>
+        <p>3 项「听句子选意思」已练完。</p>
+        <p class="muted">剩余约 10 分钟：说 4′ · 读 4′ · 写 2′。接下来轮到口语跟读。</p>
+      </section>
+    </div>
+
+    <div id="dueView" hidden>
+      <section class="card" id="dueIntro">
+        <h2>只做到期复习</h2>
+        <p class="prompt-instruction">跳过今日混学安排，只清到期卡片；到期 23 张，约 8 分钟。</p>
+        <ul class="due-list">
+          <li><span class="due-name">听 · 听力</span><span>5 张</span></li>
+          <li><span class="due-name">说 · 口语</span><span>4 张</span></li>
+          <li><span class="due-name">读 · 阅读</span><span>8 张</span></li>
+          <li><span class="due-name">写 · 写作</span><span>6 张</span></li>
+        </ul>
+        <p class="help-hint">可随时返回混学；急事只清到期时用这个出口。</p>
+      </section>
+      <section class="card" id="dueCard" hidden aria-live="polite">
+        <p class="card-meta" id="dueMeta">到期复习 · 剩 23 张</p>
+        <p class="hanzi prompt-hanzi" id="dueHanzi" lang="zh-CN">在</p>
+        <div id="dueAnswer" hidden>
+          <p class="recall-prompt" id="duePinyin"></p>
+          <p class="answer-line" id="dueGloss"></p>
+          <p class="rule-line" id="dueRule"></p>
+        </div>
+        <p class="help-hint" id="dueDone" hidden>✓ 到期已清空</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-hint" id="footerHint">先选一个意思，再检查。</p>
+    <button type="button" class="btn primary wide" id="mainAction" disabled>检查答案</button>
+  </footer>
+</div>
+
+<div class="sheet-wrap" id="helpSheet" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="helpTitle" tabindex="-1">
+    <div class="sheet-head">
+      <h2 id="helpTitle">提示</h2>
+      <button type="button" class="btn small" data-close>关闭</button>
+    </div>
+    <p class="help-line"><strong>拼音</strong> <span id="helpPinyin"></span></p>
+    <div class="lang-toggle" role="group" aria-label="释义语言">
+      <button type="button" class="btn small" id="helpEs" aria-pressed="true">ES 西语</button>
+      <button type="button" class="btn small" id="helpEn" aria-pressed="false">EN 英语</button>
+    </div>
+    <p id="helpGloss" lang="es"></p>
+    <p class="help-hint">点 ?、长按题目 0.6 秒或鼠标悬停 1.5 秒可打开；打开提示会记录，不会直接算作答对。</p>
+  </section>
+</div>
+
+<div class="sheet-wrap" id="frontSheet" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="frontTitle" tabindex="-1">
+    <div class="sheet-head">
+      <h2 id="frontTitle">方向</h2>
+      <button type="button" class="btn small" data-close>关闭</button>
+    </div>
+    <dl class="front-stats" id="frontStats"></dl>
+    <p class="help-hint">每个方向单独记录到期、练习和保持率，不合并成一个掌握度分数。</p>
+    <button type="button" class="btn primary wide" id="frontStart">本次优先练这个方向</button>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var fronts = {
+    listen: { name: '听力', due: 5, next: '听句子选意思', last: '今天', week: '4 次', keep: '82%' },
+    speak: { name: '口语', due: 4, next: '跟读句子「他在听音乐呢。」', last: '昨天', week: '3 次', keep: '71%' },
+    read: { name: '阅读', due: 8, next: '读句子「林老师教我们阅读和听力。」', last: '2 天前', week: '2 次', keep: '79%' },
+    write: { name: '写作', due: 6, next: '组句「姐姐给我一本词典。」', last: '3 天前', week: '1 次', keep: '68%' }
+  };
+
+  var items = [
+    {
+      hanzi: '他在听音乐呢。',
+      pinyin: 'Tā zài tīng yīnyuè ne.',
+      es: 'Él está escuchando música.',
+      en: 'He is listening to music.',
+      rule: '「在 + 动词 + 宾语 + 呢」表示动作正在进行。',
+      options: [
+        'Él está escuchando música.',
+        'Él está grabando una canción.',
+        'Él está leyendo una carta.'
+      ],
+      correct: 0
+    },
+    {
+      hanzi: '林老师教我们阅读和听力。',
+      pinyin: 'Lín lǎoshī jiāo wǒmen yuèdú hé tīnglì.',
+      es: 'La profesora Lin nos enseña lectura y comprensión auditiva.',
+      en: 'Teacher Lin teaches us reading and listening comprehension.',
+      rule: '双宾语句：教 + 人（我们）+ 内容（阅读和听力）。',
+      options: [
+        'La profesora Lin nos enseña lectura y comprensión auditiva.',
+        'La profesora Lin nos enseña gramática y cultura.',
+        'La profesora Lin nos enseña a escribir caracteres.'
+      ],
+      correct: 0
+    },
+    {
+      hanzi: '姐姐给我一本词典。',
+      pinyin: 'Jiějie gěi wǒ yì běn cídiǎn.',
+      es: 'Mi hermana mayor me da un diccionario.',
+      en: 'My older sister gives me a dictionary.',
+      rule: '双宾语句：给 + 人（我）+ 物（一本词典）。',
+      options: [
+        'Mi hermana mayor me da un diccionario.',
+        'Mi hermana mayor me presta un libro de texto.',
+        'Mi hermana mayor me compra un diccionario.'
+      ],
+      correct: 0
+    }
+  ];
+
+  var dueItems = [
+    { hanzi: '在', pinyin: 'zài', gloss: 'estar (en medio de), estar + gerundio', rule: '在 + 动词 + 宾语（+ 呢）= 动作正在进行。' },
+    { hanzi: '事儿', pinyin: 'shìr', gloss: 'asunto, cosa', rule: '事儿（shìr）是口语里的「事情」，带儿化。' },
+    { hanzi: '词典', pinyin: 'cídiǎn', gloss: 'diccionario', rule: '双宾语句：姐姐给我一本词典。' },
+    { hanzi: '音乐', pinyin: 'yīnyuè', gloss: 'música', rule: '他在听音乐呢：在 + 听 + 音乐 + 呢。' }
+  ];
+
+  var state = {
+    mode: 'mixed',
+    idx: 0,
+    selected: null,
+    checked: false,
+    peeked: false,
+    helpSeen: false,
+    playing: false,
+    replays: 0,
+    speed: 1,
+    done: false,
+    priority: null,
+    helpLang: 'es',
+    dueCount: 23,
+    dueIdx: 0,
+    duePhase: 'intro',
+    dueRevealed: false
+  };
+
+  var playTimer = null;
+  var playElapsed = 0;
+  var holdTimer = null;
+  var hoverTimer = null;
+  var activeTrigger = null;
+
+  var escapeBtn = document.getElementById('escapeBtn');
+  var mixedView = document.getElementById('mixedView');
+  var dueView = document.getElementById('dueView');
+  var listenCard = document.getElementById('listenCard');
+  var doneCard = document.getElementById('doneCard');
+  var itemMeta = document.getElementById('itemMeta');
+  var listenHeading = document.getElementById('listenHeading');
+  var optionsEl = document.getElementById('options');
+  var playNative = document.getElementById('playNative');
+  var playStatus = document.getElementById('playStatus');
+  var speedBtn = document.getElementById('speedBtn');
+  var peekBtn = document.getElementById('peekBtn');
+  var peekStatus = document.getElementById('peekStatus');
+  var transcript = document.getElementById('transcript');
+  var feedback = document.getElementById('feedback');
+  var fbStatus = document.getElementById('fbStatus');
+  var fbAnswer = document.getElementById('fbAnswer');
+  var fbRule = document.getElementById('fbRule');
+  var fbRecycle = document.getElementById('fbRecycle');
+  var remainMeta = document.getElementById('remainMeta');
+  var priorityNote = document.getElementById('priorityNote');
+  var footerHint = document.getElementById('footerHint');
+  var mainAction = document.getElementById('mainAction');
+  var helpSheet = document.getElementById('helpSheet');
+  var frontSheet = document.getElementById('frontSheet');
+  var helpTitle = document.getElementById('helpTitle');
+  var helpPinyin = document.getElementById('helpPinyin');
+  var helpGloss = document.getElementById('helpGloss');
+  var helpEs = document.getElementById('helpEs');
+  var helpEn = document.getElementById('helpEn');
+  var frontTitle = document.getElementById('frontTitle');
+  var frontStats = document.getElementById('frontStats');
+  var frontStart = document.getElementById('frontStart');
+  var dueMeta = document.getElementById('dueMeta');
+  var dueHanzi = document.getElementById('dueHanzi');
+  var dueAnswer = document.getElementById('dueAnswer');
+  var duePinyin = document.getElementById('duePinyin');
+  var dueGloss = document.getElementById('dueGloss');
+  var dueRule = document.getElementById('dueRule');
+  var dueDone = document.getElementById('dueDone');
+  var dueIntro = document.getElementById('dueIntro');
+  var dueCard = document.getElementById('dueCard');
+  var listenStem = document.getElementById('listenStem');
+  var itemHelpBtn = document.getElementById('itemHelpBtn');
+  var frontButtons = Array.prototype.slice.call(document.querySelectorAll('.front'));
+
+  function currentItem() {
+    return items[state.idx];
+  }
+
+  function formatTime(seconds) {
+    return '0:0' + Math.max(0, Math.min(9, seconds));
+  }
+
+  function renderOptions() {
+    var item = currentItem();
+    optionsEl.innerHTML = '';
+    item.options.forEach(function (text, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'option';
+      b.setAttribute('data-index', String(i));
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="opt-key">' + String.fromCharCode(65 + i) + '</span>' +
+        '<span class="opt-text" lang="es"></span>' +
+        '<span class="opt-mark" aria-hidden="true"></span>';
+      b.querySelector('.opt-text').textContent = text;
+      b.addEventListener('click', function () { selectOption(i); });
+      optionsEl.appendChild(b);
+    });
+  }
+
+  function updateOptionMarks() {
+    var buttons = optionsEl.querySelectorAll('.option');
+    var item = currentItem();
+    Array.prototype.forEach.call(buttons, function (b, i) {
+      b.classList.remove('correct', 'wrong');
+      var mark = b.querySelector('.opt-mark');
+      mark.textContent = '';
+      b.setAttribute('aria-pressed', state.selected === i ? 'true' : 'false');
+      if (!state.checked) {
+        if (state.selected === i) { mark.textContent = '已选'; }
+        b.removeAttribute('aria-disabled');
+        return;
+      }
+      b.setAttribute('aria-disabled', 'true');
+      if (i === item.correct) {
+        b.classList.add('correct');
+        mark.textContent = '✓ 正确';
+      } else if (i === state.selected) {
+        b.classList.add('wrong');
+        mark.textContent = '✕ 你的选择';
+      }
+    });
+  }
+
+  function selectOption(i) {
+    if (state.checked) { return; }
+    state.selected = i;
+    updateOptionMarks();
+    updateFooter();
+  }
+
+  function setTranscriptRevealed() {
+    transcript.classList.remove('masked');
+    transcript.setAttribute('aria-hidden', 'false');
+    peekBtn.setAttribute('aria-expanded', 'true');
+    peekBtn.textContent = '原文已显示';
+    peekBtn.disabled = true;
+  }
+
+  function renderItem() {
+    var item = currentItem();
+    state.selected = null;
+    state.checked = false;
+    state.peeked = false;
+    state.helpSeen = false;
+    state.playing = false;
+    state.replays = 0;
+    state.done = false;
+    clearInterval(playTimer);
+    playNative.textContent = '▶ 播放录音';
+    playStatus.textContent = '已播 0 次 · 0:00 / 0:02';
+    listenCard.hidden = false;
+    doneCard.hidden = true;
+    feedback.hidden = true;
+    transcript.classList.add('masked');
+    transcript.setAttribute('aria-hidden', 'true');
+    peekBtn.disabled = false;
+    peekBtn.setAttribute('aria-expanded', 'false');
+    peekBtn.textContent = '看一眼原文';
+    peekStatus.textContent = '原文已遮住，先听后看';
+    itemMeta.textContent = '听力 · 第 ' + (state.idx + 1) + '/3 项';
+    listenHeading.textContent = '听录音，选出意思。长按题目或点 ? 看提示。';
+    transcript.innerHTML = '<span lang="zh-CN"></span><span class="transcript-pinyin" lang="zh-Latn"></span>';
+    transcript.querySelector('span').textContent = item.hanzi;
+    transcript.querySelector('.transcript-pinyin').textContent = item.pinyin;
+    remainMeta.textContent = state.idx === 0 ? '剩余 15 分钟 · 今日 15 分钟' :
+      state.idx === 1 ? '剩余 13 分钟 · 今日 15 分钟' : '剩余 11 分钟 · 今日 15 分钟';
+    renderOptions();
+    updateFooter();
+  }
+
+  function checkAnswer() {
+    if (state.selected === null || state.checked) { return; }
+    var item = currentItem();
+    state.checked = true;
+    var correct = state.selected === item.correct;
+    updateOptionMarks();
+    setTranscriptRevealed();
+    transcript.scrollIntoView({ block: 'nearest' });
+    feedback.hidden = false;
+    fbStatus.className = 'exercise-status ' + (correct ? 'correct' : 'wrong');
+    fbStatus.textContent = correct ? '✓ 正确' : '✕ 不对 · 看正确答案与规则';
+    fbAnswer.innerHTML = '正确答案：<span lang="zh-CN"></span> <span class="answer-gloss" lang="es"></span>';
+    fbAnswer.querySelector('span').textContent = item.hanzi;
+    fbAnswer.querySelector('.answer-gloss').textContent = item.es;
+    fbRule.textContent = '规则：' + item.rule;
+    var notes = [];
+    if (state.helpSeen) { notes.push('看过 ? 提示'); }
+    if (state.peeked) { notes.push('看过原文'); }
+    fbRecycle.textContent = (correct ? '↻ 本轮不再出现 · 约 3 天后复查' : '↻ 已排入本轮稍后再练') +
+      (notes.length ? ' · ' + notes.join(' · ') : '');
+    updateFooter();
+  }
+
+  function nextItem() {
+    if (!state.checked) { return; }
+    if (state.idx >= items.length - 1) {
+      state.done = true;
+      listenCard.hidden = true;
+      doneCard.hidden = false;
+      remainMeta.textContent = '剩余约 10 分钟 · 今日 15 分钟';
+      updateFooter();
+      return;
+    }
+    state.idx += 1;
+    renderItem();
+  }
+
+  function updateFooter() {
+    if (state.mode === 'due') {
+      updateDueFooter();
+      return;
+    }
+    if (state.done) {
+      footerHint.textContent = '听力块完成。';
+      mainAction.textContent = '重新开始本块';
+      mainAction.disabled = false;
+      return;
+    }
+    if (!state.checked) {
+      if (state.selected === null) {
+        footerHint.textContent = '先选一个意思，再检查。';
+        mainAction.textContent = '检查答案';
+        mainAction.disabled = true;
+      } else {
+        footerHint.textContent = '已选择，点检查看反馈。';
+        mainAction.textContent = '检查答案';
+        mainAction.disabled = false;
+      }
+    } else {
+      footerHint.textContent = '看反馈与规则，再继续下一项。';
+      mainAction.textContent = state.idx === items.length - 1 ? '完成听力块' : '下一项';
+      mainAction.disabled = false;
+    }
+  }
+
+  function handleMainAction() {
+    if (state.mode === 'due') {
+      handleDueAction();
+      return;
+    }
+    if (state.done) {
+      state.idx = 0;
+      renderItem();
+      return;
+    }
+    if (!state.checked) {
+      checkAnswer();
+    } else {
+      nextItem();
+    }
+  }
+
+  function playAudio() {
+    if (state.playing) { return; }
+    state.playing = true;
+    state.replays += 1;
+    playElapsed = 0;
+    var totalMs = 2000 / state.speed;
+    playNative.textContent = '播放中…';
+    playStatus.textContent = '播放中… 0:00 / 0:02 · 已播 ' + state.replays + ' 次';
+    clearInterval(playTimer);
+    playTimer = setInterval(function () {
+      playElapsed += 100;
+      if (playElapsed >= totalMs) {
+        clearInterval(playTimer);
+        state.playing = false;
+        playNative.textContent = '▶ 再播一次';
+        playStatus.textContent = '播放结束 · 已播 ' + state.replays + ' 次';
+        return;
+      }
+      var sec = Math.round(playElapsed / 1000);
+      playStatus.textContent = '播放中… ' + formatTime(sec) + ' / 0:02 · 已播 ' + state.replays + ' 次';
+    }, 100);
+  }
+
+  function toggleSpeed() {
+    state.speed = state.speed === 1 ? 0.8 : 1;
+    speedBtn.textContent = state.speed === 1 ? '1×' : '0.8×';
+    speedBtn.setAttribute('aria-pressed', state.speed === 0.8 ? 'true' : 'false');
+  }
+
+  function peekTranscript() {
+    if (state.peeked) { return; }
+    state.peeked = true;
+    setTranscriptRevealed();
+    peekStatus.textContent = '已看原文 · 第 1 次';
+  }
+
+  function renderHelpText() {
+    var item = currentItem();
+    helpTitle.textContent = '提示 · ' + item.hanzi;
+    helpPinyin.textContent = item.pinyin;
+    helpGloss.textContent = state.helpLang === 'en' ? item.en : item.es;
+    helpGloss.setAttribute('lang', state.helpLang === 'en' ? 'en' : 'es');
+    helpEs.setAttribute('aria-pressed', state.helpLang === 'es' ? 'true' : 'false');
+    helpEn.setAttribute('aria-pressed', state.helpLang === 'en' ? 'true' : 'false');
+  }
+
+  function setHelpLang(lang) {
+    state.helpLang = lang;
+    renderHelpText();
+  }
+
+  function openHelp(trigger) {
+    if (state.mode !== 'mixed' || state.done) { return; }
+    state.helpSeen = true;
+    renderHelpText();
+    if (!state.peeked) {
+      state.peeked = true;
+      setTranscriptRevealed();
+      peekStatus.textContent = '已通过 ? 看提示';
+    }
+    openSheet(helpSheet, trigger);
+  }
+
+  function openSheet(sheet, trigger) {
+    closeSheets(false);
+    activeTrigger = trigger || null;
+    sheet.hidden = false;
+    var target = sheet.querySelector('[data-close]') || sheet.querySelector('.sheet');
+    if (target) { target.focus(); }
+  }
+
+  function closeSheets(restoreFocus) {
+    helpSheet.hidden = true;
+    frontSheet.hidden = true;
+    if (restoreFocus !== false && activeTrigger) {
+      var t = activeTrigger;
+      activeTrigger = null;
+      t.focus();
+    } else {
+      activeTrigger = null;
+    }
+  }
+
+  function renderFrontSheet(key) {
+    var f = fronts[key];
+    frontTitle.textContent = key === 'listen' ? '听力' : key === 'speak' ? '口语' : key === 'read' ? '阅读' : '写作';
+    frontStart.setAttribute('data-key', key);
+    var rows = [
+      ['到期', f.due + ' 张'],
+      ['下次任务', f.next],
+      ['上次练习', f.last],
+      ['近 7 天', f.week],
+      ['保持率', f.keep]
+    ];
+    frontStats.innerHTML = '';
+    rows.forEach(function (r) {
+      var div = document.createElement('div');
+      var dt = document.createElement('dt');
+      dt.textContent = r[0];
+      var dd = document.createElement('dd');
+      dd.textContent = r[1];
+      div.appendChild(dt);
+      div.appendChild(dd);
+      frontStats.appendChild(div);
+    });
+    frontStart.textContent = state.priority === key ? '取消本次优先' : '本次优先练这个方向';
+    openSheet(frontSheet, null);
+    frontStart.focus();
+  }
+
+  function updatePriorityUI() {
+    var labels = { listen: '听力', speak: '口语', read: '阅读', write: '写作' };
+    Array.prototype.forEach.call(frontButtons, function (b) {
+      var key = b.getAttribute('data-front');
+      var flag = b.querySelector('[data-flag]');
+      b.setAttribute('aria-pressed', state.priority === key ? 'true' : 'false');
+      flag.hidden = state.priority !== key;
+    });
+    if (state.priority) {
+      priorityNote.hidden = false;
+      priorityNote.textContent = '✓ 本次优先：' + labels[state.priority] + '（下次：' + fronts[state.priority].next + '）';
+    } else {
+      priorityNote.hidden = true;
+      priorityNote.textContent = '';
+    }
+  }
+
+  function openFront(key) {
+    renderFrontSheet(key);
+  }
+
+  function togglePriority(key) {
+    state.priority = state.priority === key ? null : key;
+    updatePriorityUI();
+    closeSheets(true);
+  }
+
+  function renderDueView() {
+    dueView.hidden = false;
+    mixedView.hidden = true;
+    escapeBtn.textContent = '返回混学';
+    escapeBtn.setAttribute('aria-pressed', 'true');
+    if (state.duePhase === 'intro') {
+      dueIntro.hidden = false;
+      dueCard.hidden = true;
+    } else {
+      dueIntro.hidden = true;
+      dueCard.hidden = false;
+      if (state.duePhase === 'empty') {
+        dueHanzi.hidden = true;
+        dueAnswer.hidden = true;
+        dueDone.hidden = false;
+        dueMeta.textContent = '到期复习 · 0 张';
+      } else {
+        dueHanzi.hidden = false;
+        dueAnswer.hidden = !state.dueRevealed;
+        dueDone.hidden = true;
+        var item = dueItems[state.dueIdx % dueItems.length];
+        dueMeta.textContent = '到期复习 · 剩 ' + state.dueCount + ' 张';
+        dueHanzi.textContent = item.hanzi;
+        duePinyin.textContent = item.pinyin;
+        dueGloss.textContent = item.gloss;
+        dueRule.textContent = '规则：' + item.rule;
+      }
+    }
+    updateFooter();
+  }
+
+  function updateDueFooter() {
+    if (state.duePhase === 'intro') {
+      footerHint.textContent = '只复习到期卡片，可随时返回混学。';
+      mainAction.textContent = '开始清到期（' + state.dueCount + ' 张）';
+      mainAction.disabled = false;
+    } else if (state.duePhase === 'question') {
+      footerHint.textContent = '先回想意思，再显示答案。';
+      mainAction.textContent = '显示答案';
+      mainAction.disabled = false;
+    } else if (state.duePhase === 'revealed') {
+      footerHint.textContent = '看完答案，继续下一张。';
+      mainAction.textContent = '下一张（剩 ' + (state.dueCount - 1) + ' 张）';
+      mainAction.disabled = false;
+    } else if (state.duePhase === 'empty') {
+      footerHint.textContent = '到期已清空。';
+      mainAction.textContent = '返回混学';
+      mainAction.disabled = false;
+    }
+  }
+
+  function handleDueAction() {
+    if (state.duePhase === 'intro') {
+      state.duePhase = 'question';
+      state.dueRevealed = false;
+      renderDueView();
+    } else if (state.duePhase === 'question') {
+      state.dueRevealed = true;
+      state.duePhase = 'revealed';
+      renderDueView();
+    } else if (state.duePhase === 'revealed') {
+      state.dueCount -= 1;
+      if (state.dueCount <= 0) {
+        state.duePhase = 'empty';
+      } else {
+        state.dueIdx += 1;
+        state.duePhase = 'question';
+        state.dueRevealed = false;
+      }
+      renderDueView();
+    } else if (state.duePhase === 'empty') {
+      toggleEscape();
+    }
+  }
+
+  function toggleEscape() {
+    if (state.mode === 'mixed') {
+      state.mode = 'due';
+      escapeBtn.textContent = '返回混学';
+      escapeBtn.setAttribute('aria-pressed', 'true');
+      renderDueView();
+    } else {
+      state.mode = 'mixed';
+      escapeBtn.textContent = '只做到期复习';
+      escapeBtn.setAttribute('aria-pressed', 'false');
+      dueView.hidden = true;
+      mixedView.hidden = false;
+      updateFooter();
+    }
+  }
+
+  escapeBtn.addEventListener('click', toggleEscape);
+  mainAction.addEventListener('click', handleMainAction);
+  playNative.addEventListener('click', playAudio);
+  speedBtn.addEventListener('click', toggleSpeed);
+  peekBtn.addEventListener('click', peekTranscript);
+  itemHelpBtn.addEventListener('click', function () { openHelp(itemHelpBtn); });
+  helpEs.addEventListener('click', function () { setHelpLang('es'); });
+  helpEn.addEventListener('click', function () { setHelpLang('en'); });
+  frontStart.addEventListener('click', function () {
+    var key = frontStart.getAttribute('data-key');
+    togglePriority(key);
+  });
+  Array.prototype.forEach.call(frontButtons, function (b) {
+    b.addEventListener('click', function () {
+      openFront(b.getAttribute('data-front'));
+      activeTrigger = b;
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (b) {
+    b.addEventListener('click', function () { closeSheets(true); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && (!helpSheet.hidden || !frontSheet.hidden)) {
+      closeSheets(true);
+    }
+  });
+
+  listenStem.addEventListener('pointerenter', function (e) {
+    if (e.pointerType !== 'mouse') { return; }
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(function () {
+      openHelp(itemHelpBtn);
+    }, 1500);
+  });
+  listenStem.addEventListener('pointerleave', function () {
+    clearTimeout(hoverTimer);
+    clearTimeout(holdTimer);
+  });
+  listenStem.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') { return; }
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(function () {
+      openHelp(itemHelpBtn);
+    }, 600);
+  });
+  listenStem.addEventListener('pointerup', function () { clearTimeout(holdTimer); });
+  listenStem.addEventListener('pointercancel', function () { clearTimeout(holdTimer); });
+  listenStem.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  window.addEventListener('pointerup', function () { clearTimeout(holdTimer); });
+
+  renderItem();
+})();
+</script>
+</body>
+</html>

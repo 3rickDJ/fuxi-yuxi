@@ -1,0 +1,21 @@
+{
+  "arrangement": "free",
+  "positions": {
+    "system": {
+      "x": 36,
+      "y": 8
+    },
+    "01-cuatro-frentes.html": {
+      "x": 1520,
+      "y": 0
+    },
+    "02-estudio-de-voz.html": {
+      "x": 1990,
+      "y": 0
+    },
+    "03-dificultad-honesta.html": {
+      "x": 2460,
+      "y": 0
+    }
+  }
+}

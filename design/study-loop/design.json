@@ -1,0 +1,28 @@
+{
+  "title": "Study loop directions",
+  "brief": "Rediseño del bucle de estudio de mandarín de fuxi-yuxi, basado en ciencia, con cuatro frentes de habilidad 听/说/读/写 y habla y escucha primero.",
+  "feature": "odd/tasks/ui-redesign.md",
+  "artboards": [
+    {
+      "file": "01-cuatro-frentes.html",
+      "title": "Cuatro Frentes, una sesión",
+      "tradeoff": "Shows the four skill fronts and the 15-minute mix with an escape hatch to due-only review; adds more chrome and planning than a single Review button and needs per-front quotas so due cards are not diluted.",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "02-estudio-de-voz.html",
+      "title": "Estudio de voz sin nota",
+      "tradeoff": "Makes shadowing, A/B comparison and rubric self-assessment primary with no pronunciation score; self-assessment is effortful and can drift, and mic lifecycle plus local recording recovery add states.",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "03-dificultad-honesta.html",
+      "title": "Dificultad honesta",
+      "tradeoff": "Reveal-before-grade with two-button Again/Good default, immediate diff+rule feedback and honest progress; loses the cheap pull of streaks and can feel austere, and still depends on honest learner calibration.",
+      "width": 390,
+      "height": 844
+    }
+  ]
+}
