@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>今日 · 四个方向</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --text: #1c1917;
+  --muted: #57534e;
+  --accent: #b91c1c;
+  --accent-text: #ffffff;
+  --border: #e7e0d8;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif SC', 'SimSun', serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171412;
+    --surface: #211d1a;
+    --text: #f5f0e8;
+    --muted: #c7bdb1;
+    --accent: #ef4444;
+    --accent-text: #1c1917;
+    --border: #3a332d;
+  }
+}
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 100%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+}
+button,
+input,
+select { font: inherit; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+.serif { font-family: var(--font-serif); font-weight: 400; }
+rt {
+  font-family: var(--font-sans);
+  font-size: 0.45em;
+  line-height: 1.2;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  padding-bottom: 5.5rem;
+}
+.top {
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem 0.5rem;
+}
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0.15rem 0 0.75rem;
+  font-weight: 600;
+}
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+.section-title {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin: 0;
+  font-weight: 600;
+}
+p { margin: 0 0 0.75rem; }
+p:last-child { margin-bottom: 0; }
+.meta { font-size: 0.8rem; color: var(--muted); margin: 0; }
+.meta-09 { font-size: 0.9rem; color: var(--muted); margin: 0; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+main {
+  flex: 1 1 auto;
+  padding: 0.5rem 1rem 1rem;
+}
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.margin-note {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted);
+  border-left: 1px solid var(--border);
+  padding-left: 0.75rem;
+}
+.margin-note strong { color: var(--text); }
+@media (min-width: 64rem) {
+  .app { width: min(100%, 64rem); }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .margin-note { padding-left: 1rem; }
+  .bottom-nav { width: min(100%, 64rem); }
+}
+
+.card {
+  display: block;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+.rule-top {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+.honest-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.25rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.honest-strip strong {
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.15rem;
+}
+.honest-strip .label { color: var(--muted); font-size: 0.8rem; }
+.honest-strip .urgent strong { color: var(--accent); }
+.streak-line {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0.5rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.fronts-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  margin-bottom: 0.25rem;
+}
+.fronts-head h2 { margin: 0; }
+.ledger { border-top: 1px solid var(--border); }
+.front-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.front-row[data-priority="true"] .front-name::after {
+  content: " 本次优先";
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.front-name {
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.front-task {
+  display: block;
+  font-size: 0.9rem;
+  margin-top: 0.15rem;
+}
+.front-last {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+.due-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.75rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.25rem;
+  line-height: 1.1;
+  font-weight: 600;
+  cursor: pointer;
+}
+.due-btn:hover { border-color: var(--accent); }
+.due-btn span {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.priority-note {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin: 0.65rem 0 0;
+}
+
+.plan-card { margin-top: 0.25rem; }
+.plan-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  margin-bottom: 0.75rem;
+}
+.plan-head h2 { margin: 0; }
+.mix {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.mix li {
+  padding: 0.45rem 0.25rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  border-right: 1px solid var(--border);
+}
+.mix li:last-child { border-right: 0; }
+.mix li.lead { font-weight: 600; }
+.plan-note {
+  font-size: 0.9rem;
+  margin: 0 0 0.9rem;
+}
+.plan-note strong { color: var(--text); font-weight: 600; }
+.plan-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.session-live {
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.session-live strong { font-variant-numeric: tabular-nums; }
+
+.btn {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.btn.wide { width: 100%; }
+.btn.small {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.9rem;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.btn:disabled:hover { border-color: var(--border); }
+.btn[aria-pressed="true"] { border-color: var(--accent); font-weight: 600; }
+a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+
+.due-list {
+  list-style: none;
+  margin: 0.75rem 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+.due-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.due-card { margin-top: 0.75rem; }
+.due-prompt {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 12vw, 4.5rem);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  margin: 0.5rem 0 0.75rem;
+}
+.answer-block {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  margin-top: 0.75rem;
+}
+.pinyin-line {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+}
+.rule-line { font-size: 0.9rem; margin: 0.35rem 0 0; }
+.recycle-line { font-size: 0.8rem; color: var(--muted); margin: 0.35rem 0 0; }
+
+.seal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.seal-mark {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  line-height: 1;
+  font-weight: 500;
+}
+.seal-mark.solid {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+.seal-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.foot-note {
+  padding: 0.75rem 1rem 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.bottom-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+  border-bottom: 3px solid var(--bg);
+}
+.bottom-nav a:hover { color: var(--text); }
+.bottom-nav a[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.sheet-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+}
+.sheet {
+  width: min(100%, 40rem);
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--border);
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: var(--surface);
+  color: var(--text);
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.sheet-head h2 { margin: 0; }
+.front-stats {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+.front-stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.front-stats dt { color: var(--muted); }
+.front-stats dd { margin: 0; text-align: right; }
+.help-hint { font-size: 0.8rem; color: var(--muted); margin: 0.5rem 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .app, .sheet { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <p class="meta">第 17–18 课 · 汉语教程 1下</p>
+    <h1>今日</h1>
+    <div class="honest-strip" aria-label="今日诚实概览">
+      <span><span class="label">记忆保持</span> <strong>87%</strong> <span class="muted">期望 90%</span></span>
+      <span class="urgent"><span class="label">今日到期</span> <strong>23</strong> <span class="muted">张</span></span>
+    </div>
+    <p class="streak-line">连续 4 天（次要）</p>
+  </header>
+
+  <main id="main">
+    <div class="layout">
+      <div>
+        <div id="mixedView">
+          <section aria-labelledby="frontsTitle">
+            <div class="fronts-head">
+              <h2 class="section-title" id="frontsTitle">四个方向</h2>
+              <span class="meta">到期数可直接点开</span>
+            </div>
+            <div class="ledger">
+              <div class="front-row" data-front="listen">
+                <div>
+                  <span class="front-name">听 · 听力</span>
+                  <span class="front-task">下次：听句子选意思「他在听音乐呢。」</span>
+                  <span class="front-last">上次：今天</span>
+                </div>
+                <button type="button" class="due-btn" data-front="listen" aria-label="听力到期 5 张，打开听力方向">5<span>到期</span></button>
+              </div>
+              <div class="front-row" data-front="speak">
+                <div>
+                  <span class="front-name">说 · 口语</span>
+                  <span class="front-task">下次：跟读句子「他在听音乐呢。」</span>
+                  <span class="front-last">上次：昨天</span>
+                </div>
+                <button type="button" class="due-btn" data-front="speak" aria-label="口语到期 4 张，打开口语方向">4<span>到期</span></button>
+              </div>
+              <div class="front-row" data-front="read">
+                <div>
+                  <span class="front-name">读 · 阅读</span>
+                  <span class="front-task">下次：读句子「林老师教我们阅读和听力。」</span>
+                  <span class="front-last">上次：2 天前</span>
+                </div>
+                <button type="button" class="due-btn" data-front="read" aria-label="阅读到期 8 张，打开阅读方向">8<span>到期</span></button>
+              </div>
+              <div class="front-row" data-front="write">
+                <div>
+                  <span class="front-name">写 · 写作</span>
+                  <span class="front-task">下次：组句「姐姐给我一本词典。」</span>
+                  <span class="front-last">上次：3 天前</span>
+                </div>
+                <button type="button" class="due-btn" data-front="write" aria-label="写作到期 6 张，打开写作方向">6<span>到期</span></button>
+              </div>
+            </div>
+            <p class="priority-note" id="priorityNote" hidden></p>
+          </section>
+
+          <section class="card plan-card" aria-labelledby="planTitle">
+            <div class="plan-head">
+              <h2 id="planTitle">今日 15 分钟混学</h2>
+              <span class="meta tabular" id="planStatus">15 分钟</span>
+            </div>
+            <ul class="mix" aria-label="本次方向时间分配：听 5 分钟，说 4 分钟，读 4 分钟，写 2 分钟">
+              <li class="lead">听 5′</li>
+              <li class="lead">说 4′</li>
+              <li>读 4′</li>
+              <li>写 2′</li>
+            </ul>
+            <p class="plan-note">先听话后产出：先听后说，再用读和写收尾。<strong>听 5′ · 说 4′</strong> 放在最前。</p>
+            <div class="plan-actions">
+              <button type="button" class="btn primary wide" id="startBtn">开始今日复习</button>
+              <button type="button" class="btn wide" id="escapeBtn" aria-pressed="false">只做到期复习</button>
+            </div>
+            <div class="session-live" id="sessionLive" hidden aria-live="polite">
+              <p><strong>本次已开始：听 5′ → 说 4′ → 读 4′ → 写 2′</strong></p>
+              <p class="muted">第 1 段：听 5′ · 听句子选意思（3 项）。听完再进入口语跟读。</p>
+              <div class="plan-actions">
+                <a class="btn" href="02-repaso-dificultad-honesta.html">去复习卡片</a>
+                <button type="button" class="btn" id="endSessionBtn">收起本次</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="dueView" hidden>
+          <section class="card" id="dueIntro" aria-labelledby="dueTitle">
+            <div class="plan-head">
+              <h2 id="dueTitle">只做到期复习</h2>
+              <span class="meta tabular">23 张 · 约 8 分钟</span>
+            </div>
+            <p class="meta-09">跳过今日混学安排，只清到期卡片。各方向仍单独记录。</p>
+            <ul class="due-list">
+              <li><span>听 · 听力</span><span>5 张</span></li>
+              <li><span>说 · 口语</span><span>4 张</span></li>
+              <li><span>读 · 阅读</span><span>8 张</span></li>
+              <li><span>写 · 写作</span><span>6 张</span></li>
+            </ul>
+            <div class="plan-actions">
+              <button type="button" class="btn primary wide" id="startDueBtn">开始清到期（23 张）</button>
+              <button type="button" class="btn wide" id="dueBackBtn">返回混学</button>
+            </div>
+            <p class="help-hint">可随时点「返回混学」；急事只清到期时用这个出口。</p>
+          </section>
+
+          <section class="card due-card" id="dueCard" hidden aria-labelledby="dueCardTitle">
+            <div class="fronts-head">
+              <h2 id="dueCardTitle">到期卡片</h2>
+              <span class="meta tabular" id="dueMeta">剩 23 张</span>
+            </div>
+            <p class="meta-09" id="dueInstruction">先回想意思，再显示答案。</p>
+            <p class="due-prompt" id="dueHanzi" lang="zh-CN">在</p>
+            <div class="answer-block" id="dueAnswer" hidden aria-live="polite">
+              <p class="pinyin-line" id="duePinyin"></p>
+              <p class="meta-09" id="dueGloss" lang="es"></p>
+              <p class="rule-line" id="dueRule"></p>
+              <p class="recycle-line">↻ 重来 1 分钟 / 良好 3 天（两档是简化默认，不是已证实更准）</p>
+            </div>
+            <div class="seal-row" id="dueEmpty" hidden>
+              <span class="seal">
+                <span class="seal-mark solid" aria-hidden="true">复</span>
+                <span>到期已清空</span>
+              </span>
+              <p class="muted">今日到期 23 张已清完。诚实进度见「进度」。</p>
+            </div>
+            <div class="plan-actions" id="dueActions">
+              <button type="button" class="btn primary wide" id="dueActionBtn">显示答案</button>
+              <button type="button" class="btn wide" id="backMixedBtn">返回混学</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <aside class="margin-note" aria-label="旁注">
+        <p><strong>旁注 · 听和说先。</strong> 四个方向分开记录到期、强度与上次练习，不合成一个「掌握度」。输入练习几乎不迁移到口语，所以口语单独排进每次 15 分钟。</p>
+        <p>混学只在易混材料（声调对立、同课易混词）之间交替；词形本身用间隔复习。</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot-note">离线就绪 · 音频 9.4 MB · 演示数据</footer>
+
+  <nav class="bottom-nav" aria-label="主导航">
+    <a href="01-inicio-cuatro-frentes.html" aria-current="page">今日</a>
+    <a href="04-lecciones.html">课程</a>
+    <a href="05-progreso.html">进度</a>
+    <a href="06-ajustes.html">设置</a>
+  </nav>
+</div>
+
+<div class="sheet-wrap" id="frontSheet" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="frontTitle" tabindex="-1">
+    <div class="sheet-head">
+      <h2 id="frontTitle">方向</h2>
+      <button type="button" class="btn small" data-close>关闭</button>
+    </div>
+    <dl class="front-stats" id="frontStats"></dl>
+    <p class="meta-09">每个方向单独记录到期、练习和保持率，不合并成一个掌握度分数。</p>
+    <div class="plan-actions" style="margin-top:0.75rem">
+      <button type="button" class="btn primary wide" id="frontStart">本次优先练这个方向</button>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var fronts = {
+    listen: { name: '听力', due: 5, next: '听句子选意思「他在听音乐呢。」', last: '今天', week: '4 次', keep: '82%', urgent: true },
+    speak: { name: '口语', due: 4, next: '跟读句子「他在听音乐呢。」', last: '昨天', week: '3 次', keep: '71%', urgent: false },
+    read: { name: '阅读', due: 8, next: '读句子「林老师教我们阅读和听力。」', last: '2 天前', week: '2 次', keep: '79%', urgent: false },
+    write: { name: '写作', due: 6, next: '组句「姐姐给我一本词典。」', last: '3 天前', week: '1 次', keep: '68%', urgent: false }
+  };
+
+  var dueItems = [
+    { hanzi: '在', pinyin: 'zài', es: 'estar (en medio de), estar + gerundio', rule: '「在 + 动词 + 宾语（+ 呢）」表示动作正在进行。' },
+    { hanzi: '事儿', pinyin: 'shìr', es: 'asunto, cosa', rule: '事儿（shìr）是口语里的「事情」，带儿化。' },
+    { hanzi: '词典', pinyin: 'cídiǎn', es: 'diccionario', rule: '双宾语句：给 + 人（我）+ 物（一本词典）。' },
+    { hanzi: '音乐', pinyin: 'yīnyuè', es: 'música', rule: '他在听音乐呢：在 + 听 + 音乐 + 呢。' }
+  ];
+
+  var state = {
+    mode: 'mixed',
+    priority: null,
+    sessionStarted: false,
+    dueCount: 23,
+    dueIdx: 0,
+    duePhase: 'intro',
+    sheetKey: null,
+    trigger: null
+  };
+
+  var mixedView = document.getElementById('mixedView');
+  var dueView = document.getElementById('dueView');
+  var dueIntro = document.getElementById('dueIntro');
+  var dueCard = document.getElementById('dueCard');
+  var dueMeta = document.getElementById('dueMeta');
+  var dueInstruction = document.getElementById('dueInstruction');
+  var dueHanzi = document.getElementById('dueHanzi');
+  var dueAnswer = document.getElementById('dueAnswer');
+  var duePinyin = document.getElementById('duePinyin');
+  var dueGloss = document.getElementById('dueGloss');
+  var dueRule = document.getElementById('dueRule');
+  var dueEmpty = document.getElementById('dueEmpty');
+  var dueActions = document.getElementById('dueActions');
+  var dueActionBtn = document.getElementById('dueActionBtn');
+  var startDueBtn = document.getElementById('startDueBtn');
+  var dueBackBtn = document.getElementById('dueBackBtn');
+  var escapeBtn = document.getElementById('escapeBtn');
+  var backMixedBtn = document.getElementById('backMixedBtn');
+  var startBtn = document.getElementById('startBtn');
+  var endSessionBtn = document.getElementById('endSessionBtn');
+  var sessionLive = document.getElementById('sessionLive');
+  var planStatus = document.getElementById('planStatus');
+  var priorityNote = document.getElementById('priorityNote');
+  var frontSheet = document.getElementById('frontSheet');
+  var frontTitle = document.getElementById('frontTitle');
+  var frontStats = document.getElementById('frontStats');
+  var frontStart = document.getElementById('frontStart');
+  var frontRows = Array.prototype.slice.call(document.querySelectorAll('.front-row'));
+  var dueButtons = Array.prototype.slice.call(document.querySelectorAll('.due-btn'));
+
+  function setPriorityUI() {
+    frontRows.forEach(function (row) {
+      var key = row.getAttribute('data-front');
+      row.setAttribute('data-priority', state.priority === key ? 'true' : 'false');
+    });
+    if (state.priority) {
+      priorityNote.hidden = false;
+      priorityNote.textContent = '✓ 本次优先：' + fronts[state.priority].name + '（' + fronts[state.priority].due + ' 张到期）';
+    } else {
+      priorityNote.hidden = true;
+      priorityNote.textContent = '';
+    }
+  }
+
+  function openFrontSheet(key, trigger) {
+    state.sheetKey = key;
+    state.trigger = trigger || null;
+    var f = fronts[key];
+    frontTitle.textContent = f.name + ' · 到期 ' + f.due;
+    var rows = [
+      ['到期', f.due + ' 张'],
+      ['下次任务', f.next],
+      ['上次练习', f.last],
+      ['近 7 天', f.week],
+      ['保持率', f.keep]
+    ];
+    frontStats.innerHTML = '';
+    rows.forEach(function (r) {
+      var div = document.createElement('div');
+      var dt = document.createElement('dt');
+      dt.textContent = r[0];
+      var dd = document.createElement('dd');
+      dd.textContent = r[1];
+      div.appendChild(dt);
+      div.appendChild(dd);
+      frontStats.appendChild(div);
+    });
+    frontStart.textContent = state.priority === key ? '取消本次优先' : '本次优先练这个方向';
+    frontSheet.hidden = false;
+    frontStart.focus();
+  }
+
+  function closeSheet() {
+    if (frontSheet.hidden) { return; }
+    frontSheet.hidden = true;
+    if (state.trigger) {
+      var t = state.trigger;
+      state.trigger = null;
+      t.focus();
+    }
+  }
+
+  function togglePriority() {
+    var key = state.sheetKey;
+    if (!key) { return; }
+    state.priority = state.priority === key ? null : key;
+    setPriorityUI();
+    closeSheet();
+  }
+
+  function renderDue() {
+    if (state.duePhase === 'intro') {
+      dueIntro.hidden = false;
+      dueCard.hidden = true;
+      return;
+    }
+    dueIntro.hidden = true;
+    dueCard.hidden = false;
+    if (state.duePhase === 'empty') {
+      dueMeta.textContent = '剩 0 张';
+      dueInstruction.hidden = true;
+      dueHanzi.hidden = true;
+      dueAnswer.hidden = true;
+      dueEmpty.hidden = false;
+      dueActions.hidden = false;
+      dueActionBtn.hidden = true;
+      backMixedBtn.hidden = false;
+    } else {
+      var item = dueItems[state.dueIdx % dueItems.length];
+      dueMeta.textContent = '剩 ' + state.dueCount + ' 张';
+      dueInstruction.hidden = false;
+      dueHanzi.hidden = false;
+      dueEmpty.hidden = true;
+      dueActions.hidden = false;
+      dueActionBtn.hidden = false;
+      backMixedBtn.hidden = false;
+      dueHanzi.textContent = item.hanzi;
+      duePinyin.textContent = item.pinyin;
+      dueGloss.textContent = item.es;
+      dueRule.textContent = '规则：' + item.rule;
+      if (state.duePhase === 'question') {
+        dueAnswer.hidden = true;
+        dueInstruction.textContent = '先回想意思，再显示答案。';
+        dueActionBtn.textContent = '显示答案';
+      } else {
+        dueAnswer.hidden = false;
+        dueInstruction.textContent = '答案已显示：看拼音、意思与规则，再继续。';
+        dueActionBtn.textContent = '下一张（剩 ' + (state.dueCount - 1) + ' 张）';
+      }
+    }
+  }
+
+  function enterDue() {
+    state.mode = 'due';
+    mixedView.hidden = true;
+    dueView.hidden = false;
+    escapeBtn.setAttribute('aria-pressed', 'true');
+    renderDue();
+  }
+
+  function leaveDue() {
+    state.mode = 'mixed';
+    dueView.hidden = true;
+    mixedView.hidden = false;
+    escapeBtn.setAttribute('aria-pressed', 'false');
+  }
+
+  startBtn.addEventListener('click', function () {
+    state.sessionStarted = true;
+    sessionLive.hidden = false;
+    startBtn.textContent = '本次进行中';
+    startBtn.disabled = true;
+    planStatus.textContent = '进行中 · 听 5′';
+  });
+  endSessionBtn.addEventListener('click', function () {
+    state.sessionStarted = false;
+    sessionLive.hidden = true;
+    startBtn.textContent = '开始今日复习';
+    startBtn.disabled = false;
+    planStatus.textContent = '15 分钟';
+  });
+  escapeBtn.addEventListener('click', function () {
+    if (state.mode === 'mixed') {
+      enterDue();
+      dueActionBtn.focus();
+    } else {
+      leaveDue();
+    }
+  });
+  backMixedBtn.addEventListener('click', leaveDue);
+  dueBackBtn.addEventListener('click', leaveDue);
+  startDueBtn.addEventListener('click', function () {
+    state.duePhase = 'question';
+    renderDue();
+    dueActionBtn.focus();
+  });
+  dueActionBtn.addEventListener('click', function () {
+    if (state.duePhase === 'question') {
+      state.duePhase = 'revealed';
+      renderDue();
+      return;
+    }
+    if (state.duePhase === 'revealed') {
+      state.dueCount -= 1;
+      if (state.dueCount <= 0) {
+        state.duePhase = 'empty';
+      } else {
+        state.dueIdx += 1;
+        state.duePhase = 'question';
+      }
+      renderDue();
+      if (state.duePhase === 'empty') { backMixedBtn.focus(); }
+    }
+  });
+  dueButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openFrontSheet(btn.getAttribute('data-front'), btn);
+    });
+  });
+  frontStart.addEventListener('click', togglePriority);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (btn) {
+    btn.addEventListener('click', closeSheet);
+  });
+  frontSheet.addEventListener('click', function (e) {
+    if (e.target === frontSheet) { closeSheet(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !frontSheet.hidden) { closeSheet(); }
+  });
+
+  setPriorityUI();
+  renderDue();
+})();
+</script>
+</body>
+</html>

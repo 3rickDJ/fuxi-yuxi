@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>课程 · 第十七课</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --text: #1c1917;
+  --muted: #57534e;
+  --accent: #b91c1c;
+  --accent-text: #ffffff;
+  --border: #e7e0d8;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif SC', 'SimSun', serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171412;
+    --surface: #211d1a;
+    --text: #f5f0e8;
+    --muted: #c7bdb1;
+    --accent: #ef4444;
+    --accent-text: #1c1917;
+    --border: #3a332d;
+  }
+}
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 100%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+}
+button,
+input { font: inherit; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+.tabular { font-variant-numeric: tabular-nums; }
+rt {
+  font-family: var(--font-sans);
+  font-size: 0.45em;
+  line-height: 1.2;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  padding-bottom: 5.5rem;
+}
+.top {
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem 0.5rem;
+}
+.top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0.15rem 0 0.5rem;
+  font-weight: 600;
+}
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+p { margin: 0 0 0.75rem; }
+p:last-child { margin-bottom: 0; }
+.meta { font-size: 0.8rem; color: var(--muted); margin: 0; }
+.meta-09 { font-size: 0.9rem; color: var(--muted); margin: 0; }
+.offline-badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.title-rule {
+  border-top: 1px solid var(--border);
+  padding-top: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+main {
+  flex: 1 1 auto;
+  padding: 0.5rem 1rem 1rem;
+}
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.margin-note {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted);
+  border-left: 1px solid var(--border);
+  padding-left: 0.75rem;
+}
+.margin-note strong { color: var(--text); }
+@media (min-width: 64rem) {
+  .app { width: min(100%, 64rem); }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .foot-note {
+  padding: 0.75rem 1rem 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.bottom-nav { width: min(100%, 64rem); }
+}
+
+.card {
+  display: block;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+.card + .card { margin-top: 0.75rem; }
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+.card-head h2 { margin: 0; }
+.lesson-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  margin: 0.35rem 0 0.25rem;
+}
+
+.lesson-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.lesson-row:first-child { border-top: 1px solid var(--border); }
+.lesson-name {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+.lesson-sub {
+  display: block;
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
+}
+.lesson-count {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.btn {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.btn.wide { width: 100%; }
+.btn.small {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.9rem;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.btn:disabled:hover { border-color: var(--border); }
+.btn[aria-pressed="true"] { border-color: var(--accent); font-weight: 600; }
+
+.back-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.section-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin: 0.75rem 0;
+}
+.section-tab {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.25rem;
+  border: 0;
+  border-bottom: 3px solid var(--bg);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.section-tab:hover { color: var(--text); }
+.section-tab[aria-selected="true"] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.section-tab:focus-visible { outline-offset: -3px; }
+
+.pinyin-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+}
+.passage {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 2;
+  margin: 0 0 0.75rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.passage .word {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 2;
+  padding: 0 0.1rem;
+  margin: 0 0.05rem;
+  min-height: 0;
+  min-width: 0;
+  cursor: pointer;
+}
+.passage .word:hover { border-bottom-color: var(--accent); }
+.passage .punct { margin: 0 0.15rem; }
+.ruby-mode-hard .word rt { visibility: hidden; }
+.ruby-mode-hard .word.hard rt { visibility: visible; }
+.gloss-box {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  min-height: 3.25rem;
+  font-size: 0.9rem;
+}
+.gloss-box strong {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.25rem;
+}
+
+.vocab-list,
+.point-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+.vocab-list li,
+.point-list li {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.vocab-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+}
+.vocab-hanzi {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.25rem;
+}
+.vocab-pinyin {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.vocab-gloss { font-size: 0.9rem; }
+.point-title { font-size: 1.05rem; font-weight: 600; margin: 0 0 0.25rem; }
+.point-example { font-size: 0.9rem; margin: 0 0 0.2rem; }
+.point-rule { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+.exercise-block {
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.exercise-block:first-child { margin-top: 0; }
+.exercise-instruction { font-size: 0.9rem; margin: 0 0 0.5rem; }
+.exercise-prompt {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  margin: 0 0 0.25rem;
+}
+.sentence-selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0.45rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.6rem;
+  background: var(--bg);
+  margin: 0 0 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+}
+.sentence-selection .placeholder {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.token-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+}
+.token-btn {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.token-btn:hover { border-color: var(--accent); }
+.token-btn.selected { border-color: var(--accent); }
+.exercise-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.feedback {
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.status-line {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.status-line.correct { color: #15803d; }
+.status-line.wrong { color: var(--accent); }
+.status-line.neutral { color: var(--muted); }
+@media (prefers-color-scheme: dark) {
+  .status-line.correct { color: #4ade80; }
+}
+.diff-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.35rem;
+}
+.tok {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  font-size: 0.85rem;
+  font-family: var(--font-serif);
+}
+.tok.ok { border-color: #15803d; color: #15803d; }
+.tok.bad { border-color: var(--accent); color: var(--accent); text-decoration: line-through; }
+@media (prefers-color-scheme: dark) {
+  .tok.ok { border-color: #4ade80; color: #4ade80; }
+}
+.rule-line { font-size: 0.85rem; margin: 0 0 0.25rem; }
+.recycle-line { font-size: 0.8rem; color: var(--muted); margin: 0; }
+
+.checklist { margin: 0.75rem 0 0; }
+.checklist-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.checklist-row input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.25rem;
+  flex: 0 0 auto;
+}
+.checklist-row.done .checklist-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.checklist-status { font-size: 0.8rem; color: var(--muted); margin: 0.45rem 0 0; }
+
+.dictation-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+}
+.audio-status {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.text-input {
+  min-height: 2.75rem;
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  margin: 0 0 0.5rem;
+}
+.text-input::placeholder { color: var(--muted); opacity: 1; }
+.transcript {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.8;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+}
+.transcript.masked {
+  filter: blur(5px);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.transcript-pinyin {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+  display: block;
+}
+.peek-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+}
+.help-hint { font-size: 0.8rem; color: var(--muted); margin: 0; }
+
+.seal-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.seal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.seal-mark {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  line-height: 1;
+  font-weight: 500;
+}
+.seal-mark.solid {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.foot-note {
+  padding: 0.75rem 1rem 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.bottom-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+  border-bottom: 3px solid var(--bg);
+}
+.bottom-nav a:hover { color: var(--text); }
+.bottom-nav a[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.sheet-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+}
+.sheet {
+  width: min(100%, 40rem);
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--border);
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: var(--surface);
+  color: var(--text);
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.sheet-head h2 { margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .app, .sheet { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="top-row" id="listHeader">
+      <div>
+        <p class="meta">汉语教程 1下 · 第 17–18 课</p>
+        <h1>课程</h1>
+      </div>
+      <span class="offline-badge">已离线</span>
+    </div>
+    <div id="lessonHeader" hidden>
+      <div class="back-row">
+        <button type="button" class="btn small" id="backBtn">← 返回课程</button>
+        <span class="offline-badge">已离线</span>
+      </div>
+      <p class="meta">第十七课 · 汉语教程 1下</p>
+      <h1 class="lesson-title" lang="zh-CN">他在做什么呢</h1>
+      <p class="meta-09">练习 3/9 · 生词 9 · 语言点 3</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="layout">
+      <div>
+        <div id="lessonListView">
+          <section aria-labelledby="lessonsTitle">
+            <div class="card-head">
+              <h2 id="lessonsTitle">课程列表</h2>
+              <span class="meta">共 2 课</span>
+            </div>
+            <div class="lesson-row">
+              <div>
+                <span class="lesson-name" lang="zh-CN">第十七课 他在做什么呢</span>
+                <span class="lesson-sub">在 + 动词 + 宾语（+ 呢）· 双宾语句 · 儿化</span>
+                <span class="lesson-count">练习 3/9 · 已离线</span>
+              </div>
+              <button type="button" class="btn primary small" id="openLesson17">打开</button>
+            </div>
+            <div class="lesson-row">
+              <div>
+                <span class="lesson-name" lang="zh-CN">第十八课 我去超市买东西</span>
+                <span class="lesson-sub">去 + 地方 + 买东西 · 超市 · 东西</span>
+                <span class="lesson-count">练习 0/8 · 尚未开始</span>
+              </div>
+              <button type="button" class="btn small" id="openLesson18">预习</button>
+            </div>
+          </section>
+        </div>
+
+        <div id="lessonDetail" hidden>
+          <div class="section-tabs" role="tablist" aria-label="第十七课内容">
+            <button type="button" class="section-tab" role="tab" id="tabText" aria-selected="true" aria-controls="panelText" tabindex="0">课文</button>
+            <button type="button" class="section-tab" role="tab" id="tabVocab" aria-selected="false" aria-controls="panelVocab" tabindex="-1">生词</button>
+            <button type="button" class="section-tab" role="tab" id="tabPoints" aria-selected="false" aria-controls="panelPoints" tabindex="-1">语言点</button>
+            <button type="button" class="section-tab" role="tab" id="tabPractice" aria-selected="false" aria-controls="panelPractice" tabindex="-1">练习</button>
+          </div>
+
+          <section class="card" id="panelText" role="tabpanel" aria-labelledby="tabText">
+            <div class="card-head">
+              <h2>课文</h2>
+              <span class="offline-badge">已离线</span>
+            </div>
+            <div class="pinyin-toggle" role="group" aria-label="拼音显示方式">
+              <button type="button" class="btn small" data-pinyin="all" aria-pressed="true">全部</button>
+              <button type="button" class="btn small" data-pinyin="hard" aria-pressed="false">难词</button>
+              <button type="button" class="btn small" data-pinyin="tone" aria-pressed="false">只标声调</button>
+            </div>
+            <p class="meta-09" id="pinyinHint">全部拼音已显示；点任意词语查看释义。</p>
+            <div class="passage" id="passage" lang="zh-CN"></div>
+            <div class="gloss-box" id="glossBox" role="status" aria-live="polite">点课文里的词语查看拼音与西语释义。</div>
+            <p class="help-hint">先读汉字，需要时把拼音切到「难词」或「只标声调」；点词才显示释义。</p>
+          </section>
+
+          <section class="card" id="panelVocab" role="tabpanel" aria-labelledby="tabVocab" hidden>
+            <div class="card-head">
+              <h2>生词</h2>
+              <span class="meta">9 个</span>
+            </div>
+            <ul class="vocab-list">
+              <li><div class="vocab-row"><span class="vocab-hanzi" lang="zh-CN">在</span><span class="vocab-pinyin">zài</span><span class="vocab-gloss">estar (en medio de), estar + gerundio</span></div></li>
+              <li><div class="vocab-row"><span class="vocab-hanzi" lang="zh-CN">事儿</span><span class="vocab-pinyin">shìr</span><span class="vocab-gloss">asunto, cosa</span></div></li>
+              <li><div class="vocab-row"><span class="vocab-hanzi" lang="zh-CN">词典</span><span class="vocab-pinyin">cídiǎn</span><span class="vocab-gloss">diccionario</span></div></li>
+              <li><div class="vocab-row"><span class="vocab-hanzi" lang="zh-CN">音乐</span><span class="vocab-pinyin">yīnyuè</span><span class="vocab-gloss">música</span></div></li>
+              <li><div class="vocab-row"><span class="vocab-hanzi" lang="zh-CN">姐姐</span><span class="vocab-pinyin">jiějie</span><span class="vocab-gloss">hermana mayor</span></div></li>
+              <li><div class="vocab-row"><span class="vocab-hanzi" lang="zh-CN">给</span><span class="vocab-pinyin">gěi</span><span class="vocab-gloss">dar</span></div></li>
+              <li><div class="vocab-row"><span class="vocab-hanzi" lang="zh-CN">一本</span><span class="vocab-pinyin">yì běn</span><span class="vocab-gloss">un (clasificador de libros)</span></div></li>
+              <li><div class="vocab-row"><span class="vocab-hanzi" lang="zh-CN">阅读</span><span class="vocab-pinyin">yuèdú</span><span class="vocab-gloss">lectura, leer</span></div></li>
+              <li><div class="vocab-row"><span class="vocab-hanzi" lang="zh-CN">听力</span><span class="vocab-pinyin">tīnglì</span><span class="vocab-gloss">comprensión auditiva</span></div></li>
+            </ul>
+          </section>
+
+          <section class="card" id="panelPoints" role="tabpanel" aria-labelledby="tabPoints" hidden>
+            <div class="card-head">
+              <h2>语言点</h2>
+              <span class="meta">3 条</span>
+            </div>
+            <ul class="point-list">
+              <li>
+                <p class="point-title">1. 在 + 动词 + 宾语（+ 呢）</p>
+                <p class="point-example" lang="zh-CN">他在听音乐呢。 Tā zài tīng yīnyuè ne.</p>
+                <p class="point-rule">表示动作正在进行；「呢」可省略。</p>
+              </li>
+              <li>
+                <p class="point-title">2. 双宾语句：给 + 人 + 物</p>
+                <p class="point-example" lang="zh-CN">姐姐给我一本词典。 Jiějie gěi wǒ yì běn cídiǎn.</p>
+                <p class="point-rule">「给」后面先接人，再接东西。</p>
+              </li>
+              <li>
+                <p class="point-title">3. 儿化：事儿 shìr</p>
+                <p class="point-example" lang="zh-CN">下午你有事儿吗？ Xiàwǔ nǐ yǒu shìr ma?</p>
+                <p class="point-rule">口语里「事情」常说成「事儿」，带儿化。</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="card" id="panelPractice" role="tabpanel" aria-labelledby="tabPractice" hidden>
+            <div class="card-head">
+              <h2>练习</h2>
+              <span class="meta tabular">3/9 完成</span>
+            </div>
+
+            <div class="exercise-block" id="buildBlock">
+              <h2 style="font-size:1.05rem">组句</h2>
+              <p class="exercise-instruction">把词语排成句子：Mi hermana mayor me da un diccionario.</p>
+              <div class="sentence-selection" id="sentenceSelection" aria-label="已选词语"></div>
+              <div class="token-bank" id="tokenBank" aria-label="词语库"></div>
+              <div class="exercise-actions">
+                <button type="button" class="btn small" id="clearBuild">清空</button>
+                <button type="button" class="btn primary small" id="checkBuild">检查</button>
+              </div>
+              <div class="feedback" id="buildFeedback" hidden aria-live="polite">
+                <p class="status-line" id="buildStatus"></p>
+                <div class="diff-tokens" id="buildDiff"></div>
+                <p class="rule-line" id="buildRule"></p>
+                <p class="recycle-line" id="buildRecycle"></p>
+              </div>
+            </div>
+
+            <div class="exercise-block" id="checkBlock">
+              <h2 style="font-size:1.05rem">自我检查</h2>
+              <p class="exercise-instruction">逐项勾选，确认自己真的做到了：</p>
+              <div class="checklist" id="checklist">
+                <label class="checklist-row">
+                  <input type="checkbox" data-check="0">
+                  <span class="checklist-text">朗读课文一遍，注意「在 + 动词 + 宾语（+ 呢）」。</span>
+                </label>
+                <label class="checklist-row">
+                  <input type="checkbox" data-check="1">
+                  <span class="checklist-text">用「事儿」口头造一个问句：下午你有事儿吗？</span>
+                </label>
+                <label class="checklist-row">
+                  <input type="checkbox" data-check="2">
+                  <span class="checklist-text">写出「姐姐给我一本词典。」并圈出双宾语。</span>
+                </label>
+              </div>
+              <p class="checklist-status" id="checklistStatus">已完成 0/3 项自检</p>
+            </div>
+
+            <div class="exercise-block" id="dictationBlock">
+              <h2 style="font-size:1.05rem">听力听写</h2>
+              <p class="exercise-instruction">听录音，写下你听到的句子（汉字或拼音）。原文先遮住，写一次才能偷看。</p>
+              <div class="dictation-row">
+                <button type="button" class="btn primary small" id="dictPlay">▶ 播放录音</button>
+                <span class="audio-status" id="dictStatus" role="status">已播 0 次 · 0:02</span>
+                <button type="button" class="btn small" id="dictSpeed" aria-pressed="false">0.8×</button>
+              </div>
+              <label class="meta-09" for="dictInput">你的听写</label>
+              <input class="text-input" id="dictInput" type="text" autocomplete="off" spellcheck="false" placeholder="写下你听到的句子">
+              <div class="exercise-actions">
+                <button type="button" class="btn primary small" id="dictSubmit">提交听写</button>
+              </div>
+              <div class="peek-row">
+                <button type="button" class="btn small" id="peekBtn" disabled aria-expanded="false">看一眼原文（先写一次）</button>
+                <span class="meta" id="peekStatus">原文已遮住</span>
+              </div>
+              <p class="transcript masked" id="dictTranscript" aria-hidden="true">
+                <span lang="zh-CN">他在听音乐呢。</span>
+                <span class="transcript-pinyin">Tā zài tīng yīnyuè ne.</span>
+              </p>
+              <div class="feedback" id="dictFeedback" hidden aria-live="polite">
+                <p class="status-line" id="dictFbStatus"></p>
+                <p class="rule-line" id="dictRule"></p>
+              </div>
+            </div>
+
+            <div class="exercise-block">
+              <button type="button" class="btn primary wide" id="completeBtn" disabled>标记本页练习完成</button>
+              <p class="help-hint" id="completeHint">完成组句正确、3 项自检和一次听写后可标记完成。</p>
+              <div class="seal-row" id="sealRow" hidden>
+                <span class="seal">
+                  <span class="seal-mark solid" aria-hidden="true">课</span>
+                  <span>本页练习完成</span>
+                </span>
+                <p class="muted">第十七课 · 练习 4/9（演示）· 离线已保存</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <aside class="margin-note" aria-label="旁注">
+        <p><strong>旁注 · 先读字再求助。</strong> 拼音默认「全部」可切「难词 / 只标声调」；点词才显示释义，避免整段翻译替代阅读。</p>
+        <p>听写原文在提交一次后才可「看一眼」；这是先尝试再揭晓的设计假设，不是已证实的优越性。组句反馈给差异和一条规则，词形按间隔复习。</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot-note">离线就绪 · 音频 9.4 MB · 演示数据</footer>
+
+  <nav class="bottom-nav" aria-label="主导航">
+    <a href="01-inicio-cuatro-frentes.html">今日</a>
+    <a href="04-lecciones.html" aria-current="page">课程</a>
+    <a href="05-progreso.html">进度</a>
+    <a href="06-ajustes.html">设置</a>
+  </nav>
+</div>
+
+<div class="sheet-wrap" id="lesson18Sheet" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="l18Title" tabindex="-1">
+    <div class="sheet-head">
+      <h2 id="l18Title" lang="zh-CN">第十八课 我去超市买东西</h2>
+      <button type="button" class="btn small" data-close>关闭</button>
+    </div>
+    <p class="meta-09">尚未开始 · 练习 0/8 · 已离线</p>
+    <p><strong>预习要点</strong></p>
+    <ul class="vocab-list">
+      <li><div class="vocab-row"><span class="vocab-hanzi" lang="zh-CN">超市</span><span class="vocab-pinyin">chāoshì</span><span class="vocab-gloss">supermercado</span></div></li>
+      <li><div class="vocab-row"><span class="vocab-hanzi" lang="zh-CN">买</span><span class="vocab-pinyin">mǎi</span><span class="vocab-gloss">comprar</span></div></li>
+      <li><div class="vocab-row"><span class="vocab-hanzi" lang="zh-CN">东西</span><span class="vocab-pinyin">dōngxi</span><span class="vocab-gloss">cosas</span></div></li>
+    </ul>
+    <p class="help-hint">去 + 地方 + 买东西：我去超市买东西。课程正文在打开第十八课后显示；当前为预习摘要。</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var passageTokens = [
+    { hanzi: '下午', pinyin: 'xiàwǔ', tone: 'ˋˇ', hard: true, es: 'por la tarde' },
+    { hanzi: '你', pinyin: 'nǐ', tone: 'ˇ', hard: false, es: 'tú' },
+    { hanzi: '有', pinyin: 'yǒu', tone: 'ˇ', hard: false, es: 'tener' },
+    { hanzi: '事儿', pinyin: 'shìr', tone: 'ˋ', hard: true, es: 'asunto, cosa (儿化)' },
+    { hanzi: '吗', pinyin: 'ma', tone: '˙', hard: false, es: 'partícula interrogativa' },
+    { punct: '？' },
+    { hanzi: '我', pinyin: 'wǒ', tone: 'ˇ', hard: false, es: 'yo' },
+    { hanzi: '在', pinyin: 'zài', tone: 'ˋ', hard: true, es: 'estar + gerundio' },
+    { hanzi: '听', pinyin: 'tīng', tone: 'ˉ', hard: true, es: 'escuchar' },
+    { hanzi: '音乐', pinyin: 'yīnyuè', tone: 'ˉˋ', hard: true, es: 'música' },
+    { hanzi: '呢', pinyin: 'ne', tone: '˙', hard: false, es: 'partícula de acción en curso' },
+    { punct: '。' },
+    { hanzi: '姐姐', pinyin: 'jiějie', tone: 'ˇ˙', hard: false, es: 'hermana mayor' },
+    { hanzi: '给', pinyin: 'gěi', tone: 'ˇ', hard: true, es: 'dar' },
+    { hanzi: '我', pinyin: 'wǒ', tone: 'ˇ', hard: false, es: 'yo (objeto indirecto)' },
+    { hanzi: '一本', pinyin: 'yìběn', tone: 'ˋˇ', hard: true, es: 'un (clasificador de libros)' },
+    { hanzi: '词典', pinyin: 'cídiǎn', tone: 'ˊˇ', hard: true, es: 'diccionario' },
+    { punct: '。' },
+    { hanzi: '林老师', pinyin: 'Lín lǎoshī', tone: 'ˊ ˇ ˉ', hard: true, es: 'la profesora Lin' },
+    { hanzi: '教', pinyin: 'jiāo', tone: 'ˉ', hard: true, es: 'enseñar' },
+    { hanzi: '我们', pinyin: 'wǒmen', tone: 'ˇ˙', hard: false, es: 'nosotros' },
+    { hanzi: '阅读', pinyin: 'yuèdú', tone: 'ˋˊ', hard: true, es: 'lectura, leer' },
+    { hanzi: '和', pinyin: 'hé', tone: 'ˊ', hard: false, es: 'y' },
+    { hanzi: '听力', pinyin: 'tīnglì', tone: 'ˉˋ', hard: true, es: 'comprensión auditiva' },
+    { punct: '。' }
+  ];
+
+  var buildTarget = ['姐姐', '给', '我', '一本', '词典', '。'];
+  var buildBank = ['我', '词典', '姐姐', '一本', '给', '。'];
+
+  var state = {
+    view: 'list',
+    pinyinMode: 'all',
+    selection: [],
+    buildChecked: false,
+    buildCorrect: false,
+    checklist: [false, false, false],
+    dictAttempted: false,
+    dictRevealed: false,
+    dictPlaying: false,
+    dictReplays: 0,
+    dictSpeed: 1,
+    dictCorrect: null,
+    completed: false,
+    trigger: null
+  };
+
+  var listHeader = document.getElementById('listHeader');
+  var lessonHeader = document.getElementById('lessonHeader');
+  var lessonListView = document.getElementById('lessonListView');
+  var lessonDetail = document.getElementById('lessonDetail');
+  var backBtn = document.getElementById('backBtn');
+  var openLesson17 = document.getElementById('openLesson17');
+  var openLesson18 = document.getElementById('openLesson18');
+  var lesson18Sheet = document.getElementById('lesson18Sheet');
+  var passage = document.getElementById('passage');
+  var glossBox = document.getElementById('glossBox');
+  var pinyinHint = document.getElementById('pinyinHint');
+  var sectionTabs = Array.prototype.slice.call(document.querySelectorAll('.section-tab'));
+  var panels = {
+    tabText: document.getElementById('panelText'),
+    tabVocab: document.getElementById('panelVocab'),
+    tabPoints: document.getElementById('panelPoints'),
+    tabPractice: document.getElementById('panelPractice')
+  };
+  var sentenceSelection = document.getElementById('sentenceSelection');
+  var tokenBank = document.getElementById('tokenBank');
+  var clearBuild = document.getElementById('clearBuild');
+  var checkBuild = document.getElementById('checkBuild');
+  var buildFeedback = document.getElementById('buildFeedback');
+  var buildStatus = document.getElementById('buildStatus');
+  var buildDiff = document.getElementById('buildDiff');
+  var buildRule = document.getElementById('buildRule');
+  var buildRecycle = document.getElementById('buildRecycle');
+  var checklistRows = Array.prototype.slice.call(document.querySelectorAll('.checklist-row'));
+  var checkInputs = Array.prototype.slice.call(document.querySelectorAll('#checklist input[type="checkbox"]'));
+  var checklistStatus = document.getElementById('checklistStatus');
+  var dictPlay = document.getElementById('dictPlay');
+  var dictStatus = document.getElementById('dictStatus');
+  var dictSpeedBtn = document.getElementById('dictSpeed');
+  var dictInput = document.getElementById('dictInput');
+  var dictSubmit = document.getElementById('dictSubmit');
+  var peekBtn = document.getElementById('peekBtn');
+  var peekStatus = document.getElementById('peekStatus');
+  var dictTranscript = document.getElementById('dictTranscript');
+  var dictFeedback = document.getElementById('dictFeedback');
+  var dictFbStatus = document.getElementById('dictFbStatus');
+  var dictRule = document.getElementById('dictRule');
+  var completeBtn = document.getElementById('completeBtn');
+  var completeHint = document.getElementById('completeHint');
+  var sealRow = document.getElementById('sealRow');
+
+  function renderPassage() {
+    passage.innerHTML = '';
+    passageTokens.forEach(function (tok) {
+      if (tok.punct) {
+        var span = document.createElement('span');
+        span.className = 'punct';
+        span.textContent = tok.punct;
+        passage.appendChild(span);
+        return;
+      }
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'word' + (tok.hard ? ' hard' : '');
+      btn.setAttribute('data-hanzi', tok.hanzi);
+      btn.setAttribute('aria-label', tok.hanzi + '，' + tok.pinyin + '，点按看释义');
+      var ruby = document.createElement('ruby');
+      ruby.appendChild(document.createTextNode(tok.hanzi));
+      var rt = document.createElement('rt');
+      rt.setAttribute('data-full', tok.pinyin);
+      rt.setAttribute('data-tone', tok.tone);
+      rt.textContent = state.pinyinMode === 'tone' ? tok.tone : tok.pinyin;
+      ruby.appendChild(rt);
+      btn.appendChild(ruby);
+      passage.appendChild(btn);
+    });
+    applyPinyinMode();
+  }
+
+  function applyPinyinMode() {
+    var rts = passage.querySelectorAll('rt');
+    Array.prototype.forEach.call(rts, function (rt) {
+      rt.textContent = state.pinyinMode === 'tone' ? rt.getAttribute('data-tone') : rt.getAttribute('data-full');
+    });
+    passage.classList.toggle('ruby-mode-hard', state.pinyinMode === 'hard');
+    var labels = {
+      all: '全部拼音已显示；点任意词语查看释义。',
+      hard: '只显示难词拼音；点任意词语查看释义。',
+      tone: '只标声调（ˉ ˊ ˇ ˋ ˙）；点任意词语查看释义。'
+    };
+    pinyinHint.textContent = labels[state.pinyinMode];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pinyin]'), function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-pinyin') === state.pinyinMode ? 'true' : 'false');
+    });
+  }
+
+  function showGloss(hanzi) {
+    var found = null;
+    passageTokens.forEach(function (tok) {
+      if (!found && tok.hanzi === hanzi) { found = tok; }
+    });
+    if (!found) { return; }
+    glossBox.textContent = '';
+    var strong = document.createElement('strong');
+    strong.setAttribute('lang', 'zh-CN');
+    strong.textContent = found.hanzi;
+    var pinyin = document.createElement('span');
+    pinyin.className = 'vocab-pinyin';
+    pinyin.textContent = ' ' + found.pinyin + ' · ';
+    var gloss = document.createElement('span');
+    gloss.setAttribute('lang', 'es');
+    gloss.textContent = found.es;
+    glossBox.appendChild(strong);
+    glossBox.appendChild(pinyin);
+    glossBox.appendChild(gloss);
+  }
+
+  function openLesson() {
+    state.view = 'lesson';
+    listHeader.hidden = true;
+    lessonListView.hidden = true;
+    lessonHeader.hidden = false;
+    lessonDetail.hidden = false;
+    switchTab('tabText');
+    lessonDetail.scrollIntoView({ block: 'start' });
+  }
+
+  function closeLesson() {
+    state.view = 'list';
+    lessonHeader.hidden = true;
+    lessonDetail.hidden = true;
+    listHeader.hidden = false;
+    lessonListView.hidden = false;
+  }
+
+  function switchTab(tabId) {
+    sectionTabs.forEach(function (tab) {
+      var selected = tab.id === tabId;
+      tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+      tab.setAttribute('tabindex', selected ? '0' : '-1');
+      panels[tab.id].hidden = !selected;
+    });
+  }
+
+  function renderBuild() {
+    sentenceSelection.innerHTML = '';
+    if (!state.selection.length) {
+      var ph = document.createElement('span');
+      ph.className = 'placeholder';
+      ph.textContent = '点下方词语排成句子';
+      sentenceSelection.appendChild(ph);
+    }
+    state.selection.forEach(function (text, index) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'token-btn selected';
+      btn.textContent = text;
+      btn.setAttribute('aria-label', '移回词语库：' + text);
+      btn.addEventListener('click', function () {
+        state.selection.splice(index, 1);
+        state.buildChecked = false;
+        state.buildCorrect = false;
+        buildFeedback.hidden = true;
+        renderBuild();
+        renderCompleteState();
+      });
+      sentenceSelection.appendChild(btn);
+    });
+    var remaining = buildBank.slice();
+    state.selection.forEach(function (text) {
+      var i = remaining.indexOf(text);
+      if (i !== -1) { remaining.splice(i, 1); }
+    });
+    tokenBank.innerHTML = '';
+    remaining.forEach(function (text) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'token-btn';
+      btn.textContent = text;
+      btn.addEventListener('click', function () {
+        state.selection.push(text);
+        state.buildChecked = false;
+        state.buildCorrect = false;
+        buildFeedback.hidden = true;
+        renderBuild();
+        renderCompleteState();
+      });
+      tokenBank.appendChild(btn);
+    });
+  }
+
+  function checkBuildSentence() {
+    state.buildChecked = true;
+    buildFeedback.hidden = false;
+    buildDiff.innerHTML = '';
+    var selected = state.selection.slice();
+    var matches = selected.length === buildTarget.length;
+    for (var i = 0; i < buildTarget.length; i += 1) {
+      if (selected[i] !== buildTarget[i]) { matches = false; break; }
+    }
+    state.buildCorrect = matches;
+    if (!selected.length) {
+      buildStatus.className = 'status-line neutral';
+      buildStatus.textContent = '↷ 还没有选词：先点词语排句。';
+      buildRule.textContent = '规则：双宾语句 = 给 + 人（我）+ 物（一本词典）。';
+      buildRecycle.textContent = '↻ 先排一次再检查；错误项会排入本轮稍后再练。';
+      renderCompleteState();
+      return;
+    }
+    selected.forEach(function (tok, idx) {
+      var span = document.createElement('span');
+      var ok = buildTarget[idx] === tok;
+      span.className = 'tok ' + (ok ? 'ok' : 'bad');
+      span.textContent = (ok ? '✓ ' : '✕ ') + tok;
+      buildDiff.appendChild(span);
+    });
+    if (matches) {
+      buildStatus.className = 'status-line correct';
+      buildStatus.textContent = '✓ 正确：姐姐给我一本词典。';
+      buildRule.textContent = '规则：双宾语句：给 + 人（我）+ 物（一本词典）。';
+      buildRecycle.textContent = '↻ 本轮不再出现 · 约 3 天后间隔复查。';
+    } else {
+      buildStatus.className = 'status-line wrong';
+      buildStatus.textContent = selected.length < buildTarget.length
+        ? '✕ 还不完整：还差 ' + (buildTarget.length - selected.length) + ' 个词。'
+        : '✕ 顺序不一致：对照差异与规则。';
+      buildRule.textContent = '规则：姐姐 + 给 + 我 + 一本 + 词典 + 。（给 + 人 + 物）';
+      buildRecycle.textContent = '↻ 已排入本轮稍后再练。';
+    }
+    renderCompleteState();
+  }
+
+  function renderChecklist() {
+    var done = state.checklist.filter(Boolean).length;
+    checklistRows.forEach(function (row, i) {
+      row.classList.toggle('done', !!state.checklist[i]);
+    });
+    checklistStatus.textContent = '已完成 ' + done + '/3 项自检';
+    renderCompleteState();
+  }
+
+  function renderDictationState() {
+    dictFeedback.hidden = !state.dictAttempted;
+    if (state.dictAttempted) {
+      dictFbStatus.className = 'status-line ' + (state.dictCorrect ? 'correct' : 'wrong');
+      dictFbStatus.textContent = state.dictCorrect
+        ? '✓ 听写吻合：他在听音乐呢。'
+        : '✕ 不一致：对照原文与规则。原文：他在听音乐呢。';
+      dictRule.textContent = '规则：「在 + 动词 + 宾语（+ 呢）」表示动作正在进行。';
+    }
+    peekBtn.disabled = !state.dictAttempted || state.dictRevealed;
+    if (state.dictRevealed) {
+      peekBtn.textContent = '原文已显示';
+      peekBtn.setAttribute('aria-expanded', 'true');
+      peekStatus.textContent = '已看原文（提交后）';
+      dictTranscript.classList.remove('masked');
+      dictTranscript.setAttribute('aria-hidden', 'false');
+    } else if (state.dictAttempted) {
+      peekBtn.textContent = '看一眼原文';
+      peekBtn.setAttribute('aria-expanded', 'false');
+      peekStatus.textContent = '已提交，可以看一眼';
+      dictTranscript.classList.add('masked');
+      dictTranscript.setAttribute('aria-hidden', 'true');
+    } else {
+      peekBtn.textContent = '看一眼原文（先写一次）';
+      peekBtn.setAttribute('aria-expanded', 'false');
+      peekStatus.textContent = '原文已遮住';
+      dictTranscript.classList.add('masked');
+      dictTranscript.setAttribute('aria-hidden', 'true');
+    }
+    renderCompleteState();
+  }
+
+  function normalize(text) {
+    return String(text || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9\u4e00-\u9fff]+/g, ' ')
+      .trim()
+      .replace(/\s+/g, ' ');
+  }
+
+  function dictationCorrect(raw) {
+    var n = normalize(raw).replace(/\s+/g, '');
+    if (!n) { return false; }
+    return n.indexOf('听音乐') !== -1 || n.indexOf('tingyinyue') !== -1 || n === '他在听音乐呢' || n.indexOf('他在') !== -1 && n.indexOf('音乐') !== -1;
+  }
+
+  function renderCompleteState() {
+    var checklistDone = state.checklist.every(Boolean);
+    var ready = state.buildCorrect && checklistDone && state.dictAttempted;
+    completeBtn.disabled = !ready || state.completed;
+    if (state.completed) {
+      completeHint.textContent = '已标记本页练习完成（演示）；进度已在本机保存。';
+    } else if (ready) {
+      completeHint.textContent = '条件已满足：可以标记本页练习完成。';
+    } else {
+      var missing = [];
+      if (!state.buildCorrect) { missing.push('组句正确'); }
+      if (!checklistDone) { missing.push('3 项自检'); }
+      if (!state.dictAttempted) { missing.push('一次听写'); }
+      completeHint.textContent = '还差：' + missing.join('、') + '。';
+    }
+  }
+
+  openLesson17.addEventListener('click', openLesson);
+  backBtn.addEventListener('click', closeLesson);
+  openLesson18.addEventListener('click', function () {
+    state.trigger = openLesson18;
+    lesson18Sheet.hidden = false;
+    var close = lesson18Sheet.querySelector('[data-close]');
+    if (close) { close.focus(); }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (btn) {
+    btn.addEventListener('click', function () {
+      lesson18Sheet.hidden = true;
+      if (state.trigger) {
+        var t = state.trigger;
+        state.trigger = null;
+        t.focus();
+      }
+    });
+  });
+  lesson18Sheet.addEventListener('click', function (e) {
+    if (e.target === lesson18Sheet) {
+      lesson18Sheet.hidden = true;
+      if (state.trigger) { state.trigger.focus(); state.trigger = null; }
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !lesson18Sheet.hidden) {
+      lesson18Sheet.hidden = true;
+      if (state.trigger) { state.trigger.focus(); state.trigger = null; }
+    }
+  });
+
+  sectionTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () { switchTab(tab.id); });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') { return; }
+      e.preventDefault();
+      var idx = sectionTabs.indexOf(tab);
+      var next = e.key === 'ArrowRight' ? (idx + 1) % sectionTabs.length : (idx + sectionTabs.length - 1) % sectionTabs.length;
+      var nextTab = sectionTabs[next];
+      switchTab(nextTab.id);
+      nextTab.focus();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pinyin]'), function (btn) {
+    btn.addEventListener('click', function () {
+      state.pinyinMode = btn.getAttribute('data-pinyin');
+      applyPinyinMode();
+    });
+  });
+  passage.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.word') : null;
+    if (!btn) { return; }
+    showGloss(btn.getAttribute('data-hanzi'));
+  });
+
+  clearBuild.addEventListener('click', function () {
+    state.selection = [];
+    state.buildChecked = false;
+    state.buildCorrect = false;
+    buildFeedback.hidden = true;
+    renderBuild();
+    renderCompleteState();
+  });
+  checkBuild.addEventListener('click', checkBuildSentence);
+
+  checkInputs.forEach(function (input, i) {
+    input.addEventListener('change', function () {
+      state.checklist[i] = input.checked;
+      renderChecklist();
+    });
+  });
+
+  dictPlay.addEventListener('click', function () {
+    if (state.dictPlaying) { return; }
+    state.dictPlaying = true;
+    state.dictReplays += 1;
+    dictPlay.textContent = '播放中…';
+    dictStatus.textContent = '播放中… · 已播 ' + state.dictReplays + ' 次';
+    setTimeout(function () {
+      state.dictPlaying = false;
+      dictPlay.textContent = '▶ 再播一次';
+      dictStatus.textContent = '播放结束 · 已播 ' + state.dictReplays + ' 次';
+    }, state.dictSpeed === 0.8 ? 1500 : 1200);
+  });
+  dictSpeedBtn.addEventListener('click', function () {
+    state.dictSpeed = state.dictSpeed === 1 ? 0.8 : 1;
+    dictSpeedBtn.textContent = state.dictSpeed === 0.8 ? '0.8×' : '1×';
+    dictSpeedBtn.setAttribute('aria-pressed', state.dictSpeed === 0.8 ? 'true' : 'false');
+  });
+  dictSubmit.addEventListener('click', function () {
+    var raw = dictInput.value.trim();
+    if (!raw) {
+      dictFbStatus.className = 'status-line neutral';
+      dictFeedback.hidden = false;
+      dictFbStatus.textContent = '↷ 先写下你听到的内容，再提交。';
+      dictRule.textContent = '可以写汉字或拼音；提交一次后才能看一眼原文。';
+      dictInput.focus();
+      return;
+    }
+    state.dictAttempted = true;
+    state.dictCorrect = dictationCorrect(raw);
+    dictFeedback.hidden = false;
+    renderDictationState();
+  });
+  dictInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      dictSubmit.click();
+    }
+  });
+  peekBtn.addEventListener('click', function () {
+    if (!state.dictAttempted) { return; }
+    state.dictRevealed = true;
+    renderDictationState();
+  });
+
+  completeBtn.addEventListener('click', function () {
+    if (completeBtn.disabled) { return; }
+    state.completed = true;
+    sealRow.hidden = false;
+    renderCompleteState();
+  });
+
+  renderPassage();
+  renderBuild();
+  renderChecklist();
+  renderDictationState();
+  renderCompleteState();
+})();
+</script>
+</body>
+</html>

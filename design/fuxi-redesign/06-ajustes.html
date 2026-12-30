@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>设置</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --text: #1c1917;
+  --muted: #57534e;
+  --accent: #b91c1c;
+  --accent-text: #ffffff;
+  --border: #e7e0d8;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif SC', 'SimSun', serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171412;
+    --surface: #211d1a;
+    --text: #f5f0e8;
+    --muted: #c7bdb1;
+    --accent: #ef4444;
+    --accent-text: #1c1917;
+    --border: #3a332d;
+  }
+}
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 100%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+}
+button,
+input { font: inherit; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  padding-bottom: 5.5rem;
+}
+.top {
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem 0.5rem;
+}
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0.15rem 0 0.5rem;
+  font-weight: 600;
+}
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+p { margin: 0 0 0.75rem; }
+p:last-child { margin-bottom: 0; }
+.meta { font-size: 0.8rem; color: var(--muted); margin: 0; }
+.meta-09 { font-size: 0.9rem; color: var(--muted); margin: 0; }
+
+main {
+  flex: 1 1 auto;
+  padding: 0.5rem 1rem 1rem;
+}
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.margin-note {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted);
+  border-left: 1px solid var(--border);
+  padding-left: 0.75rem;
+}
+.margin-note strong { color: var(--text); }
+@media (min-width: 64rem) {
+  .app { width: min(100%, 64rem); }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .foot-note {
+  padding: 0.75rem 1rem 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.bottom-nav { width: min(100%, 64rem); }
+}
+
+.card {
+  display: block;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+.card + .card { margin-top: 0.75rem; }
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+.card-head h2 { margin: 0; }
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.fieldset legend {
+  padding: 0;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.radio-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.radio-row input {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+  accent-color: var(--accent);
+}
+.field-help {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0.25rem 0 0;
+}
+.field-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 0 0 0.35rem;
+}
+.number-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.text-input {
+  min-height: 2.75rem;
+  width: min(100%, 12rem);
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.error-text {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin: 0.35rem 0 0;
+  min-height: 1.25rem;
+}
+.status-line {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0.4rem 0 0;
+}
+.status-line:empty { display: none; }
+.switch-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0;
+  cursor: pointer;
+}
+.switch-row input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.25rem;
+  flex: 0 0 auto;
+  accent-color: var(--accent);
+}
+.switch-text { font-size: 0.95rem; }
+.switch-text strong { display: block; font-weight: 600; }
+.switch-text span { display: block; font-size: 0.8rem; color: var(--muted); }
+.divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0.9rem 0;
+}
+.btn {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.btn.wide { width: 100%; }
+.btn.small {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.9rem;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.btn:disabled:hover { border-color: var(--border); }
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.confirm-box {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  font-size: 0.9rem;
+}
+.confirm-box p { margin: 0 0 0.6rem; }
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.offline-box {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.foot-note {
+  padding: 0.75rem 1rem 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.bottom-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+  border-bottom: 3px solid var(--bg);
+}
+.bottom-nav a:hover { color: var(--text); }
+.bottom-nav a[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <p class="meta">汉语教程 1下 · 本机设置</p>
+    <h1>设置</h1>
+    <p class="meta-09">改动立即保存到本机；不联网、不登录。</p>
+  </header>
+
+  <main id="main">
+    <div class="layout">
+      <div>
+        <section class="card" aria-labelledby="langTitle">
+          <div class="card-head">
+            <h2 id="langTitle">帮助与提示</h2>
+            <span class="meta">渐进披露</span>
+          </div>
+          <fieldset class="fieldset">
+            <legend>帮助语言</legend>
+            <label class="radio-row">
+              <input type="radio" name="helpLang" value="es" checked>
+              <span>ES · 西语（默认）</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="helpLang" value="en">
+              <span>EN · 英语</span>
+            </label>
+          </fieldset>
+          <p class="status-line" id="langStatus" role="status"></p>
+
+          <hr class="divider">
+
+          <label class="field-label" for="longPressInput">长按显示帮助时间（毫秒）</label>
+          <div class="number-row">
+            <input class="text-input" id="longPressInput" type="number" inputmode="numeric" min="300" max="10000" step="100" value="600" aria-describedby="longPressHelp longPressError">
+            <span class="meta-09 tabular" id="longPressReadout">0.6 秒</span>
+          </div>
+          <p class="field-help" id="longPressHelp">默认 0.6 秒（600 毫秒），允许 300–10000 毫秒。桌面鼠标悬停仍为 1.5 秒（仅桌面快捷键，手机无效）。</p>
+          <p class="error-text" id="longPressError" role="alert"></p>
+        </section>
+
+        <section class="card" aria-labelledby="readTitle">
+          <div class="card-head">
+            <h2 id="readTitle">阅读与复习</h2>
+            <span class="meta">显示与评分</span>
+          </div>
+          <fieldset class="fieldset">
+            <legend>拼音显示</legend>
+            <label class="radio-row">
+              <input type="radio" name="pinyinMode" value="all">
+              <span>全部</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="pinyinMode" value="hard" checked>
+              <span>难词（默认）</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="pinyinMode" value="tone">
+              <span>只标声调</span>
+            </label>
+          </fieldset>
+          <p class="status-line" id="pinyinStatus" role="status"></p>
+
+          <hr class="divider">
+
+          <fieldset class="fieldset">
+            <legend>评分模式</legend>
+            <label class="radio-row">
+              <input type="radio" name="gradeMode" value="two" checked>
+              <span>2 档：重来 / 良好（默认，简化）</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="gradeMode" value="four">
+              <span>4 档：重来 / 困难 / 良好 / 容易</span>
+            </label>
+          </fieldset>
+          <p class="field-help">2 档与 4 档的准确率差异没有同行评议证据；按偏好选。评分后都可撤销。</p>
+          <p class="status-line" id="gradeStatus" role="status"></p>
+
+          <hr class="divider">
+
+          <label class="switch-row">
+            <input type="checkbox" id="asrToggle">
+            <span class="switch-text">
+              <strong>语音提示</strong>
+              <span>仅词匹配，不是发音评分</span>
+            </span>
+          </label>
+          <p class="field-help">开启后只在设备支持时显示词匹配提示；不会给出发音分数、声调分或 0–100 评分。</p>
+          <p class="status-line" id="asrStatus" role="status"></p>
+        </section>
+
+        <section class="card" id="data" aria-labelledby="dataTitle">
+          <div class="card-head">
+            <h2 id="dataTitle">数据</h2>
+            <span class="meta">本机</span>
+          </div>
+          <p class="meta-09">进度、复习记录与录音索引都保存在本机；导出文件可用于备份或换设备。</p>
+          <div class="button-row">
+            <button type="button" class="btn primary" id="exportBtn">导出进度</button>
+            <button type="button" class="btn" id="importBtn">导入进度</button>
+          </div>
+          <p class="status-line" id="dataStatus" role="status"></p>
+          <div class="confirm-box" id="importConfirm" hidden>
+            <p><strong>确认导入？</strong> 导入会覆盖本机进度：现有 47 张卡片、4 次会话与录音索引将被文件内容替换。此操作不可撤销。</p>
+            <div class="confirm-actions">
+              <button type="button" class="btn" id="importCancel">取消</button>
+              <button type="button" class="btn primary" id="importConfirmBtn">确认导入并覆盖</button>
+            </div>
+          </div>
+          <p class="offline-box">离线就绪 · 音频 9.4 MB</p>
+        </section>
+      </div>
+
+      <aside class="margin-note" aria-label="旁注">
+        <p><strong>旁注 · 立即生效。</strong> 设置保存在本机；导入前先显示覆盖后果再确认。</p>
+        <p>帮助在手机上是可见 ? 与长按（默认 0.6 秒）；桌面悬停 1.5 秒只是快捷键。语音提示只做词匹配，不冒充发音评分。</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot-note">离线就绪 · 音频 9.4 MB · 演示数据</footer>
+
+  <nav class="bottom-nav" aria-label="主导航">
+    <a href="01-inicio-cuatro-frentes.html">今日</a>
+    <a href="04-lecciones.html">课程</a>
+    <a href="05-progreso.html">进度</a>
+    <a href="06-ajustes.html" aria-current="page">设置</a>
+  </nav>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var langStatus = document.getElementById('langStatus');
+  var longPressInput = document.getElementById('longPressInput');
+  var longPressReadout = document.getElementById('longPressReadout');
+  var longPressError = document.getElementById('longPressError');
+  var pinyinStatus = document.getElementById('pinyinStatus');
+  var gradeStatus = document.getElementById('gradeStatus');
+  var asrToggle = document.getElementById('asrToggle');
+  var asrStatus = document.getElementById('asrStatus');
+  var exportBtn = document.getElementById('exportBtn');
+  var importBtn = document.getElementById('importBtn');
+  var importConfirm = document.getElementById('importConfirm');
+  var importCancel = document.getElementById('importCancel');
+  var importConfirmBtn = document.getElementById('importConfirmBtn');
+  var dataStatus = document.getElementById('dataStatus');
+
+  var langLabels = { es: '西语', en: '英语' };
+  var pinyinLabels = { all: '全部', hard: '难词', tone: '只标声调' };
+
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="helpLang"]'), function (radio) {
+    radio.addEventListener('change', function () {
+      if (!radio.checked) { return; }
+      langStatus.textContent = '已保存：帮助语言 = ' + langLabels[radio.value];
+    });
+  });
+
+  function validateLongPress() {
+    var raw = longPressInput.value.trim();
+    if (!/^\d+$/.test(raw)) {
+      longPressInput.setAttribute('aria-invalid', 'true');
+      longPressError.textContent = '请输入整数毫秒';
+      longPressReadout.textContent = '—';
+      return false;
+    }
+    var ms = parseInt(raw, 10);
+    if (ms < 300 || ms > 10000) {
+      longPressInput.setAttribute('aria-invalid', 'true');
+      longPressError.textContent = '长按时间需在 300 到 10000 毫秒之间';
+      longPressReadout.textContent = '—';
+      return false;
+    }
+    longPressInput.removeAttribute('aria-invalid');
+    longPressError.textContent = '';
+    longPressReadout.textContent = String(parseFloat((ms / 1000).toFixed(3))) + ' 秒';
+    return true;
+  }
+  longPressInput.addEventListener('input', validateLongPress);
+  longPressInput.addEventListener('change', function () {
+    if (validateLongPress()) {
+      longPressInput.setAttribute('aria-label', '长按显示帮助时间');
+    }
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="pinyinMode"]'), function (radio) {
+    radio.addEventListener('change', function () {
+      if (!radio.checked) { return; }
+      pinyinStatus.textContent = '已保存：拼音显示 = ' + pinyinLabels[radio.value];
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="gradeMode"]'), function (radio) {
+    radio.addEventListener('change', function () {
+      if (!radio.checked) { return; }
+      gradeStatus.textContent = radio.value === 'four'
+        ? '已保存：4 档评分（重来 / 困难 / 良好 / 容易）'
+        : '已保存：2 档评分（重来 / 良好，默认）';
+    });
+  });
+  asrToggle.addEventListener('change', function () {
+    asrStatus.textContent = asrToggle.checked
+      ? '已开启：仅词匹配提示，不是发音评分'
+      : '已关闭：不显示语音提示';
+  });
+
+  exportBtn.addEventListener('click', function () {
+    dataStatus.textContent = '已导出进度（演示）：fuxi-progreso-2026-12-30.json · 47 张卡片 · 4 次会话 · 音频索引';
+  });
+  importBtn.addEventListener('click', function () {
+    importConfirm.hidden = false;
+    dataStatus.textContent = '';
+    importCancel.focus();
+  });
+  importCancel.addEventListener('click', function () {
+    importConfirm.hidden = true;
+    dataStatus.textContent = '已取消导入，本机进度未变。';
+    importBtn.focus();
+  });
+  importConfirmBtn.addEventListener('click', function () {
+    importConfirm.hidden = true;
+    dataStatus.textContent = '已导入进度（演示）：本机进度已按文件替换，共 47 张卡片。';
+    importBtn.focus();
+  });
+
+  validateLongPress();
+})();
+</script>
+</body>
+</html>

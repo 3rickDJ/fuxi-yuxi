@@ -1,0 +1,49 @@
+{
+  "title": "fuxi-yuxi · las tres direcciones combinadas",
+  "brief": "Rediseño completo de las cuatro áreas de fuxi-yuxi (inicio + navegación, repaso, lecciones y ejercicios, configuración y progreso) combinando las tres direcciones elegidas (Cuatro Frentes, Estudio de voz sin nota, Dificultad honesta), con tarjetas 听/说/读/写 y habla y escucha primero, kit de identidad (serif hanzi, bermellón como rúbrica, sello, filetes, tabular-nums, sin sombras ni degradados) y correcciones científicas T7.",
+  "feature": "odd/tasks/ui-redesign.md",
+  "artboards": [
+    {
+      "file": "01-inicio-cuatro-frentes.html",
+      "title": "今日 · Cuatro frentes y sesión de 15 min",
+      "tradeoff": "Muestra los cuatro frentes como filas contables con el número de vencidos como botón, la sesión mixta 听5′·说4′·读4′·写2′ y la salida «solo vencidos»; añade más planificación que un único botón de repaso y exige cupos por frente para no diluir tarjetas vencidas.",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "02-repaso-dificultad-honesta.html",
+      "title": "复习 · Dificultad honesta",
+      "tradeoff": "Revela después del intento con dos botones 重来/良好 por defecto (4 opcional), diff + regla + reciclaje y deshacer; dos botones son simplicidad, no precisión demostrada, y la autoevaluación inmediata se acompaña de una nota de calibración diferida.",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "03-voz-estudio.html",
+      "title": "语音室 · Estudio de voz sin nota",
+      "tradeoff": "Pone primero escuchar, grabar y comparar A/B con autoevaluación tri-estado de 3 comprobaciones concretas y entrenamiento de tonos; no hay puntuación de pronunciación, la autoevaluación es esforzada y el ciclo del micrófono añade estados de recuperación y borrado.",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "04-lecciones.html",
+      "title": "课程 · Lecciones y ejercicios",
+      "tradeoff": "Abre la lección 17 en 课文/生词/语言点/练习 con ruby conmutable (全部/难词/只标声调), tap-to-gloss, 组句 con diff, checklist y dictado con «看一眼» solo tras intento; ocultar el texto antes del intento es una hipótesis de diseño, no una superioridad probada.",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "05-progreso.html",
+      "title": "进度 · Progreso honesto",
+      "tradeoff": "Prioriza retención 87% vs esperado 90%, pronóstico de vencidos, balance 听/说/读/写, matriz de tonos 4×5 con texto+número y calibración diferida; la racha queda en segundo plano y se pierde el tirón motivacional barato de las rachas.",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "06-ajustes.html",
+      "title": "设置 · Ajustes",
+      "tradeoff": "Reúne idioma de ayuda ES/EN, tiempo de pulsación larga 300–10000 ms con nota de hover solo escritorio, pinyin, modo de nota 2/4, aviso de voz etiquetado como coincidencia de palabras, datos con confirmación de sobrescritura y estado sin conexión; no añade funciones nuevas, solo hace visibles las consecuencias.",
+      "width": 390,
+      "height": 844
+    }
+  ]
+}

@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>进度 · 诚实数据</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --text: #1c1917;
+  --muted: #57534e;
+  --accent: #b91c1c;
+  --accent-text: #ffffff;
+  --border: #e7e0d8;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif SC', 'SimSun', serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171412;
+    --surface: #211d1a;
+    --text: #f5f0e8;
+    --muted: #c7bdb1;
+    --accent: #ef4444;
+    --accent-text: #1c1917;
+    --border: #3a332d;
+  }
+}
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 100%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+}
+button,
+input { font: inherit; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  padding-bottom: 5.5rem;
+}
+.top {
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem 0.5rem;
+}
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0.15rem 0 0.75rem;
+  font-weight: 600;
+}
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+.section-title {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin: 0;
+  font-weight: 600;
+}
+p { margin: 0 0 0.75rem; }
+p:last-child { margin-bottom: 0; }
+.meta { font-size: 0.8rem; color: var(--muted); margin: 0; }
+.meta-09 { font-size: 0.9rem; color: var(--muted); margin: 0; }
+
+.honest-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.25rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.honest-strip strong {
+  font-size: 1.6rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.15rem;
+}
+.honest-strip .label { color: var(--muted); font-size: 0.8rem; }
+.streak-line {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0.5rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+main {
+  flex: 1 1 auto;
+  padding: 0.5rem 1rem 1rem;
+}
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.margin-note {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted);
+  border-left: 1px solid var(--border);
+  padding-left: 0.75rem;
+}
+.margin-note strong { color: var(--text); }
+@media (min-width: 64rem) {
+  .app { width: min(100%, 64rem); }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .foot-note {
+  padding: 0.75rem 1rem 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.bottom-nav { width: min(100%, 64rem); }
+}
+
+.card {
+  display: block;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+.card + .card { margin-top: 0.75rem; }
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+.card-head h2 { margin: 0; }
+
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin: 0.5rem 0 0;
+}
+.forecast li {
+  list-style: none;
+  padding: 0.55rem 0.4rem;
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+.forecast li:last-child { border-right: 0; }
+.forecast .day { display: block; font-size: 0.8rem; color: var(--muted); }
+.forecast .num {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.forecast li.today .num { color: var(--accent); }
+
+.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+.ledger th,
+.ledger td {
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: baseline;
+}
+.ledger thead th {
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.ledger th:first-child,
+.ledger td:first-child { padding-left: 0; }
+.ledger td.num,
+.ledger th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ledger strong { font-size: 1.05rem; font-weight: 600; }
+
+.calibration h2 { margin-bottom: 0.25rem; }
+.calibration label {
+  display: block;
+  font-size: 0.95rem;
+  margin: 0.55rem 0 0.25rem;
+}
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.5rem;
+}
+.range-row input[type="range"] {
+  flex: 1 1 auto;
+  min-height: 2.75rem;
+  accent-color: var(--accent);
+}
+.range-value {
+  min-width: 3rem;
+  text-align: right;
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.btn {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.btn.wide { width: 100%; }
+.btn.small {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.9rem;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.btn:disabled:hover { border-color: var(--border); }
+.btn[aria-pressed="true"] { border-color: var(--accent); font-weight: 600; }
+
+.cal-result {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.cal-status {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.cal-status.under { color: var(--text); }
+.cal-status.over { color: var(--accent); }
+.cal-status.exact { color: var(--muted); }
+.seal-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+.seal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.seal-mark {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: 500;
+}
+.seal-mark.solid {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.tone-grid-wrap {
+  overflow-x: auto;
+  margin-top: 0.5rem;
+}
+.tone-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.tone-grid th,
+.tone-grid td {
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.15rem;
+  text-align: center;
+  vertical-align: middle;
+}
+.tone-grid thead th {
+  font-weight: 600;
+  color: var(--muted);
+}
+.tone-grid tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tone-grid .pair { display: block; }
+.tone-grid .num {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.tone-grid .weak-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.tone-grid td.weak { border-color: var(--accent); }
+.legend {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0.5rem 0 0;
+}
+
+.history {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+.history li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.history .h-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.history .h-sub {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+.export-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.foot-note {
+  padding: 0.75rem 1rem 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.bottom-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+  border-bottom: 3px solid var(--bg);
+}
+.bottom-nav a:hover { color: var(--text); }
+.bottom-nav a[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <p class="meta">汉语教程 1下 · 第 17–18 课</p>
+    <h1>进度</h1>
+    <div class="honest-strip" aria-label="记忆保持与期望">
+      <span><span class="label">记忆保持</span> <strong>87%</strong> <span class="muted">期望 90%</span></span>
+      <span><span class="label">今日到期</span> <strong>23</strong> <span class="muted">张</span></span>
+    </div>
+    <p class="streak-line">连续 4 天（次要指标，不作为学习目标）</p>
+  </header>
+
+  <main id="main">
+    <div class="layout">
+      <div>
+        <section class="card" aria-labelledby="forecastTitle">
+          <div class="card-head">
+            <h2 id="forecastTitle">到期预测</h2>
+            <span class="meta">FSRS 间隔</span>
+          </div>
+          <ul class="forecast" aria-label="到期预测：今天 23，明天 12，后天 8">
+            <li class="today"><span class="day">今天</span><span class="num">23</span></li>
+            <li><span class="day">明天</span><span class="num">12</span></li>
+            <li><span class="day">后天</span><span class="num">8</span></li>
+          </ul>
+          <p class="meta-09" style="margin-top:0.5rem">保持 87%，低于期望 90%：先按计划复习，不必临时加量。</p>
+        </section>
+
+        <section class="card" aria-labelledby="frontTitle">
+          <div class="card-head">
+            <h2 id="frontTitle">四方向平衡</h2>
+            <span class="meta">分开记录</span>
+          </div>
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th scope="col">方向</th>
+                <th scope="col" class="num">到期</th>
+                <th scope="col" class="num">强度</th>
+                <th scope="col">上次练习</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><strong>听 · 听力</strong></th><td class="num">5</td><td class="num">82%</td><td>今天</td></tr>
+              <tr><th scope="row"><strong>说 · 口语</strong></th><td class="num">4</td><td class="num">71%</td><td>昨天</td></tr>
+              <tr><th scope="row"><strong>读 · 阅读</strong></th><td class="num">8</td><td class="num">79%</td><td>2 天前</td></tr>
+              <tr><th scope="row"><strong>写 · 写作</strong></th><td class="num">6</td><td class="num">68%</td><td>3 天前</td></tr>
+            </tbody>
+          </table>
+          <p class="meta-09" style="margin-top:0.5rem">不合并成一个「掌握度」：输入练习很少迁移到口语，四个方向各自到期、各自强度。</p>
+        </section>
+
+        <section class="card calibration" aria-labelledby="calTitle">
+          <div class="card-head">
+            <h2 id="calTitle">校准检查</h2>
+            <span class="meta">延迟自评</span>
+          </div>
+          <p class="meta-09">延迟判断（delayed JOL）比刚看完答案立刻自信更准。先估，再看真实结果。</p>
+          <label for="calRange">预估：刚才 10 项你记得几项？</label>
+          <div class="range-row">
+            <input type="range" id="calRange" min="0" max="10" step="1" value="7" aria-describedby="calValue">
+            <span class="range-value tabular" id="calValue">7/10</span>
+          </div>
+          <button type="button" class="btn primary wide" id="calSubmit">提交预估并看结果</button>
+          <div class="cal-result" id="calResult" hidden aria-live="polite">
+            <p class="cal-status" id="calStatus"></p>
+            <p class="meta-09" id="calDetail"></p>
+            <div class="seal-row" id="sealRow" hidden>
+              <span class="seal">
+                <span class="seal-mark solid" aria-hidden="true">复</span>
+                <span>校准已记录</span>
+              </span>
+              <p class="muted">不参与评分，只帮你看清高估或低估。</p>
+            </div>
+            <div class="range-row" style="margin-top:0.6rem">
+              <button type="button" class="btn small" id="calReset">重新校准</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="toneTitle">
+          <div class="card-head">
+            <h2 id="toneTitle">弱项声调对（4×5）</h2>
+            <span class="meta">听辨选择</span>
+          </div>
+          <div class="tone-grid-wrap">
+            <table class="tone-grid">
+              <caption class="meta" style="text-align:left;margin-bottom:0.35rem">行＝第一个音节声调，列＝第二个音节声调（含轻声）；格内为听辨正确率。</caption>
+              <thead>
+                <tr>
+                  <th scope="col">↓ 前 / 后 →</th>
+                  <th scope="col">一声</th>
+                  <th scope="col">二声</th>
+                  <th scope="col">三声</th>
+                  <th scope="col">四声</th>
+                  <th scope="col">轻声</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">一声</th>
+                  <td><span class="pair">1→1</span><span class="num">94%</span></td>
+                  <td><span class="pair">1→2</span><span class="num">76%</span></td>
+                  <td><span class="pair">1→3</span><span class="num">71%</span></td>
+                  <td class="weak"><span class="pair">1→4</span><span class="num">62%</span><span class="weak-label">弱</span></td>
+                  <td><span class="pair">1→轻</span><span class="num">85%</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">二声</th>
+                  <td><span class="pair">2→1</span><span class="num">80%</span></td>
+                  <td><span class="pair">2→2</span><span class="num">91%</span></td>
+                  <td><span class="pair">2→3</span><span class="num">74%</span></td>
+                  <td class="weak"><span class="pair">2→4</span><span class="num">58%</span><span class="weak-label">弱</span></td>
+                  <td><span class="pair">2→轻</span><span class="num">82%</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">三声</th>
+                  <td><span class="pair">3→1</span><span class="num">72%</span></td>
+                  <td><span class="pair">3→2</span><span class="num">68%</span></td>
+                  <td><span class="pair">3→3</span><span class="num">88%</span></td>
+                  <td class="weak"><span class="pair">3→4</span><span class="num">64%</span><span class="weak-label">弱</span></td>
+                  <td><span class="pair">3→轻</span><span class="num">79%</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">四声</th>
+                  <td><span class="pair">4→1</span><span class="num">83%</span></td>
+                  <td><span class="pair">4→2</span><span class="num">77%</span></td>
+                  <td><span class="pair">4→3</span><span class="num">69%</span></td>
+                  <td><span class="pair">4→4</span><span class="num">90%</span></td>
+                  <td><span class="pair">4→轻</span><span class="num">81%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="legend">文字「弱」= 低于 65%；不只靠颜色。只统计听辨选择，不代表发音分。</p>
+        </section>
+
+        <section class="card" aria-labelledby="historyTitle">
+          <div class="card-head">
+            <h2 id="historyTitle">最近会话</h2>
+            <span class="meta">本机记录</span>
+          </div>
+          <ul class="history">
+            <li>
+              <div class="h-top"><span>12-30</span><span>15 分钟 · 18 项 · 保持 87%</span></div>
+              <span class="h-sub">听 5′ · 说 4′ · 读 4′ · 写 2′</span>
+            </li>
+            <li>
+              <div class="h-top"><span>12-29</span><span>15 分钟 · 17 项 · 保持 86%</span></div>
+              <span class="h-sub">听 5′ · 说 4′ · 读 4′ · 写 2′</span>
+            </li>
+            <li>
+              <div class="h-top"><span>12-28</span><span>12 分钟 · 14 项 · 保持 84%</span></div>
+              <span class="h-sub">听 4′ · 说 4′ · 读 4′ · 写 0′（只做到期）</span>
+            </li>
+            <li>
+              <div class="h-top"><span>12-27</span><span>15 分钟 · 16 项 · 保持 85%</span></div>
+              <span class="h-sub">听 5′ · 说 4′ · 读 4′ · 写 2′</span>
+            </li>
+          </ul>
+          <div class="export-row">
+            <span class="muted">进度与音频都在本机；导出后在设置里管理。</span>
+            <a href="06-ajustes.html#data">导出进度（前往设置）</a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="margin-note" aria-label="旁注">
+        <p><strong>旁注 · 诚实指标。</strong> 连续 4 天只是次要信息；主看保持率 vs 期望、到期预测、四方向平衡、弱声调对。</p>
+        <p>立即评分容易高估，所以这里用延迟校准检查。声调矩阵只标听辨选择，不冒充发音评分。</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot-note">离线就绪 · 音频 9.4 MB · 演示数据</footer>
+
+  <nav class="bottom-nav" aria-label="主导航">
+    <a href="01-inicio-cuatro-frentes.html">今日</a>
+    <a href="04-lecciones.html">课程</a>
+    <a href="05-progreso.html" aria-current="page">进度</a>
+    <a href="06-ajustes.html">设置</a>
+  </nav>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var calRange = document.getElementById('calRange');
+  var calValue = document.getElementById('calValue');
+  var calSubmit = document.getElementById('calSubmit');
+  var calResult = document.getElementById('calResult');
+  var calStatus = document.getElementById('calStatus');
+  var calDetail = document.getElementById('calDetail');
+  var calReset = document.getElementById('calReset');
+  var sealRow = document.getElementById('sealRow');
+  var actual = 6;
+
+  function syncValue() {
+    calValue.textContent = calRange.value + '/10';
+  }
+
+  calRange.addEventListener('input', syncValue);
+  calSubmit.addEventListener('click', function () {
+    var estimate = parseInt(calRange.value, 10);
+    var diff = estimate - actual;
+    calResult.hidden = false;
+    if (diff > 0) {
+      calStatus.className = 'cal-status over';
+      calStatus.textContent = '⚠ 高估 ' + diff + ' 项：你预估 ' + estimate + '/10，实际记得 ' + actual + '/10';
+    } else if (diff < 0) {
+      calStatus.className = 'cal-status under';
+      calStatus.textContent = '✓ 低估 ' + Math.abs(diff) + ' 项：你预估 ' + estimate + '/10，实际记得 ' + actual + '/10';
+    } else {
+      calStatus.className = 'cal-status exact';
+      calStatus.textContent = '＝ 刚好：你预估 ' + estimate + '/10，实际记得 ' + actual + '/10';
+    }
+    calDetail.textContent = '延迟判断（delayed JOL）比刚学完立刻判断更准；这是校准检查，不是考试分数，也不改复习间隔。';
+    sealRow.hidden = false;
+    calSubmit.disabled = true;
+    calReset.focus();
+  });
+  calReset.addEventListener('click', function () {
+    calResult.hidden = true;
+    sealRow.hidden = true;
+    calSubmit.disabled = false;
+    calRange.focus();
+  });
+
+  syncValue();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1431 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>语音室 · 跟读与声调</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --text: #1c1917;
+  --muted: #57534e;
+  --accent: #b91c1c;
+  --accent-text: #ffffff;
+  --border: #e7e0d8;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif SC', 'SimSun', serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171412;
+    --surface: #211d1a;
+    --text: #f5f0e8;
+    --muted: #c7bdb1;
+    --accent: #ef4444;
+    --accent-text: #1c1917;
+    --border: #3a332d;
+  }
+}
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 100%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+}
+button,
+input { font: inherit; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  padding-bottom: 5.5rem;
+}
+.top {
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem 0.5rem;
+}
+.top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0.15rem 0 0.35rem;
+  font-weight: 600;
+}
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+p { margin: 0 0 0.75rem; }
+p:last-child { margin-bottom: 0; }
+.meta { font-size: 0.8rem; color: var(--muted); margin: 0; }
+.meta-09 { font-size: 0.9rem; color: var(--muted); margin: 0; }
+.stance {
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 1rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.tab {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-bottom: 3px solid var(--bg);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.tab:focus-visible { outline-offset: -3px; }
+
+main {
+  flex: 1 1 auto;
+  padding: 0.75rem 1rem 0.5rem;
+}
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.margin-note {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted);
+  border-left: 1px solid var(--border);
+  padding-left: 0.75rem;
+}
+.margin-note strong { color: var(--text); }
+@media (min-width: 64rem) {
+  .app { width: min(100%, 64rem); }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .bottom-nav { width: min(100%, 64rem); }
+}
+
+.card {
+  display: block;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+.card + .card { margin-top: 0.75rem; }
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+.card-head h2 { margin: 0; }
+.sentence {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 8vw, 3rem);
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  margin: 0.5rem 0 0.65rem;
+  border-radius: 0.6rem;
+  padding: 0.25rem 0;
+}
+.spot-check {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.help-btn {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+.help-btn:hover { border-color: var(--accent); }
+.audio-area {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0.25rem;
+}
+.audio-status {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.btn {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.btn.wide { width: 100%; }
+.btn.small {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.9rem;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.btn:disabled:hover { border-color: var(--border); }
+.btn[aria-pressed="true"] { border-color: var(--accent); font-weight: 600; }
+.help-hint { font-size: 0.8rem; color: var(--muted); margin: 0.5rem 0 0; }
+
+.mic-state {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  margin: 0 0 0.35rem;
+}
+.mic-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.mic-state[data-state="recording"] .mic-dot {
+  border-color: var(--text);
+  background: var(--text);
+}
+.mic-state[data-state="countdown"] .mic-dot { border-color: var(--text); }
+.rec-status { font-size: 0.9rem; margin: 0 0 0.5rem; }
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 44px;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  margin: 0 0 0.65rem;
+}
+.wave-bar {
+  flex: 1 1 0;
+  height: 4px;
+  background: var(--muted);
+  border-radius: 1px;
+}
+.wave.recording .wave-bar { background: var(--text); }
+.rec-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.rec-timer {
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.notice {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  font-size: 0.9rem;
+}
+.notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.ab-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.ab-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ab-name { flex: 1 1 auto; }
+.ab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+.compare-line { font-size: 0.9rem; color: var(--muted); margin: 0.5rem 0 0; }
+
+.rubric {
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.rubric-row {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.rubric-text { font-size: 0.9rem; margin: 0 0 0.4rem; }
+.rubric-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.rubric-btn {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.3rem;
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.rubric-btn:last-child { border-right: 0; }
+.rubric-btn:hover { background: var(--bg); }
+.rubric-btn:focus-visible { outline-offset: -3px; }
+.rubric-btn[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 2px solid var(--accent);
+}
+.saved-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+}
+.seal-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.seal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.seal-mark {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: 500;
+}
+.seal-mark.solid {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.tone-syllable {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  line-height: 1.3;
+  margin: 0 0 0.5rem;
+  font-weight: 400;
+}
+.tone-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+}
+.tone-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.tone-option:hover { border-color: var(--accent); }
+.tone-option svg { flex: 0 0 auto; }
+.tone-label { flex: 1 1 auto; font-size: 0.95rem; }
+.tone-example { font-size: 0.8rem; color: var(--muted); }
+.tone-mark { font-size: 0.85rem; font-weight: 600; }
+.tone-option.correct { border-color: #15803d; }
+.tone-option.correct .tone-mark { color: #15803d; }
+.tone-option.wrong { border-color: var(--accent); }
+.tone-option.wrong .tone-mark { color: var(--accent); }
+@media (prefers-color-scheme: dark) {
+  .tone-option.correct { border-color: #4ade80; }
+  .tone-option.correct .tone-mark { color: #4ade80; }
+}
+.tone-feedback {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.status-line {
+  margin: 0 0 0.5rem;
+  min-height: 1.6rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.status-line.correct { color: #15803d; }
+.status-line.wrong { color: var(--accent); }
+@media (prefers-color-scheme: dark) {
+  .status-line.correct { color: #4ade80; }
+}
+.contour-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.rule-line { font-size: 0.9rem; margin: 0 0 0.35rem; }
+.help-note { font-size: 0.8rem; color: var(--muted); margin: 0; }
+
+.footer-bar {
+  padding: 0.75rem 1rem 0.5rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+.footer-hint { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.5rem; }
+
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.bottom-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+  border-bottom: 3px solid var(--bg);
+}
+.bottom-nav a:hover { color: var(--text); }
+.bottom-nav a[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.sheet-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+}
+.sheet {
+  width: min(100%, 40rem);
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--border);
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: var(--surface);
+  color: var(--text);
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.sheet-head h2 { margin: 0; }
+.help-line { font-size: 0.95rem; margin: 0 0 0.5rem; }
+.lang-toggle {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app, .sheet { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <div>
+        <p class="meta">第 17 课 · 汉语教程 1下</p>
+        <h1>语音室</h1>
+      </div>
+      <button type="button" class="btn small" id="topHelpBtn" aria-haspopup="dialog">帮助 ?</button>
+    </div>
+    <p class="stance">没有发音分数；语音识别仅作词匹配提示。自评只记录 3 项具体检查，不生成 0–100 分。</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="语音练习方式">
+    <button type="button" class="tab" role="tab" id="tabShadow" aria-selected="true" aria-controls="panelShadow" tabindex="0">跟读对比</button>
+    <button type="button" class="tab" role="tab" id="tabTone" aria-selected="false" aria-controls="panelTone" tabindex="-1">声调听辨</button>
+  </div>
+
+  <main id="main">
+    <div class="layout">
+      <div>
+        <section id="panelShadow" role="tabpanel" aria-labelledby="tabShadow">
+          <section class="card" aria-labelledby="sentenceLabel">
+            <div class="card-head">
+              <h2 id="sentenceLabel">跟读句子 · 第 1 句</h2>
+              <span class="spot-check">已离线</span>
+            </div>
+            <p class="sentence" id="sentence" lang="zh-CN">他在听音乐呢。</p>
+            <div class="meta-09">
+              <span id="sentenceGloss" lang="es">Él está escuchando música.</span>
+            </div>
+            <div class="audio-area">
+              <button type="button" class="btn primary" id="playNative">▶ 听原声</button>
+              <span class="audio-status" id="nativeStatus" role="status">0:00 / 0:02 · 已播 0 次</span>
+              <button type="button" class="btn small" id="nativeSpeed" aria-pressed="false">0.8×</button>
+            </div>
+            <p class="help-hint">长按句子 0.6 秒或点 ? 看拼音与意思；桌面悬停 1.5 秒（仅桌面）。</p>
+          </section>
+
+          <section class="card" aria-labelledby="recordLabel">
+            <div class="card-head">
+              <h2 id="recordLabel">跟读录音</h2>
+              <span class="meta tabular" id="takeCounter">第 2 次</span>
+            </div>
+            <p class="mic-state" id="micState" data-state="idle" role="status">
+              <span class="mic-dot" aria-hidden="true"></span>
+              <span id="micText">麦克风：待命 · 首次录音请求权限</span>
+            </p>
+            <p class="rec-status" id="recStatus" role="status">按下开始，3 秒倒计时后录音（最长 10 秒）。</p>
+            <div class="wave" id="wave" aria-hidden="true"></div>
+            <div class="rec-row">
+              <button type="button" class="btn primary" id="recordBtn">● 开始录音</button>
+              <span class="rec-timer" id="recTimer" aria-label="录音时长">0:00</span>
+            </div>
+            <p class="help-hint" id="recoverHint">若权限被拒会说明原因；仍可听原声与做声调听辨。</p>
+          </section>
+
+          <aside class="notice" id="recoveredNotice" aria-live="polite">
+            <p><strong>↺ 已恢复上次中断的录音</strong>（第 1 次，0:03 · 麦克风被系统暂停）</p>
+            <div class="notice-actions">
+              <button type="button" class="btn small" id="recoverPlay">▶ 试听</button>
+              <button type="button" class="btn small" id="recoverDelete">删除</button>
+            </div>
+          </aside>
+
+          <section class="card" id="reviewBlock" hidden aria-labelledby="reviewLabel">
+            <div class="card-head">
+              <h2 id="reviewLabel">A/B 对比</h2>
+              <span class="meta">不给分数</span>
+            </div>
+            <div class="ab-row">
+              <span class="ab-tag" aria-hidden="true">A</span>
+              <span class="ab-name">原声 · 第 17 课录音</span>
+              <button type="button" class="btn small" id="playA">▶ 播放</button>
+            </div>
+            <div class="ab-row">
+              <span class="ab-tag" aria-hidden="true">B</span>
+              <span class="ab-name" id="takeLabel">我的录音 · 第 2 次 · 0:04</span>
+              <button type="button" class="btn small" id="playB">▶ 播放</button>
+            </div>
+            <p class="compare-line" id="compareStatus" role="status">先分别听，再连续对比声调与节奏。</p>
+            <div class="ab-actions">
+              <button type="button" class="btn" id="playBoth">⇄ 连续对比 A→B</button>
+              <button type="button" class="btn" id="retakeBtn">↻ 重录</button>
+              <button type="button" class="btn" id="deleteTakeBtn">删除本次</button>
+            </div>
+
+            <div class="rubric" id="rubric">
+              <h2>自评（3 项具体检查）</h2>
+              <div class="rubric-row" data-check="0">
+                <p class="rubric-text" id="checkText0"></p>
+                <div class="rubric-actions" role="group" aria-label="声调检查">
+                  <button type="button" class="rubric-btn" data-value="done" aria-pressed="false">✓ 做到</button>
+                  <button type="button" class="rubric-btn" data-value="close" aria-pressed="false">~ 接近</button>
+                  <button type="button" class="rubric-btn" data-value="again" aria-pressed="false">↻ 再练</button>
+                </div>
+              </div>
+              <div class="rubric-row" data-check="1">
+                <p class="rubric-text" id="checkText1"></p>
+                <div class="rubric-actions" role="group" aria-label="节奏检查">
+                  <button type="button" class="rubric-btn" data-value="done" aria-pressed="false">✓ 做到</button>
+                  <button type="button" class="rubric-btn" data-value="close" aria-pressed="false">~ 接近</button>
+                  <button type="button" class="rubric-btn" data-value="again" aria-pressed="false">↻ 再练</button>
+                </div>
+              </div>
+              <div class="rubric-row" data-check="2">
+                <p class="rubric-text" id="checkText2"></p>
+                <div class="rubric-actions" role="group" aria-label="音节检查">
+                  <button type="button" class="rubric-btn" data-value="done" aria-pressed="false">✓ 做到</button>
+                  <button type="button" class="rubric-btn" data-value="close" aria-pressed="false">~ 接近</button>
+                  <button type="button" class="rubric-btn" data-value="again" aria-pressed="false">↻ 再练</button>
+                </div>
+              </div>
+              <p class="saved-note" id="savedNote" hidden aria-live="polite"></p>
+              <div class="seal-row" id="sealRow" hidden>
+                <span class="seal">
+                  <span class="seal-mark solid" aria-hidden="true">复</span>
+                  <span>已保存到本机</span>
+                </span>
+                <p class="muted">不生成发音分数；语音识别仅作词匹配提示。</p>
+              </div>
+              <p class="help-hint">下次先自评再对照：先录一次、自己说 3 项检查，再听原声对照，避免被原声带着走。</p>
+            </div>
+          </section>
+        </section>
+
+        <section id="panelTone" role="tabpanel" aria-labelledby="tabTone" hidden>
+          <section class="card" aria-labelledby="toneHeading">
+            <div class="card-head">
+              <p class="meta" id="toneMeta">声调最小对立 · 第 1 组</p>
+              <span class="spot-check">已离线</span>
+            </div>
+            <h2 id="toneHeading">听录音，选出你听到的声调</h2>
+            <p class="tone-syllable" id="toneSyllable">yi</p>
+            <div class="audio-area">
+              <button type="button" class="btn primary" id="playTone">▶ 播放录音</button>
+              <span class="audio-status" id="toneStatus" role="status">已播 0 次</span>
+            </div>
+            <div class="tone-options" id="toneOptions" role="group" aria-labelledby="toneHeading"></div>
+            <p class="help-hint">同一个音节，只变声调；点击立即得到图标+文字反馈。只统计听辨选择，不是发音分数。</p>
+
+            <section class="tone-feedback" id="toneFeedback" hidden aria-live="polite">
+              <p class="status-line" id="toneFbStatus"></p>
+              <div class="contour-box">
+                <svg viewBox="0 0 40 14" width="48" height="16" aria-hidden="true" focusable="false">
+                  <path id="toneContourPath" d="" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+                <span id="toneContourText">声调走势</span>
+              </div>
+              <p class="rule-line" id="toneRule"></p>
+              <p class="help-note" id="toneRecord"></p>
+            </section>
+          </section>
+        </section>
+      </div>
+
+      <aside class="margin-note" aria-label="旁注">
+        <p><strong>旁注 · 先自评再对照。</strong> 自评不是分数：声调、节奏、音节各一项，做到 / 接近 / 再练。下次先自己录、先自评，再听原声对照，减少被原声锚定。</p>
+        <p>语音识别只做词匹配，不评价声调或发音好坏；没有任何 0–100 发音分。</p>
+        <p>录音片段留在本机 IndexedDB；中断后可恢复、可试听、可删除。</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer-bar">
+    <p class="footer-hint" id="footerHint">先听原声，再录一次并完成 3 项自评。</p>
+    <button type="button" class="btn primary wide" id="mainAction" disabled>先完成一次录音</button>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="主导航">
+    <a href="01-inicio-cuatro-frentes.html" aria-current="page">今日</a>
+    <a href="04-lecciones.html">课程</a>
+    <a href="05-progreso.html">进度</a>
+    <a href="06-ajustes.html">设置</a>
+  </nav>
+</div>
+
+<div class="sheet-wrap" id="helpSheet" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="helpTitle" tabindex="-1">
+    <div class="sheet-head">
+      <h2 id="helpTitle">提示</h2>
+      <button type="button" class="btn small" data-close>关闭</button>
+    </div>
+    <p class="help-line"><strong>句子</strong> <span id="helpHanzi" lang="zh-CN"></span> · <strong>拼音</strong> <span id="helpPinyin"></span></p>
+    <div class="lang-toggle" role="group" aria-label="帮助语言">
+      <button type="button" class="btn small" id="helpEs" aria-pressed="true">ES 西语</button>
+      <button type="button" class="btn small" id="helpEn" aria-pressed="false">EN 英语</button>
+    </div>
+    <p id="helpGloss" lang="es"></p>
+    <p class="help-hint">点 ?、长按句子 0.6 秒打开；桌面悬停 1.5 秒（仅桌面）。</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var sentences = [
+    {
+      hanzi: '他在听音乐呢。',
+      pinyin: 'Tā zài tīng yīnyuè ne.',
+      es: 'Él está escuchando música.',
+      en: 'He is listening to music.',
+      checks: [
+        '声调：在 zài（四声）、音乐 yīnyuè（一声＋四声）读对了吗？',
+        '节奏：词块「他在 ｜ 听音乐呢」连读自然吗？',
+        '音节：tīng · yīn · yuè 三个音节都没有吞掉吗？'
+      ]
+    },
+    {
+      hanzi: '林老师教我们阅读和听力。',
+      pinyin: 'Lín lǎoshī jiāo wǒmen yuèdú hé tīnglì.',
+      es: 'La profesora Lin nos enseña lectura y comprensión auditiva.',
+      en: 'Teacher Lin teaches us reading and listening comprehension.',
+      checks: [
+        '声调：林 lín（二声）、老 lǎo（三声）、师 shī（一声）读对了吗？',
+        '节奏：词块「林老师 ｜ 教我们 ｜ 阅读和听力」停连自然吗？',
+        '音节：yuèdú · tīnglì 的每个音节都清楚吗？'
+      ]
+    }
+  ];
+
+  var toneRounds = [
+    {
+      syllable: 'yi',
+      target: 4,
+      tones: [
+        { num: 1, label: '一声', pinyin: 'yī', char: '一' },
+        { num: 2, label: '二声', pinyin: 'yí', char: '姨' },
+        { num: 3, label: '三声', pinyin: 'yǐ', char: '以' },
+        { num: 4, label: '四声', pinyin: 'yì', char: '意' }
+      ],
+      rule: '四声是降调：从高到低（yì）。'
+    },
+    {
+      syllable: 'shi',
+      target: 2,
+      tones: [
+        { num: 1, label: '一声', pinyin: 'shī', char: '诗' },
+        { num: 2, label: '二声', pinyin: 'shí', char: '十' },
+        { num: 3, label: '三声', pinyin: 'shǐ', char: '使' },
+        { num: 4, label: '四声', pinyin: 'shì', char: '事' }
+      ],
+      rule: '二声是升调：从中升到高（shí）。'
+    }
+  ];
+
+  var contours = {
+    1: 'M4 3 H36',
+    2: 'M4 11 C14 10 24 5 36 3',
+    3: 'M4 4 C10 11 16 11 22 6 C28 2 32 2 36 3',
+    4: 'M4 3 C14 5 24 10 36 12'
+  };
+  var contourNames = { 1: '高平', 2: '升调', 3: '降升', 4: '高降' };
+
+  var state = {
+    tab: 'shadow',
+    sentenceIdx: 0,
+    phase: 'idle',
+    takeExists: false,
+    takeNo: 1,
+    takeDuration: 0,
+    saved: false,
+    rubric: [null, null, null],
+    helpLang: 'es',
+    nativePlaying: false,
+    nativeReplays: 0,
+    nativeSpeed: 1,
+    toneIdx: 0,
+    toneAnswered: false,
+    toneSelected: null,
+    tonePlaying: false,
+    toneReplays: 0,
+    trigger: null
+  };
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nativeTimer = null;
+  var countdownTimer = null;
+  var recordTimer = null;
+  var procTimer = null;
+  var abTimer = null;
+  var toneTimer = null;
+  var holdTimer = null;
+  var hoverTimer = null;
+  var recElapsed = 0;
+
+  var tabShadow = document.getElementById('tabShadow');
+  var tabTone = document.getElementById('tabTone');
+  var panelShadow = document.getElementById('panelShadow');
+  var panelTone = document.getElementById('panelTone');
+  var sentenceEl = document.getElementById('sentence');
+  var sentenceGloss = document.getElementById('sentenceGloss');
+  var sentenceLabel = document.getElementById('sentenceLabel');
+  var topHelpBtn = document.getElementById('topHelpBtn');
+  var playNative = document.getElementById('playNative');
+  var nativeStatus = document.getElementById('nativeStatus');
+  var nativeSpeed = document.getElementById('nativeSpeed');
+  var micState = document.getElementById('micState');
+  var micText = document.getElementById('micText');
+  var recStatus = document.getElementById('recStatus');
+  var wave = document.getElementById('wave');
+  var recordBtn = document.getElementById('recordBtn');
+  var recTimer = document.getElementById('recTimer');
+  var takeCounter = document.getElementById('takeCounter');
+  var recoveredNotice = document.getElementById('recoveredNotice');
+  var recoverPlay = document.getElementById('recoverPlay');
+  var recoverDelete = document.getElementById('recoverDelete');
+  var reviewBlock = document.getElementById('reviewBlock');
+  var takeLabel = document.getElementById('takeLabel');
+  var playA = document.getElementById('playA');
+  var playB = document.getElementById('playB');
+  var playBoth = document.getElementById('playBoth');
+  var compareStatus = document.getElementById('compareStatus');
+  var retakeBtn = document.getElementById('retakeBtn');
+  var deleteTakeBtn = document.getElementById('deleteTakeBtn');
+  var savedNote = document.getElementById('savedNote');
+  var sealRow = document.getElementById('sealRow');
+  var footerHint = document.getElementById('footerHint');
+  var mainAction = document.getElementById('mainAction');
+  var helpSheet = document.getElementById('helpSheet');
+  var helpHanzi = document.getElementById('helpHanzi');
+  var helpPinyin = document.getElementById('helpPinyin');
+  var helpGloss = document.getElementById('helpGloss');
+  var helpEs = document.getElementById('helpEs');
+  var helpEn = document.getElementById('helpEn');
+  var toneMeta = document.getElementById('toneMeta');
+  var toneSyllable = document.getElementById('toneSyllable');
+  var playTone = document.getElementById('playTone');
+  var toneStatus = document.getElementById('toneStatus');
+  var toneOptions = document.getElementById('toneOptions');
+  var toneFeedback = document.getElementById('toneFeedback');
+  var toneFbStatus = document.getElementById('toneFbStatus');
+  var toneContourPath = document.getElementById('toneContourPath');
+  var toneContourText = document.getElementById('toneContourText');
+  var toneRule = document.getElementById('toneRule');
+  var toneRecord = document.getElementById('toneRecord');
+  var bars = [];
+
+  for (var b = 0; b < 18; b += 1) {
+    var bar = document.createElement('span');
+    bar.className = 'wave-bar';
+    wave.appendChild(bar);
+    bars.push(bar);
+  }
+
+  function currentSentence() { return sentences[state.sentenceIdx]; }
+  function setMicState(name, text) {
+    micState.setAttribute('data-state', name);
+    micText.textContent = text;
+  }
+  function formatSeconds(total) {
+    var s = Math.floor(total);
+    return '0:0' + Math.min(9, s);
+  }
+  function resetWave() {
+    bars.forEach(function (bar) { bar.style.height = '4px'; });
+    wave.classList.remove('recording');
+  }
+  function drawWaveOnce() {
+    bars.forEach(function (bar) {
+      var h = 4 + Math.round(Math.random() * 28);
+      bar.style.height = h + 'px';
+    });
+  }
+
+  function renderSentence() {
+    var s = currentSentence();
+    sentenceEl.textContent = s.hanzi;
+    sentenceGloss.textContent = state.helpLang === 'en' ? s.en : s.es;
+    sentenceGloss.setAttribute('lang', state.helpLang === 'en' ? 'en' : 'es');
+    sentenceLabel.textContent = '跟读句子 · 第 ' + (state.sentenceIdx + 1) + ' 句';
+    for (var i = 0; i < 3; i += 1) {
+      document.getElementById('checkText' + i).textContent = s.checks[i];
+    }
+  }
+
+  function resetRecordingState() {
+    clearInterval(countdownTimer);
+    clearInterval(recordTimer);
+    clearTimeout(procTimer);
+    state.phase = 'idle';
+    state.takeExists = false;
+    state.takeDuration = 0;
+    state.saved = false;
+    state.rubric = [null, null, null];
+    recElapsed = 0;
+    resetWave();
+    recTimer.textContent = '0:00';
+    recStatus.textContent = '按下开始，3 秒倒计时后录音（最长 10 秒）。';
+    recordBtn.disabled = false;
+    recordBtn.textContent = '● 开始录音';
+    setMicState('idle', '麦克风：待命 · 首次录音请求权限');
+    reviewBlock.hidden = true;
+    savedNote.hidden = true;
+    savedNote.textContent = '';
+    sealRow.hidden = true;
+    renderRubric();
+    updateFooter();
+  }
+
+  function startCountdown() {
+    if (state.phase === 'countdown') {
+      clearInterval(countdownTimer);
+      resetToIdle();
+      return;
+    }
+    clearTimeout(procTimer);
+    clearInterval(recordTimer);
+    state.takeExists = false;
+    state.saved = false;
+    state.takeDuration = 0;
+    state.rubric = [null, null, null];
+    reviewBlock.hidden = true;
+    savedNote.hidden = true;
+    savedNote.textContent = '';
+    sealRow.hidden = true;
+    renderRubric();
+    updateFooter();
+    state.phase = 'countdown';
+    var count = 3;
+    recordBtn.textContent = '取消倒计时';
+    setMicState('countdown', '麦克风：准备中（倒计时）');
+    recStatus.textContent = '准备… ' + count;
+    countdownTimer = setInterval(function () {
+      count -= 1;
+      if (count <= 0) {
+        clearInterval(countdownTimer);
+        startRecording();
+        return;
+      }
+      recStatus.textContent = '准备… ' + count;
+    }, 600);
+  }
+
+  function startRecording() {
+    state.phase = 'recording';
+    recElapsed = 0;
+    recTimer.textContent = '0:00';
+    recordBtn.textContent = '■ 停止录音';
+    setMicState('recording', '麦克风：录音中');
+    wave.classList.add('recording');
+    recStatus.textContent = '录音中… 说：' + currentSentence().hanzi;
+    if (reduceMotion) { drawWaveOnce(); }
+    recordTimer = setInterval(function () {
+      recElapsed += 0.1;
+      recTimer.textContent = formatSeconds(recElapsed);
+      if (!reduceMotion) {
+        bars.forEach(function (bar) {
+          var h = 4 + Math.round(Math.random() * 28);
+          bar.style.height = h + 'px';
+        });
+      }
+      if (recElapsed >= 10) { stopRecording(); }
+    }, 100);
+  }
+
+  function stopRecording() {
+    if (state.phase !== 'recording') { return; }
+    clearInterval(recordTimer);
+    state.phase = 'processing';
+    wave.classList.remove('recording');
+    setMicState('countdown', '麦克风：处理片段…');
+    recStatus.textContent = '保存中…';
+    recordBtn.disabled = true;
+    recordBtn.textContent = '保存中…';
+    procTimer = setTimeout(function () {
+      state.phase = 'saved';
+      state.takeNo += 1;
+      state.takeDuration = Math.max(1, Math.ceil(recElapsed));
+      state.takeExists = true;
+      state.rubric = [null, null, null];
+      state.saved = false;
+      resetWave();
+      recTimer.textContent = formatSeconds(state.takeDuration);
+      recordBtn.disabled = false;
+      recordBtn.textContent = '↻ 重录';
+      takeCounter.textContent = '第 ' + state.takeNo + ' 次';
+      setMicState('saved', '麦克风：已停止 · 片段已保存到本机');
+      recStatus.textContent = '已保存第 ' + state.takeNo + ' 次录音（' + formatSeconds(state.takeDuration) + '）。';
+      takeLabel.textContent = '我的录音 · 第 ' + state.takeNo + ' 次 · ' + formatSeconds(state.takeDuration);
+      compareStatus.textContent = '先分别听，再连续对比声调与节奏。';
+      reviewBlock.hidden = false;
+      savedNote.hidden = true;
+      savedNote.textContent = '';
+      sealRow.hidden = true;
+      renderRubric();
+      updateFooter();
+    }, 500);
+  }
+
+  function resetToIdle() {
+    state.phase = 'idle';
+    recordBtn.disabled = false;
+    recordBtn.textContent = '● 开始录音';
+    setMicState('idle', '麦克风：待命 · 首次录音请求权限');
+    recStatus.textContent = '按下开始，3 秒倒计时后录音（最长 10 秒）。';
+    recTimer.textContent = '0:00';
+    resetWave();
+    updateFooter();
+  }
+
+  function renderRubric() {
+    var rows = document.querySelectorAll('.rubric-row');
+    Array.prototype.forEach.call(rows, function (row) {
+      var idx = parseInt(row.getAttribute('data-check'), 10);
+      var value = state.rubric[idx];
+      var buttons = row.querySelectorAll('.rubric-btn');
+      Array.prototype.forEach.call(buttons, function (btn) {
+        var pressed = btn.getAttribute('data-value') === value;
+        btn.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+      });
+    });
+  }
+
+  function chooseRubric(idx, value) {
+    if (!state.takeExists || state.saved) { return; }
+    state.rubric[idx] = value;
+    renderRubric();
+    updateFooter();
+  }
+
+  function rubricComplete() {
+    return state.rubric.every(function (v) { return v !== null; });
+  }
+
+  function updateFooter() {
+    if (state.tab === 'tone') {
+      if (!state.toneAnswered) {
+        footerHint.textContent = '先听录音，再选一个声调。';
+        mainAction.textContent = '先选一个声调';
+        mainAction.disabled = true;
+      } else {
+        footerHint.textContent = '看声调走势与规则，再进入下一组。';
+        mainAction.textContent = '下一组';
+        mainAction.disabled = false;
+      }
+      return;
+    }
+    if (!state.takeExists) {
+      footerHint.textContent = '先听原声，再录一次并完成 3 项自评。';
+      mainAction.textContent = '先完成一次录音';
+      mainAction.disabled = true;
+    } else if (!rubricComplete()) {
+      footerHint.textContent = '对比 A/B 后，完成 3 项具体自评。';
+      mainAction.textContent = '先完成 3 项自评';
+      mainAction.disabled = true;
+    } else if (!state.saved) {
+      footerHint.textContent = '自评完成；不会生成发音分数。';
+      mainAction.textContent = '完成本次跟读';
+      mainAction.disabled = false;
+    } else {
+      footerHint.textContent = '已保存到本机；继续下一句。';
+      mainAction.textContent = '下一句';
+      mainAction.disabled = false;
+    }
+  }
+
+  function handleMainAction() {
+    if (state.tab === 'tone') {
+      if (!state.toneAnswered) { return; }
+      nextToneRound();
+      return;
+    }
+    if (!state.takeExists || !rubricComplete()) { return; }
+    if (!state.saved) {
+      state.saved = true;
+      var doneCount = state.rubric.filter(function (v) { return v === 'done'; }).length;
+      var closeCount = state.rubric.filter(function (v) { return v === 'close'; }).length;
+      var againCount = 3 - doneCount - closeCount;
+      savedNote.hidden = false;
+      savedNote.textContent = '✓ 已保存：跟读 1 次 · 自评 ' + doneCount + ' 项做到、' + closeCount + ' 项接近、' + againCount + ' 项再练 · 未打分（本应用不评价发音）。';
+      sealRow.hidden = false;
+      updateFooter();
+      return;
+    }
+    state.sentenceIdx = (state.sentenceIdx + 1) % sentences.length;
+    state.takeNo = 0;
+    state.nativeReplays = 0;
+    clearInterval(nativeTimer);
+    state.nativePlaying = false;
+    playNative.textContent = '▶ 听原声';
+    nativeStatus.textContent = '0:00 / 0:02 · 已播 0 次';
+    takeCounter.textContent = '第 1 次';
+    renderSentence();
+    resetRecordingState();
+  }
+
+  function playNativeAudio() {
+    if (state.nativePlaying) { return; }
+    state.nativePlaying = true;
+    state.nativeReplays += 1;
+    var elapsed = 0;
+    var totalMs = 2000 / state.nativeSpeed;
+    playNative.textContent = '播放中…';
+    nativeStatus.textContent = '0:00 / 0:02 · 已播 ' + state.nativeReplays + ' 次';
+    clearInterval(nativeTimer);
+    nativeTimer = setInterval(function () {
+      elapsed += 100;
+      if (elapsed >= totalMs) {
+        clearInterval(nativeTimer);
+        state.nativePlaying = false;
+        playNative.textContent = '▶ 再听原声';
+        nativeStatus.textContent = '0:02 / 0:02 · 已播 ' + state.nativeReplays + ' 次';
+        return;
+      }
+      nativeStatus.textContent = formatSeconds(elapsed / 1000) + ' / 0:02 · 已播 ' + state.nativeReplays + ' 次';
+    }, 100);
+  }
+
+  function toggleNativeSpeed() {
+    state.nativeSpeed = state.nativeSpeed === 1 ? 0.8 : 1;
+    nativeSpeed.textContent = state.nativeSpeed === 0.8 ? '0.8×' : '1×';
+    nativeSpeed.setAttribute('aria-pressed', state.nativeSpeed === 0.8 ? 'true' : 'false');
+  }
+
+  function playCompare(which) {
+    clearTimeout(abTimer);
+    if (which === 'A') {
+      compareStatus.textContent = '播放中：A 原声（0:02）…';
+      abTimer = setTimeout(function () {
+        compareStatus.textContent = '播放结束：A 原声。';
+      }, 900);
+    } else if (which === 'B') {
+      compareStatus.textContent = '播放中：B 我的录音（第 ' + state.takeNo + ' 次，' + formatSeconds(state.takeDuration) + '）…';
+      abTimer = setTimeout(function () {
+        compareStatus.textContent = '播放结束：B 我的录音。';
+      }, 900);
+    } else {
+      compareStatus.textContent = '连续对比：A 原声 → B 我的录音…';
+      abTimer = setTimeout(function () {
+        compareStatus.textContent = '对比结束：注意声调、节奏与音节，再勾选 3 项自评。';
+      }, 1400);
+    }
+  }
+
+  function deleteTake() {
+    state.takeExists = false;
+    state.saved = false;
+    state.rubric = [null, null, null];
+    reviewBlock.hidden = true;
+    savedNote.hidden = true;
+    savedNote.textContent = '';
+    sealRow.hidden = true;
+    compareStatus.textContent = '先分别听，再连续对比声调与节奏。';
+    state.phase = 'idle';
+    recStatus.textContent = '本次录音已删除，可以重新录。';
+    recordBtn.disabled = false;
+    recordBtn.textContent = '● 开始录音';
+    setMicState('idle', '麦克风：待命 · 首次录音请求权限');
+    recTimer.textContent = '0:00';
+    resetWave();
+    updateFooter();
+  }
+
+  function renderToneRound() {
+    var round = toneRounds[state.toneIdx];
+    state.toneAnswered = false;
+    state.toneSelected = null;
+    state.toneReplays = 0;
+    toneMeta.textContent = '声调最小对立 · 第 ' + (state.toneIdx + 1) + ' 组 · ' + round.syllable;
+    toneSyllable.textContent = round.syllable;
+    toneStatus.textContent = '已播 0 次';
+    playTone.textContent = '▶ 播放录音';
+    toneFeedback.hidden = true;
+    toneOptions.innerHTML = '';
+    round.tones.forEach(function (t) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tone-option';
+      btn.setAttribute('data-tone', String(t.num));
+      btn.setAttribute('aria-pressed', 'false');
+      btn.innerHTML = '<svg viewBox="0 0 40 14" width="44" height="16" aria-hidden="true" focusable="false">' +
+        '<path d="' + contours[t.num] + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>' +
+        '</svg>' +
+        '<span class="tone-label">' + t.label + ' · ' + t.pinyin + ' ' + t.char + '</span>' +
+        '<span class="tone-example">' + contourNames[t.num] + '</span>' +
+        '<span class="tone-mark" aria-hidden="true"></span>';
+      btn.addEventListener('click', function () { chooseTone(t.num); });
+      toneOptions.appendChild(btn);
+    });
+    updateFooter();
+  }
+
+  function chooseTone(num) {
+    if (state.toneAnswered) { return; }
+    var round = toneRounds[state.toneIdx];
+    state.toneAnswered = true;
+    state.toneSelected = num;
+    var correct = num === round.target;
+    var buttons = toneOptions.querySelectorAll('.tone-option');
+    var target = round.tones[round.target - 1];
+    var chosen = round.tones[num - 1];
+    Array.prototype.forEach.call(buttons, function (btn) {
+      var n = parseInt(btn.getAttribute('data-tone'), 10);
+      var mark = btn.querySelector('.tone-mark');
+      btn.setAttribute('aria-disabled', 'true');
+      btn.setAttribute('aria-pressed', n === num ? 'true' : 'false');
+      btn.classList.remove('correct', 'wrong');
+      mark.textContent = '';
+      if (n === round.target) {
+        btn.classList.add('correct');
+        mark.textContent = '✓ 正确声调';
+      } else if (n === num) {
+        btn.classList.add('wrong');
+        mark.textContent = '✕ 你的选择';
+      }
+    });
+    toneFeedback.hidden = false;
+    toneFbStatus.className = 'status-line ' + (correct ? 'correct' : 'wrong');
+    toneFbStatus.textContent = correct
+      ? '✓ 对了：' + target.label + ' ' + target.pinyin + '（' + target.char + '）'
+      : '✕ 再听一次：录音是' + target.label + ' ' + target.pinyin + '（' + target.char + '），你选了' + chosen.label + '。';
+    toneContourPath.setAttribute('d', contours[round.target]);
+    toneContourText.textContent = target.label + ' · ' + contourNames[round.target];
+    toneRule.textContent = '规则：' + round.rule;
+    toneRecord.textContent = '本机记录：' + (correct ? '✓ 选对' : '✕ 选错') + ' · 仅统计听辨选择，不是发音分数。';
+    updateFooter();
+  }
+
+  function nextToneRound() {
+    if (!state.toneAnswered) { return; }
+    state.toneIdx = (state.toneIdx + 1) % toneRounds.length;
+    renderToneRound();
+  }
+
+  function playToneAudio() {
+    if (state.tonePlaying) { return; }
+    state.tonePlaying = true;
+    state.toneReplays += 1;
+    var round = toneRounds[state.toneIdx];
+    playTone.textContent = '播放中…';
+    toneStatus.textContent = '播放中 · ' + round.syllable + ' · 已播 ' + state.toneReplays + ' 次';
+    clearTimeout(toneTimer);
+    toneTimer = setTimeout(function () {
+      state.tonePlaying = false;
+      playTone.textContent = '▶ 再播一次';
+      toneStatus.textContent = '播放结束 · 已播 ' + state.toneReplays + ' 次';
+    }, 900);
+  }
+
+  function renderHelp() {
+    var s = currentSentence();
+    helpHanzi.textContent = s.hanzi;
+    helpPinyin.textContent = s.pinyin;
+    helpGloss.textContent = state.helpLang === 'en' ? s.en : s.es;
+    helpGloss.setAttribute('lang', state.helpLang === 'en' ? 'en' : 'es');
+    helpEs.setAttribute('aria-pressed', state.helpLang === 'es' ? 'true' : 'false');
+    helpEn.setAttribute('aria-pressed', state.helpLang === 'en' ? 'true' : 'false');
+  }
+
+  function openHelp(trigger) {
+    renderHelp();
+    state.trigger = trigger || null;
+    helpSheet.hidden = false;
+    var target = helpSheet.querySelector('[data-close]');
+    if (target) { target.focus(); }
+  }
+
+  function closeHelp() {
+    if (helpSheet.hidden) { return; }
+    helpSheet.hidden = true;
+    if (state.trigger) {
+      var t = state.trigger;
+      state.trigger = null;
+      t.focus();
+    }
+  }
+
+  function switchTab(name) {
+    state.tab = name;
+    var isShadow = name === 'shadow';
+    tabShadow.setAttribute('aria-selected', isShadow ? 'true' : 'false');
+    tabTone.setAttribute('aria-selected', isShadow ? 'false' : 'true');
+    tabShadow.setAttribute('tabindex', isShadow ? '0' : '-1');
+    tabTone.setAttribute('tabindex', isShadow ? '-1' : '0');
+    panelShadow.hidden = !isShadow;
+    panelTone.hidden = isShadow;
+    updateFooter();
+  }
+
+  tabShadow.addEventListener('click', function () { switchTab('shadow'); });
+  tabTone.addEventListener('click', function () { switchTab('tone'); });
+  document.querySelector('.tabs').addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      var next = state.tab === 'shadow' ? 'tone' : 'shadow';
+      switchTab(next);
+      (next === 'shadow' ? tabShadow : tabTone).focus();
+    }
+  });
+
+  recordBtn.addEventListener('click', function () {
+    if (state.phase === 'saved' || state.phase === 'idle' || state.phase === 'countdown') {
+      startCountdown();
+    } else if (state.phase === 'recording') {
+      stopRecording();
+    }
+  });
+  retakeBtn.addEventListener('click', function () {
+    if (state.phase === 'saved' || state.phase === 'idle') { startCountdown(); }
+  });
+  deleteTakeBtn.addEventListener('click', deleteTake);
+  playNative.addEventListener('click', playNativeAudio);
+  nativeSpeed.addEventListener('click', toggleNativeSpeed);
+  playA.addEventListener('click', function () { playCompare('A'); });
+  playB.addEventListener('click', function () { playCompare('B'); });
+  playBoth.addEventListener('click', function () { playCompare('both'); });
+  playTone.addEventListener('click', playToneAudio);
+  topHelpBtn.addEventListener('click', function () { openHelp(topHelpBtn); });
+  helpEs.addEventListener('click', function () {
+    state.helpLang = 'es';
+    renderHelp();
+    renderSentence();
+  });
+  helpEn.addEventListener('click', function () {
+    state.helpLang = 'en';
+    renderHelp();
+    renderSentence();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.rubric-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      var row = btn.closest('.rubric-row');
+      var idx = parseInt(row.getAttribute('data-check'), 10);
+      chooseRubric(idx, btn.getAttribute('data-value'));
+    });
+  });
+  mainAction.addEventListener('click', handleMainAction);
+
+  recoverPlay.addEventListener('click', function () {
+    recStatus.textContent = '播放中：恢复的第 1 次录音（0:03）…';
+    clearTimeout(abTimer);
+    abTimer = setTimeout(function () {
+      recStatus.textContent = '播放结束：恢复的第 1 次录音。';
+    }, 800);
+  });
+  recoverDelete.addEventListener('click', function () {
+    recoveredNotice.hidden = true;
+    recStatus.textContent = '已删除恢复的录音片段。';
+  });
+
+  sentenceEl.addEventListener('pointerenter', function (e) {
+    if (e.pointerType !== 'mouse') { return; }
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(function () { openHelp(topHelpBtn); }, 1500);
+  });
+  sentenceEl.addEventListener('pointerleave', function () {
+    clearTimeout(hoverTimer);
+    clearTimeout(holdTimer);
+  });
+  sentenceEl.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') { return; }
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(function () { openHelp(topHelpBtn); }, 600);
+  });
+  sentenceEl.addEventListener('pointerup', function () { clearTimeout(holdTimer); });
+  sentenceEl.addEventListener('pointercancel', function () { clearTimeout(holdTimer); });
+  sentenceEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  window.addEventListener('pointerup', function () { clearTimeout(holdTimer); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (btn) {
+    btn.addEventListener('click', closeHelp);
+  });
+  helpSheet.addEventListener('click', function (e) {
+    if (e.target === helpSheet) { closeHelp(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !helpSheet.hidden) { closeHelp(); }
+  });
+
+  renderSentence();
+  resetRecordingState();
+  renderToneRound();
+  switchTab('shadow');
+})();
+</script>
+</body>
+</html>

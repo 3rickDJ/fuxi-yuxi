@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>复习 · 诚实难度</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --text: #1c1917;
+  --muted: #57534e;
+  --accent: #b91c1c;
+  --accent-text: #ffffff;
+  --border: #e7e0d8;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Source Han Serif CN', 'Noto Serif SC', 'SimSun', serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171412;
+    --surface: #211d1a;
+    --text: #f5f0e8;
+    --muted: #c7bdb1;
+    --accent: #ef4444;
+    --accent-text: #1c1917;
+    --border: #3a332d;
+  }
+}
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 100%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+}
+button,
+input { font: inherit; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+.tabular { font-variant-numeric: tabular-nums; }
+rt {
+  font-family: var(--font-sans);
+  font-size: 0.45em;
+  line-height: 1.2;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  padding-bottom: 5.5rem;
+}
+.top {
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem 0.5rem;
+}
+.head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+p { margin: 0 0 0.75rem; }
+p:last-child { margin-bottom: 0; }
+.meta { font-size: 0.8rem; color: var(--muted); margin: 0; }
+.meta-09 { font-size: 0.9rem; color: var(--muted); margin: 0; }
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.count-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.count-line strong {
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.count-line .spacer { flex: 1 1 auto; }
+.undo-btn {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.undo-btn:hover { border-color: var(--accent); }
+.undo-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.undo-btn:disabled:hover { border-color: var(--border); }
+.help-btn {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+.help-btn:hover { border-color: var(--accent); }
+
+main {
+  flex: 1 1 auto;
+  padding: 0.5rem 1rem 1rem;
+}
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.margin-note {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted);
+  border-left: 1px solid var(--border);
+  padding-left: 0.75rem;
+}
+.margin-note strong { color: var(--text); }
+@media (min-width: 64rem) {
+  .app { width: min(100%, 64rem); }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .bottom-nav { width: min(100%, 64rem); }
+}
+
+.card {
+  display: block;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+.card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+.card-meta-row .meta { margin: 0; }
+.prompt-instruction { font-size: 0.95rem; margin: 0 0 0.25rem; }
+.prompt-hanzi {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 12vw, 4.5rem);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.25rem 0;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 0.6rem;
+}
+.audio-area {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.25rem;
+}
+.audio-status {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.attempt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.text-input {
+  min-height: 2.75rem;
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.text-input::placeholder { color: var(--muted); opacity: 1; }
+.attempt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.btn {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.btn.wide { width: 100%; }
+.btn.small {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.9rem;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.btn:disabled:hover { border-color: var(--border); }
+.btn[aria-pressed="true"] { border-color: var(--accent); font-weight: 600; }
+.help-hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0.5rem 0 0;
+}
+
+.answer-panel {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+.status-line {
+  margin: 0 0 0.5rem;
+  min-height: 1.6rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.status-line.correct { color: #15803d; }
+.status-line.wrong { color: var(--accent); }
+.status-line.neutral { color: var(--muted); }
+@media (prefers-color-scheme: dark) {
+  .status-line.correct { color: #4ade80; }
+}
+.answer-ruby {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.4;
+  margin: 0 0 0.35rem;
+}
+.gloss-line {
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
+}
+.lang-toggle {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+}
+.diff-block {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+}
+.diff-label { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.25rem; }
+.diff-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.35rem;
+}
+.tok {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  font-size: 0.85rem;
+}
+.tok.ok { border-color: #15803d; color: #15803d; }
+.tok.bad { border-color: var(--accent); background: var(--bg); color: var(--accent); text-decoration: line-through; }
+.diff-legend { font-size: 0.85rem; margin: 0; color: var(--muted); }
+@media (prefers-color-scheme: dark) {
+  .tok.ok { border-color: #4ade80; color: #4ade80; }
+}
+.example-line { font-size: 0.95rem; margin: 0 0 0.4rem; }
+.rule-line { font-size: 0.9rem; margin: 0 0 0.4rem; }
+.recycle-line { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.calibration-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0.6rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.grade-area {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.grade-hint { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.5rem; }
+.grade-buttons {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.grade-buttons.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grade-buttons.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 24rem) {
+  .grade-buttons.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.grade-button {
+  min-height: 3.25rem;
+  padding: 0.55rem 0.45rem;
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.3;
+  cursor: pointer;
+  text-align: left;
+}
+.grade-button:last-child { border-right: 0; }
+.grade-button:hover { background: var(--bg); }
+.grade-button:focus-visible { outline-offset: -3px; }
+.grade-button.good {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.grade-button.good:hover { background: var(--accent); }
+.grade-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.grade-label { display: block; font-weight: 600; }
+.grade-interval {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.done-card { text-align: left; }
+.done-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.75rem 0;
+}
+.seal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.seal-mark {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  line-height: 1;
+  font-weight: 500;
+}
+.seal-mark.solid {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.footer-note {
+  padding: 0.5rem 1rem 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.bottom-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+  border-bottom: 3px solid var(--bg);
+}
+.bottom-nav a:hover { color: var(--text); }
+.bottom-nav a[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.sheet-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+}
+.sheet {
+  width: min(100%, 40rem);
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--border);
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: var(--surface);
+  color: var(--text);
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.sheet-head h2 { margin: 0; }
+.help-line { font-size: 0.95rem; margin: 0 0 0.5rem; }
+.settings-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.settings-fieldset legend {
+  padding: 0;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+.radio-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-size: 0.95rem;
+}
+.radio-row input { width: 1.25rem; height: 1.25rem; }
+@media (prefers-reduced-motion: reduce) {
+  .app, .sheet { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="head-row">
+      <div>
+        <p class="meta">第 17 课 · 汉语教程 1下</p>
+        <h1>复习</h1>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="undo-btn" id="undoBtn" disabled aria-label="撤销上一次评分">↶ 撤销</button>
+        <button type="button" class="undo-btn" id="settingsBtn" aria-haspopup="dialog">设置</button>
+      </div>
+    </div>
+    <div class="count-line" aria-label="复习进度">
+      <span class="meta">进度</span>
+      <strong id="progressCount">12/47</strong>
+      <span class="muted">张卡片</span>
+      <span class="spacer"></span>
+      <span class="meta">到期 23 · 保持 87%</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="layout">
+      <div>
+        <section class="card" id="card" aria-labelledby="promptHanzi">
+          <div class="card-meta-row">
+            <p class="meta" id="cardMeta">第 17 课 · 副词 · 第 12/47 张</p>
+            <button type="button" class="help-btn" id="cardHelp" aria-label="打开提示：拼音与意思">?</button>
+          </div>
+          <p class="prompt-instruction" id="promptInstruction">先回想意思：输入答案或跳过，再显示答案与规则。</p>
+          <p class="prompt-hanzi" id="promptHanzi" lang="zh-CN">在</p>
+
+          <div class="audio-area">
+            <button type="button" class="btn primary small" id="playBtn">▶ 播放读音</button>
+            <span class="audio-status" id="audioStatus" role="status">已播 0 次 · 0:01</span>
+            <button type="button" class="btn small" id="speedBtn" aria-pressed="false">1×</button>
+          </div>
+
+          <div class="attempt" id="attemptBox">
+            <label class="prompt-instruction" for="answerInput">你的答案（西语 / 英语，可跳过）</label>
+            <input class="text-input" id="answerInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="写下你想到的意思">
+            <div class="attempt-actions">
+              <button type="button" class="btn primary" id="submitBtn">提交答案</button>
+              <button type="button" class="btn" id="skipBtn">不会，跳过</button>
+            </div>
+          </div>
+          <p class="help-hint" id="attemptHint">提交、跳过或打开 ? 提示后才能评分。长按汉字 0.6 秒看提示；桌面悬停 1.5 秒（仅桌面）。</p>
+
+          <section class="answer-panel" id="answerPanel" hidden aria-live="polite">
+            <p class="status-line" id="fbStatus"></p>
+            <p class="answer-ruby" id="answerRuby"></p>
+            <p class="gloss-line" id="answerGloss"></p>
+            <div class="lang-toggle" role="group" aria-label="释义语言">
+              <button type="button" class="btn small" id="answerEs" aria-pressed="true">ES 西语</button>
+              <button type="button" class="btn small" id="answerEn" aria-pressed="false">EN 英语</button>
+            </div>
+            <div class="diff-block" id="diffBlock" hidden>
+              <p class="diff-label">你的答案与目标对照</p>
+              <div class="diff-tokens" id="diffTokens"></div>
+              <p class="diff-legend" id="diffLegend"></p>
+            </div>
+            <p class="rule-line" id="ruleLine"></p>
+            <p class="example-line" id="exampleLine"></p>
+            <p class="recycle-line" id="recycleLine"></p>
+            <p class="calibration-note">即时评分是默认，但刚看完答案容易高估掌握；「进度」页有延迟校准检查。两档评分只是简化，不是已证实更准。</p>
+          </section>
+
+          <div class="grade-area" id="gradeArea" hidden>
+            <p class="grade-hint" id="gradeHint">先作答或看提示，再评分。</p>
+            <div class="grade-buttons two" id="gradeButtons" role="group" aria-label="评分"></div>
+          </div>
+        </section>
+
+        <section class="card done-card" id="doneCard" hidden aria-live="polite">
+          <div class="card-meta-row">
+            <p class="meta">今日复习</p>
+            <span class="meta tabular">47/47</span>
+          </div>
+          <div class="done-row">
+            <span class="seal">
+              <span class="seal-mark solid" aria-hidden="true">复</span>
+              <span>今日复习完成</span>
+            </span>
+            <div>
+              <h2>47 张已评完</h2>
+              <p class="muted">重来项已排入本轮稍后；良好项按间隔复查。</p>
+            </div>
+          </div>
+          <p class="meta-09">评分是诚实的自我报告；若想校准，去「进度」做延迟自评检查。</p>
+          <div class="attempt-actions" style="margin-top:0.75rem">
+            <a class="btn" href="05-progreso.html">查看进度</a>
+            <button type="button" class="btn" id="restartBtn">再练一轮（示意）</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="margin-note" aria-label="旁注">
+        <p><strong>旁注 · 先尝试再揭晓。</strong> 先输入或跳过，再看拼音、意思、差异和规则；评分只在揭晓后出现。两档（重来 / 良好）默认与下一间隔标签、撤销都是交互默认，不是已证实的学习增益。</p>
+        <p>混学只交替易混材料（同课易混词、声调对立）；词形本身按间隔分散。</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer-note">离线就绪 · 音频 9.4 MB · 演示数据</footer>
+
+  <nav class="bottom-nav" aria-label="主导航">
+    <a href="01-inicio-cuatro-frentes.html" aria-current="page">今日</a>
+    <a href="04-lecciones.html">课程</a>
+    <a href="05-progreso.html">进度</a>
+    <a href="06-ajustes.html">设置</a>
+  </nav>
+</div>
+
+<div class="sheet-wrap" id="helpSheet" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="helpTitle" tabindex="-1">
+    <div class="sheet-head">
+      <h2 id="helpTitle">提示</h2>
+      <button type="button" class="btn small" data-close>关闭</button>
+    </div>
+    <p class="help-line"><strong>汉字</strong> <span id="helpHanzi" lang="zh-CN"></span> · <strong>拼音</strong> <span id="helpPinyin"></span></p>
+    <div class="lang-toggle" role="group" aria-label="帮助语言">
+      <button type="button" class="btn small" id="helpEs" aria-pressed="true">ES 西语</button>
+      <button type="button" class="btn small" id="helpEn" aria-pressed="false">EN 英语</button>
+    </div>
+    <p id="helpGloss" lang="es"></p>
+    <p class="help-hint">点 ?、长按汉字 0.6 秒打开；桌面鼠标悬停 1.5 秒（仅桌面快捷键，手机无效）。打开提示会记录为「已看提示」并解锁评分。</p>
+  </section>
+</div>
+
+<div class="sheet-wrap" id="settingsSheet" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" tabindex="-1">
+    <div class="sheet-head">
+      <h2 id="settingsTitle">设置</h2>
+      <button type="button" class="btn small" data-close>关闭</button>
+    </div>
+    <fieldset class="settings-fieldset">
+      <legend>底部评分按钮</legend>
+      <label class="radio-row">
+        <input type="radio" name="gradeMode" value="two" checked>
+        <span>两档：重来 / 良好（默认，简化）</span>
+      </label>
+      <label class="radio-row">
+        <input type="radio" name="gradeMode" value="four">
+        <span>四档：重来 / 困难 / 良好 / 容易</span>
+      </label>
+    </fieldset>
+    <p class="help-hint">两档或四档的准确率差异没有同行评议证据；按偏好选。每次评分都可撤销。</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TOTAL = 47;
+  var START_POS = 12;
+
+  var items = [
+    {
+      hanzi: '在',
+      lesson: '第 17 课',
+      pos: '副词',
+      pinyin: 'zài',
+      es: 'estar (en medio de), estar + gerundio',
+      en: 'in the process of; to be + -ing',
+      diffTarget: 'estar en medio de',
+      accepted: ['estar', 'estar en medio de', 'estar + gerundio', 'estar gerundio', 'to be'],
+      example: '他在听音乐呢。 Tā zài tīng yīnyuè ne.',
+      rule: '「在 + 动词 + 宾语（+ 呢）」表示动作正在进行。',
+      goodInterval: '3 天'
+    },
+    {
+      hanzi: '事儿',
+      lesson: '第 17 课',
+      pos: '名词',
+      pinyin: 'shìr',
+      es: 'asunto, cosa',
+      en: 'matter; thing; business',
+      diffTarget: 'asunto cosa',
+      accepted: ['asunto', 'cosa', 'asuntos', 'matter', 'thing', 'asunto cosa'],
+      example: '下午你有事儿吗？ Xiàwǔ nǐ yǒu shìr ma?',
+      rule: '事儿（shìr）是口语里的「事情」，带儿化。',
+      goodInterval: '4 天'
+    },
+    {
+      hanzi: '词典',
+      lesson: '第 17 课',
+      pos: '名词',
+      pinyin: 'cídiǎn',
+      es: 'diccionario',
+      en: 'dictionary',
+      diffTarget: 'diccionario',
+      accepted: ['diccionario', 'dictionary'],
+      example: '姐姐给我一本词典。 Jiějie gěi wǒ yì běn cídiǎn.',
+      rule: '双宾语句：给 + 人（我）+ 物（一本词典）。',
+      goodInterval: '3 天'
+    },
+    {
+      hanzi: '音乐',
+      lesson: '第 17 课',
+      pos: '名词',
+      pinyin: 'yīnyuè',
+      es: 'música',
+      en: 'music',
+      diffTarget: 'musica',
+      accepted: ['musica', 'music'],
+      example: '他在听音乐呢。 Tā zài tīng yīnyuè ne.',
+      rule: '音乐 yīnyuè：在 + 听 + 音乐 + 呢，表示正在听音乐。',
+      goodInterval: '5 天'
+    }
+  ];
+
+  var state = {
+    idx: 0,
+    position: START_POS,
+    done: false,
+    gradeMode: 'two',
+    lang: 'es',
+    itemState: freshState(),
+    lastGrade: null,
+    audioReplays: 0,
+    audioSpeed: 1,
+    audioPlaying: false,
+    lastTrigger: null
+  };
+
+  var holdTimer = null;
+  var hoverTimer = null;
+  var audioTimer = null;
+
+  var progressCount = document.getElementById('progressCount');
+  var undoBtn = document.getElementById('undoBtn');
+  var settingsBtn = document.getElementById('settingsBtn');
+  var card = document.getElementById('card');
+  var doneCard = document.getElementById('doneCard');
+  var cardMeta = document.getElementById('cardMeta');
+  var promptInstruction = document.getElementById('promptInstruction');
+  var promptHanzi = document.getElementById('promptHanzi');
+  var playBtn = document.getElementById('playBtn');
+  var audioStatus = document.getElementById('audioStatus');
+  var speedBtn = document.getElementById('speedBtn');
+  var attemptBox = document.getElementById('attemptBox');
+  var answerInput = document.getElementById('answerInput');
+  var submitBtn = document.getElementById('submitBtn');
+  var skipBtn = document.getElementById('skipBtn');
+  var attemptHint = document.getElementById('attemptHint');
+  var answerPanel = document.getElementById('answerPanel');
+  var fbStatus = document.getElementById('fbStatus');
+  var answerRuby = document.getElementById('answerRuby');
+  var answerGloss = document.getElementById('answerGloss');
+  var answerEs = document.getElementById('answerEs');
+  var answerEn = document.getElementById('answerEn');
+  var diffBlock = document.getElementById('diffBlock');
+  var diffTokens = document.getElementById('diffTokens');
+  var diffLegend = document.getElementById('diffLegend');
+  var ruleLine = document.getElementById('ruleLine');
+  var exampleLine = document.getElementById('exampleLine');
+  var recycleLine = document.getElementById('recycleLine');
+  var gradeArea = document.getElementById('gradeArea');
+  var gradeHint = document.getElementById('gradeHint');
+  var gradeButtons = document.getElementById('gradeButtons');
+  var cardHelp = document.getElementById('cardHelp');
+  var helpSheet = document.getElementById('helpSheet');
+  var settingsSheet = document.getElementById('settingsSheet');
+  var helpHanzi = document.getElementById('helpHanzi');
+  var helpPinyin = document.getElementById('helpPinyin');
+  var helpGloss = document.getElementById('helpGloss');
+  var helpEs = document.getElementById('helpEs');
+  var helpEn = document.getElementById('helpEn');
+  var restartBtn = document.getElementById('restartBtn');
+
+  function freshState() {
+    return { attemptType: null, input: '', correct: null, helpSeen: false };
+  }
+  function currentItem() {
+    return items[state.idx];
+  }
+  function normalize(text) {
+    return String(text || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim()
+      .replace(/\s+/g, ' ');
+  }
+  function isAccepted(text, item) {
+    var n = normalize(text);
+    if (!n) { return false; }
+    return item.accepted.some(function (a) { return normalize(a) === n; });
+  }
+  function setRuby(el, base, pinyin) {
+    el.textContent = '';
+    var ruby = document.createElement('ruby');
+    ruby.appendChild(document.createTextNode(base));
+    var rt = document.createElement('rt');
+    rt.textContent = pinyin;
+    ruby.appendChild(rt);
+    el.appendChild(ruby);
+  }
+
+  function updateAnswerGloss() {
+    var item = currentItem();
+    answerGloss.textContent = state.lang === 'en' ? item.en : item.es;
+    answerGloss.setAttribute('lang', state.lang === 'en' ? 'en' : 'es');
+    answerEs.setAttribute('aria-pressed', state.lang === 'es' ? 'true' : 'false');
+    answerEn.setAttribute('aria-pressed', state.lang === 'en' ? 'true' : 'false');
+  }
+
+  function renderDiff() {
+    var item = currentItem();
+    var st = state.itemState;
+    if (st.attemptType !== 'typed') {
+      diffBlock.hidden = true;
+      return;
+    }
+    diffBlock.hidden = false;
+    diffTokens.innerHTML = '';
+    var inputTokens = normalize(st.input).split(' ').filter(function (t) { return t.length > 0; });
+    var targetTokens = normalize(item.diffTarget).split(' ').filter(function (t) { return t.length > 0; });
+    if (!st.input.trim()) {
+      diffLegend.textContent = '未输入有效答案。';
+      return;
+    }
+    if (!inputTokens.length) {
+      diffLegend.textContent = '未输入有效答案。';
+      return;
+    }
+    inputTokens.forEach(function (tok) {
+      var span = document.createElement('span');
+      var ok = targetTokens.indexOf(tok) !== -1;
+      span.className = 'tok ' + (ok ? 'ok' : 'bad');
+      span.textContent = (ok ? '✓ ' : '✕ ') + tok;
+      diffTokens.appendChild(span);
+    });
+    if (st.correct) {
+      diffLegend.textContent = '✓ 匹配：你的答案命中可接受答案。';
+      return;
+    }
+    var extra = inputTokens.filter(function (t) { return targetTokens.indexOf(t) === -1; });
+    var missing = targetTokens.filter(function (t) { return inputTokens.indexOf(t) === -1; });
+    var parts = [];
+    parts.push(extra.length ? '✕ 不匹配：' + extra.join('、') : '✕ 不匹配：无');
+    parts.push(missing.length ? '↳ 漏掉：' + missing.join('、') : '↳ 漏掉：无');
+    diffLegend.textContent = parts.join(' · ');
+  }
+
+  function statusInfo() {
+    var st = state.itemState;
+    if (st.attemptType === 'typed' && st.correct) {
+      return { cls: 'correct', text: '✓ 意思吻合' };
+    }
+    if (st.attemptType === 'typed' && !st.correct) {
+      return { cls: 'wrong', text: '✕ 不一致：对照差异与规则' };
+    }
+    if (st.attemptType === 'skip') {
+      return { cls: 'neutral', text: '↷ 已跳过：先看答案' };
+    }
+    if (st.attemptType === 'help') {
+      return { cls: 'neutral', text: '? 已看提示：不计为答对' };
+    }
+    return { cls: 'neutral', text: '' };
+  }
+
+  function gradeDefs() {
+    var item = currentItem();
+    if (state.gradeMode === 'four') {
+      return [
+        { key: 'again', label: '重来', interval: '1 分钟', good: false },
+        { key: 'hard', label: '困难', interval: '6 分钟', good: false },
+        { key: 'good', label: '良好', interval: item.goodInterval, good: true },
+        { key: 'easy', label: '容易', interval: '7 天', good: false }
+      ];
+    }
+    return [
+      { key: 'again', label: '重来', interval: '1 分钟', good: false },
+      { key: 'good', label: '良好', interval: item.goodInterval, good: true }
+    ];
+  }
+
+  function renderGradeButtons() {
+    var unlocked = state.itemState.attemptType !== null && !state.done;
+    gradeArea.hidden = state.done || !unlocked;
+    if (state.done) { return; }
+    gradeButtons.className = 'grade-buttons ' + (state.gradeMode === 'four' ? 'four' : 'two');
+    gradeButtons.innerHTML = '';
+    gradeDefs().forEach(function (def) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'grade-button' + (def.good ? ' good' : '');
+      btn.setAttribute('data-grade', def.key);
+      btn.disabled = !unlocked;
+      var label = document.createElement('span');
+      label.className = 'grade-label';
+      label.textContent = def.label;
+      var interval = document.createElement('span');
+      interval.className = 'grade-interval';
+      interval.textContent = def.interval;
+      btn.appendChild(label);
+      btn.appendChild(interval);
+      gradeButtons.appendChild(btn);
+    });
+    if (!unlocked) {
+      gradeHint.textContent = '先作答、跳过或看 ? 提示，再评分。评分选项在揭晓后出现。';
+    } else if (state.gradeMode === 'four') {
+      gradeHint.textContent = '四档评分：重来 / 困难 / 良好 / 容易；可随时撤销。';
+    } else {
+      gradeHint.textContent = '两档评分：重来（1 分钟）/ 良好（' + currentItem().goodInterval + '）；可随时撤销。';
+    }
+  }
+
+  function resetAudio() {
+    clearTimeout(audioTimer);
+    state.audioReplays = 0;
+    state.audioSpeed = 1;
+    state.audioPlaying = false;
+    playBtn.textContent = '▶ 播放读音';
+    playBtn.disabled = false;
+    speedBtn.textContent = '1×';
+    speedBtn.setAttribute('aria-pressed', 'false');
+    audioStatus.textContent = '已播 0 次 · 0:01';
+  }
+
+  function renderCard() {
+    if (state.done) {
+      card.hidden = true;
+      doneCard.hidden = false;
+      progressCount.textContent = TOTAL + '/' + TOTAL;
+      undoBtn.disabled = !state.lastGrade;
+      return;
+    }
+    card.hidden = false;
+    doneCard.hidden = true;
+    progressCount.textContent = state.position + '/' + TOTAL;
+    undoBtn.disabled = !state.lastGrade;
+    var item = currentItem();
+    var st = state.itemState;
+    cardMeta.textContent = item.lesson + ' · ' + item.pos + ' · 第 ' + state.position + '/' + TOTAL + ' 张';
+    promptHanzi.textContent = item.hanzi;
+    answerInput.value = st.input;
+    var unlocked = st.attemptType !== null;
+    answerPanel.hidden = !unlocked;
+    if (unlocked) {
+      var info = statusInfo();
+      fbStatus.className = 'status-line ' + info.cls;
+      fbStatus.textContent = info.text;
+      setRuby(answerRuby, item.hanzi, item.pinyin);
+      updateAnswerGloss();
+      renderDiff();
+      exampleLine.textContent = '例：' + item.example;
+      ruleLine.textContent = '规则：' + item.rule;
+      if (st.attemptType === 'typed' && st.correct) {
+        recycleLine.textContent = '↻ 本轮不再出现 · ' + item.goodInterval + ' 后复查（按「良好」）。';
+      } else {
+        recycleLine.textContent = '↻ 已排入本轮稍后再练。';
+      }
+      promptInstruction.textContent = '答案已显示：对照差异与规则，再评分。';
+      attemptHint.textContent = '已解锁评分：看答案、差异和规则后，在下方选择。';
+    } else {
+      promptInstruction.textContent = '先回想意思：输入答案或跳过，再显示答案与规则。';
+      attemptHint.textContent = '提交、跳过或打开 ? 提示后才能评分。长按汉字 0.6 秒看提示；桌面悬停 1.5 秒（仅桌面）。';
+    }
+    attemptBox.hidden = unlocked;
+    renderGradeButtons();
+  }
+
+  function submitTyped() {
+    if (state.itemState.attemptType !== null || state.done) { return; }
+    var raw = answerInput.value.trim();
+    if (!raw) {
+      attemptHint.textContent = '请先写下答案；不会就点「不会，跳过」。';
+      answerInput.focus();
+      return;
+    }
+    var item = currentItem();
+    state.itemState.attemptType = 'typed';
+    state.itemState.input = raw;
+    state.itemState.correct = isAccepted(raw, item);
+    renderCard();
+  }
+
+  function skipCard() {
+    if (state.itemState.attemptType !== null || state.done) { return; }
+    state.itemState.attemptType = 'skip';
+    state.itemState.input = answerInput.value.trim();
+    renderCard();
+  }
+
+  function gradeLabelFor(key) {
+    if (key === 'again') { return '重来'; }
+    if (key === 'hard') { return '困难'; }
+    if (key === 'good') { return '良好'; }
+    return '容易';
+  }
+  function intervalFor(key) {
+    var item = currentItem();
+    if (key === 'again') { return '1 分钟'; }
+    if (key === 'hard') { return '6 分钟'; }
+    if (key === 'good') { return item.goodInterval; }
+    return '7 天';
+  }
+
+  function gradeCurrent(key) {
+    if (state.itemState.attemptType === null || state.done) { return; }
+    var label = gradeLabelFor(key);
+    var interval = intervalFor(key);
+    state.lastGrade = {
+      idx: state.idx,
+      position: state.position,
+      snapshot: JSON.stringify(state.itemState),
+      lang: state.lang,
+      done: state.done
+    };
+    var wasLast = state.position >= TOTAL;
+    if (wasLast) {
+      state.done = true;
+    } else {
+      state.position += 1;
+      state.idx = (state.idx + 1) % items.length;
+      state.itemState = freshState();
+      answerInput.value = '';
+      resetAudio();
+    }
+    renderCard();
+    undoBtn.disabled = false;
+    undoBtn.setAttribute('aria-label', '撤销上次评分：' + label + ' · ' + interval);
+  }
+
+  function undoGrade() {
+    if (!state.lastGrade) { return; }
+    state.idx = state.lastGrade.idx;
+    state.position = state.lastGrade.position;
+    state.itemState = JSON.parse(state.lastGrade.snapshot);
+    state.lang = state.lastGrade.lang;
+    state.done = state.lastGrade.done;
+    state.lastGrade = null;
+    undoBtn.disabled = true;
+    undoBtn.setAttribute('aria-label', '撤销上一次评分');
+    renderCard();
+  }
+
+  function renderHelp() {
+    var item = currentItem();
+    helpHanzi.textContent = item.hanzi;
+    helpPinyin.textContent = item.pinyin;
+    helpGloss.textContent = state.lang === 'en' ? item.en : item.es;
+    helpGloss.setAttribute('lang', state.lang === 'en' ? 'en' : 'es');
+    helpEs.setAttribute('aria-pressed', state.lang === 'es' ? 'true' : 'false');
+    helpEn.setAttribute('aria-pressed', state.lang === 'en' ? 'true' : 'false');
+  }
+
+  function openSheet(sheet, trigger) {
+    closeSheets(false);
+    state.lastTrigger = trigger || null;
+    sheet.hidden = false;
+    var target = sheet.querySelector('[data-close]') || sheet.querySelector('.sheet');
+    if (target) { target.focus(); }
+  }
+
+  function closeSheets(restore) {
+    var wasOpen = !helpSheet.hidden || !settingsSheet.hidden;
+    helpSheet.hidden = true;
+    settingsSheet.hidden = true;
+    if (wasOpen && restore !== false && state.lastTrigger) {
+      var t = state.lastTrigger;
+      state.lastTrigger = null;
+      t.focus();
+    } else {
+      state.lastTrigger = null;
+    }
+  }
+
+  function openHelp(trigger) {
+    if (state.itemState.attemptType === null && !state.done) {
+      state.itemState.helpSeen = true;
+      state.itemState.attemptType = 'help';
+      renderCard();
+    }
+    renderHelp();
+    openSheet(helpSheet, trigger);
+  }
+
+  function openSettings() {
+    var radios = settingsSheet.querySelectorAll('input[name="gradeMode"]');
+    Array.prototype.forEach.call(radios, function (r) {
+      r.checked = r.value === state.gradeMode;
+    });
+    openSheet(settingsSheet, settingsBtn);
+  }
+
+  playBtn.addEventListener('click', function () {
+    if (state.audioPlaying || state.done) { return; }
+    state.audioPlaying = true;
+    state.audioReplays += 1;
+    playBtn.textContent = '播放中…';
+    var totalMs = state.audioSpeed === 0.8 ? 1500 : 1200;
+    clearTimeout(audioTimer);
+    audioStatus.textContent = '播放中… · 已播 ' + state.audioReplays + ' 次';
+    audioTimer = setTimeout(function () {
+      state.audioPlaying = false;
+      playBtn.textContent = '▶ 再播一次';
+      audioStatus.textContent = '播放结束 · 已播 ' + state.audioReplays + ' 次';
+    }, totalMs);
+  });
+  speedBtn.addEventListener('click', function () {
+    state.audioSpeed = state.audioSpeed === 1 ? 0.8 : 1;
+    speedBtn.textContent = state.audioSpeed === 0.8 ? '0.8×' : '1×';
+    speedBtn.setAttribute('aria-pressed', state.audioSpeed === 0.8 ? 'true' : 'false');
+  });
+  submitBtn.addEventListener('click', submitTyped);
+  skipBtn.addEventListener('click', skipCard);
+  answerInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      submitTyped();
+    }
+  });
+  gradeButtons.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.grade-button') : null;
+    if (!btn || btn.disabled) { return; }
+    gradeCurrent(btn.getAttribute('data-grade'));
+  });
+  undoBtn.addEventListener('click', undoGrade);
+  restartBtn.addEventListener('click', function () {
+    state.idx = 0;
+    state.position = START_POS;
+    state.done = false;
+    state.itemState = freshState();
+    state.lastGrade = null;
+    state.lang = 'es';
+    answerInput.value = '';
+    resetAudio();
+    renderCard();
+  });
+  cardHelp.addEventListener('click', function () { openHelp(cardHelp); });
+  settingsBtn.addEventListener('click', openSettings);
+  answerEs.addEventListener('click', function () { state.lang = 'es'; renderCard(); });
+  answerEn.addEventListener('click', function () { state.lang = 'en'; renderCard(); });
+  helpEs.addEventListener('click', function () {
+    state.lang = 'es';
+    renderHelp();
+    if (state.itemState.attemptType !== null) { renderCard(); }
+  });
+  helpEn.addEventListener('click', function () {
+    state.lang = 'en';
+    renderHelp();
+    if (state.itemState.attemptType !== null) { renderCard(); }
+  });
+  Array.prototype.forEach.call(settingsSheet.querySelectorAll('input[name="gradeMode"]'), function (radio) {
+    radio.addEventListener('change', function () {
+      if (!radio.checked) { return; }
+      state.gradeMode = radio.value;
+      renderCard();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (btn) {
+    btn.addEventListener('click', function () { closeSheets(true); });
+  });
+  helpSheet.addEventListener('click', function (e) {
+    if (e.target === helpSheet) { closeSheets(true); }
+  });
+  settingsSheet.addEventListener('click', function (e) {
+    if (e.target === settingsSheet) { closeSheets(true); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && (!helpSheet.hidden || !settingsSheet.hidden)) {
+      closeSheets(true);
+    }
+  });
+
+  promptHanzi.addEventListener('pointerenter', function (e) {
+    if (e.pointerType !== 'mouse') { return; }
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(function () { openHelp(cardHelp); }, 1500);
+  });
+  promptHanzi.addEventListener('pointerleave', function () {
+    clearTimeout(hoverTimer);
+    clearTimeout(holdTimer);
+  });
+  promptHanzi.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') { return; }
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(function () { openHelp(cardHelp); }, 600);
+  });
+  promptHanzi.addEventListener('pointerup', function () { clearTimeout(holdTimer); });
+  promptHanzi.addEventListener('pointercancel', function () { clearTimeout(holdTimer); });
+  promptHanzi.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  window.addEventListener('pointerup', function () { clearTimeout(holdTimer); });
+
+  renderCard();
+  renderHelp();
+})();
+</script>
+</body>
+</html>
