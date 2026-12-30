@@ -718,6 +718,11 @@ function parseReadingSection(section, lines, label, number, sectionPagesMap, man
       break;
     }
   }
+  const pages = sectionPagesMap.get('语音') ?? null;
+  const sourcePage = pages?.book?.[0];
+  if (sourcePage === undefined) {
+    fail(label, section.line, '朗读 Reading aloud: cannot determine sourcePage (missing 语音 page range)');
+  }
   const sentences = table.rows.map((row, index) => {
     const [hanzi, pinyin] = row.cells;
     if (!hanzi || !pinyin) {
@@ -729,10 +734,10 @@ function parseReadingSection(section, lines, label, number, sectionPagesMap, man
       pinyin,
     };
     if (audioRef !== null) sentence.audioRef = audioRef;
+    sentence.sourcePage = sourcePage;
     return sentence;
   });
   if (sentences.length === 0) fail(label, section.line, '朗读 table has no rows');
-  const pages = sectionPagesMap.get('语音') ?? null;
   const sectionOut = { id: 'reading', kind: 'reading', title: '朗读' };
   if (pages) sectionOut.sourcePages = pages;
   sectionOut.itemIds = sentences.map((sentence) => sentence.id);
@@ -1129,6 +1134,10 @@ function parseExercisesSection(section, lines, label, number, manifestFiles, pdf
     else if (hasBlank) type = 'typed-fill';
     else type = 'checklist';
 
+    const itemSourcePage = heading.bookRange?.[0];
+    if (itemSourcePage === undefined) {
+      fail(label, group.line, `exercise "${heading.section}" has no book page for item sourcePage`);
+    }
     const items = [];
     for (const itemNum of itemNums) {
       const bodyItem = bodyItems.get(itemNum);
@@ -1168,6 +1177,7 @@ function parseExercisesSection(section, lines, label, number, manifestFiles, pdf
       if (answer.answerSpanish) item.answerSpanish = answer.answerSpanish;
       if (answer.explanation) item.explanation = answer.explanation;
       item.spotCheck = answer.spotCheck;
+      item.sourcePage = itemSourcePage;
       items.push(item);
     }
 

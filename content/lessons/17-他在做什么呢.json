@@ -1003,133 +1003,155 @@
       "id": "sent-17-01",
       "hanzi": "林老师教我们听力（直接宾语重读）",
       "pinyin": "Lín lǎoshī jiāo wǒmen tīnglì",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-02",
       "hanzi": "姐姐给我一本词典（直接宾语重读）",
       "pinyin": "Jiějie gěi wǒ yì běn cídiǎn",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-03",
       "hanzi": "你常去图书馆吧？（降调 ↘）",
       "pinyin": "Nǐ cháng qù túshūguǎn ba?",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-04",
       "hanzi": "你跟我一起去吧。（降调 ↘）",
       "pinyin": "Nǐ gēn wǒ yìqǐ qù ba.",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-05",
       "hanzi": "怎么去",
       "pinyin": "zěnme qù",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-06",
       "hanzi": "怎么走",
       "pinyin": "zěnme zǒu",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-07",
       "hanzi": "怎么写",
       "pinyin": "zěnme xiě",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-08",
       "hanzi": "怎么读",
       "pinyin": "zěnme dú",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-09",
       "hanzi": "怎么用",
       "pinyin": "zěnme yòng",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-10",
       "hanzi": "怎么坐车",
       "pinyin": "zěnme zuò chē",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-11",
       "hanzi": "他在听音乐",
       "pinyin": "Tā zài tīng yīnyuè",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-12",
       "hanzi": "我在看信",
       "pinyin": "Wǒ zài kàn xìn",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-13",
       "hanzi": "他在看电视",
       "pinyin": "Tā zài kàn diànshì",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-14",
       "hanzi": "正在写信呢",
       "pinyin": "Zhèngzài xiě xìn ne",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-15",
       "hanzi": "正在发微信呢",
       "pinyin": "Zhèngzài fā wēixìn ne",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-16",
       "hanzi": "正在买东西呢",
       "pinyin": "Zhèngzài mǎi dōngxi ne",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-17",
       "hanzi": "正看电视呢",
       "pinyin": "Zhèng kàn diànshì ne",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-18",
       "hanzi": "正听录音呢",
       "pinyin": "Zhèng tīng lùyīn ne",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-19",
       "hanzi": "正跟朋友聊天儿呢",
       "pinyin": "Zhèng gēn péngyou liáotiānr ne",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-20",
       "hanzi": "王老师教我们语法",
       "pinyin": "Wáng lǎoshī jiāo wǒmen yǔfǎ",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-21",
       "hanzi": "我问你一个问题",
       "pinyin": "Wǒ wèn nǐ yí ge wèntí",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     },
     {
       "id": "sent-17-22",
       "hanzi": "姐姐给我一本词典",
       "pinyin": "Jiějie gěi wǒ yì běn cídiǎn",
-      "audioRef": "17-4.mp3"
+      "audioRef": "17-4.mp3",
+      "sourcePage": 20
     }
   ],
   "languagePoints": [
@@ -1361,7 +1383,8 @@
             "地理"
           ],
           "explanation": "书只印拼音，汉字为本文件转写；shuǐdiàn 转写为「水电」属于猜测，标记 `unverified`。陷阱是 z/zh、shí/shí、shū/shuǐ、yīn/Yīng、tǐ/dì 的声母与声调对立，须成对对比读，不是词义练习。",
-          "spotCheck": "unverified"
+          "spotCheck": "unverified",
+          "sourcePage": 21
         },
         {
           "id": "ex-17-1-item-2",
@@ -1374,7 +1397,8 @@
             "公共场所"
           ],
           "explanation": "书只印拼音，四个汉字写法为本文件据词义转写，标记 `unverified`；练习目标是连读（三、四音节连读与「gōng-」序列），不是拼写。",
-          "spotCheck": "unverified"
+          "spotCheck": "unverified",
+          "sourcePage": 21
         },
         {
           "id": "ex-17-1-item-3",
@@ -1385,7 +1409,8 @@
             "见「朗读 Reading aloud」表（书上 20 个朗读条目 + 五 语音的两个重音句和两个降调句）"
           ],
           "explanation": "朗读题无唯一文字答案；要按 17-4.mp3 跟读，注意「怎么 + 动词」组合，正/正在 + 动词 + 呢 句型，双宾语句直接宾语重读，以及句尾「吧」的降调。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 21
         }
       ]
     },
@@ -1420,7 +1445,8 @@
           "answerPinyin": "Tā zài tīng yīnyuè ne.",
           "answerSpanish": "Está escuchando música.",
           "explanation": "替换项直接换入「在 + 动词 + 宾语 + 呢」；注意 读课文（dú kèwén）不是 看课文。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 22
         },
         {
           "id": "ex-17-2-item-2",
@@ -1443,7 +1469,8 @@
           "answerPinyin": "Wǒ qù de shíhou, tā zhèngzài kàn zhàopiàn ne.",
           "answerSpanish": "Cuando llegué, él estaba mirando fotos.",
           "explanation": "陷阱：主语是叙事的「我」，被问的是「他」，替换项要接在「他正在……呢」里，不能换成「我」。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 22
         },
         {
           "id": "ex-17-2-item-3",
@@ -1464,7 +1491,8 @@
           "answerPinyin": "Zuò chē qù ba.",
           "answerSpanish": "Vamos en colectivo.",
           "explanation": "全部用「替换项 + 去吧」的祈使式；「走路」本身已含「走」，别再加「坐」（*坐走路）。补充生词 打的 dǎ dī 是口语，正式说法是 坐出租车。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 22
         },
         {
           "id": "ex-17-2-item-4",
@@ -1483,7 +1511,8 @@
           "answerPinyin": "Wáng lǎoshī jiāo wǒmen yǔfǎ.",
           "answerSpanish": "El profesor Wang nos enseña gramática.",
           "explanation": "双宾语句：第一个宾语指人（我们），第二个指事物；问句用「她教我们听力」，答句主语换老师。注意 教 作「enseñar」读 jiāo（jiào 是名词义「enseñanza」，如 教育）。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 22
         }
       ]
     },
@@ -1516,7 +1545,8 @@
           "answerPinyin": "Lín lǎoshī jiāo wǒmen yuèdú hé tīnglì.",
           "answerSpanish": "La profesora Lin nos enseña lectura y comprensión auditiva.",
           "explanation": "双宾语句；「和」连接并列的两个直接宾语，必须放在「我们」之后。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 23
         },
         {
           "id": "ex-17-3-item-2",
@@ -1536,7 +1566,8 @@
           "answerPinyin": "Wǒ bàba gěi wǒ yì běn cídiǎn.",
           "answerSpanish": "Mi papá me da un diccionario.",
           "explanation": "主语是「我爸爸」整体；给 + 人 + 事物；「一本」是「词典」的量词短语。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 23
         },
         {
           "id": "ex-17-3-item-3",
@@ -1556,7 +1587,8 @@
           "answerPinyin": "Wǒmen chángcháng wèn lǎoshī wèntí.",
           "answerSpanish": "Nosotros le preguntamos seguido al profesor.",
           "explanation": "常常 是状语，紧贴动词前；问 带双宾语（老师 + 问题）。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 23
         },
         {
           "id": "ex-17-3-item-4",
@@ -1576,7 +1608,8 @@
           "answerPinyin": "Wǒ chángcháng huídá lǎoshī de wèntí.",
           "answerSpanish": "Yo respondo seguido las preguntas del profesor.",
           "explanation": "陷阱：「的」把「老师的问题」变成偏正短语（定语 + 中心语），所以这里只能排成「回答 + 老师的问题」，不能排成双宾语「回答老师问题」。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 23
         },
         {
           "id": "ex-17-3-item-5",
@@ -1597,7 +1630,8 @@
           "answerPinyin": "Wǒ zài túshūguǎn jiè yì běn Zhōngwén shū.",
           "answerSpanish": "Pido prestado un libro en chino en la biblioteca.",
           "explanation": "陷阱：书上印的词表里没有「在」（原条目为「（5）我　中文　图书馆　一本　借　书」）。按本课语法（在 + 地点 + 动词，介词短语在动词前），正确的句子是 我在图书馆借一本中文书；印出来的词表缺「在」，几乎可以肯定是第三版的排印错误（errata）。若严格只用印出的六个词，组不出合语法的句子，所以这里按补出「在」作答。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 23
         },
         {
           "id": "ex-17-3-item-6",
@@ -1620,7 +1654,8 @@
           "answerPinyin": "Tā zhèng xiǎng qù shūdiàn mǎi 《Hàn-Yīng Cídiǎn》 ne.",
           "answerSpanish": "Justo está pensando en ir a la librería a comprar el 《Diccionario chino-inglés》.",
           "explanation": "正 + 想（能愿动词）+ 去书店 + 买《汉英词典》 + 呢；「呢」收在句尾，标志进行/当前意向，不能插在中间。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 23
         }
       ]
     },
@@ -1645,7 +1680,8 @@
             "复习汉字"
           ],
           "explanation": "复习 是及物动词，宾语是学过的内容（名词短语），不用双宾语。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 23
         },
         {
           "id": "ex-17-4-item-2",
@@ -1658,7 +1694,8 @@
             "预习新词"
           ],
           "explanation": "预习 与 复习 相对：前者是课前，后者是课后。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 23
         },
         {
           "id": "ex-17-4-item-3",
@@ -1671,7 +1708,8 @@
             "看电影"
           ],
           "explanation": "看 的宾语范围很广；「看 + 书」汉语说 看书（不是 *读看电视 之类的混搭）。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 23
         },
         {
           "id": "ex-17-4-item-4",
@@ -1684,7 +1722,8 @@
             "教汉语"
           ],
           "explanation": "陷阱：教 是双宾动词，前两个答案用双宾语（人 + 事物）；后两个用单宾语也可，但写成双宾语更符合本课句型。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 23
         },
         {
           "id": "ex-17-4-item-5",
@@ -1697,7 +1736,8 @@
             "听广播"
           ],
           "explanation": "听 后接声音类名词；「听课文」即听课文录音，符合课文语境。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 23
         },
         {
           "id": "ex-17-4-item-6",
@@ -1710,7 +1750,8 @@
             "坐出租车"
           ],
           "explanation": "坐 作动词表示「乘（交通工具）」时直接接交通工具名词；也可以说 打的（dǎ dī），但不能说 *坐走路。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 23
         }
       ]
     },
@@ -1735,7 +1776,8 @@
           "answerPinyin": "Tā zhèngzài kàn shū.",
           "answerSpanish": "Él está leyendo un libro.",
           "explanation": "图（1）无印刷图注；据画（男子在书架旁捧书）推断，`unverified`。可接受 他正在看一本书。",
-          "spotCheck": "unverified"
+          "spotCheck": "unverified",
+          "sourcePage": 24
         },
         {
           "id": "ex-17-5-item-2",
@@ -1748,7 +1790,8 @@
           "answerPinyin": "Tā zhèngzài kàn bàozhǐ.",
           "answerSpanish": "Ella está leyendo el diario.",
           "explanation": "图注印刷为「报纸（bàozhǐ, newspaper）」，动词用 看。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 24
         },
         {
           "id": "ex-17-5-item-3",
@@ -1761,7 +1804,8 @@
           "answerPinyin": "Tāmen zhèngzài tiào wǔ.",
           "answerSpanish": "Ellos están bailando.",
           "explanation": "图注「跳舞（tiào wǔ, to dance）」，两人用 他们。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 24
         },
         {
           "id": "ex-17-5-item-4",
@@ -1774,7 +1818,8 @@
           "answerPinyin": "Tā zhèngzài chàng gē.",
           "answerSpanish": "Ella está cantando.",
           "explanation": "图注「唱歌（chàng gē, to sing）」，拿话筒 → 唱歌。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 24
         },
         {
           "id": "ex-17-5-item-5",
@@ -1787,7 +1832,8 @@
           "answerPinyin": "Tā zhèngzài hē chá.",
           "answerSpanish": "Él está tomando té.",
           "explanation": "图（5）无印刷图注；画中墙上挂「茶」字卷轴、男子端小杯 → 喝茶，`unverified`（「茶 chá」从图上可读，动词为推断）。",
-          "spotCheck": "unverified"
+          "spotCheck": "unverified",
+          "sourcePage": 24
         },
         {
           "id": "ex-17-5-item-6",
@@ -1800,7 +1846,8 @@
           "answerPinyin": "Tā zhèngzài shuìjiào.",
           "answerSpanish": "Ella está durmiendo.",
           "explanation": "图（6）无印刷图注；画中人物盖被卧床 → 睡觉，`unverified`。",
-          "spotCheck": "unverified"
+          "spotCheck": "unverified",
+          "sourcePage": 24
         },
         {
           "id": "ex-17-5-item-7",
@@ -1813,7 +1860,8 @@
           "answerPinyin": "Tā zhèngzài zhào xiàng.",
           "answerSpanish": "Él está sacando fotos.",
           "explanation": "图注「照相（zhào xiàng, to take pictures）」。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 24
         },
         {
           "id": "ex-17-5-item-8",
@@ -1826,7 +1874,8 @@
           "answerPinyin": "Tāmen zhèngzài yóuyǒng.",
           "answerSpanish": "Ellos están nadando.",
           "explanation": "图注「游泳（yóu yǒng, to swim）」；画中只见一人，也可答 他正在游泳。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 24
         },
         {
           "id": "ex-17-5-item-9",
@@ -1838,7 +1887,8 @@
           ],
           "answerPinyin": "Tāmen zhèngzài diǎn cài.",
           "explanation": "图（9）无印刷图注；画中二人在饭桌旁、桌上摆菜、一人抬手向菜盘 → 点菜 或 吃饭 皆可，`unverified`。",
-          "spotCheck": "unverified"
+          "spotCheck": "unverified",
+          "sourcePage": 24
         },
         {
           "id": "ex-17-5-item-10",
@@ -1851,7 +1901,8 @@
           "answerPinyin": "Tā zhèngzài chī fàn.",
           "answerSpanish": "Ella está comiendo.",
           "explanation": "图（10）无印刷图注；画中女子端碗拿筷、桌上有菜 → 吃饭，`unverified`。",
-          "spotCheck": "unverified"
+          "spotCheck": "unverified",
+          "sourcePage": 24
         }
       ]
     },
@@ -1876,7 +1927,8 @@
           "answerPinyin": "Zhège xīngqīliù wǒ yào qù shūdiàn.",
           "answerSpanish": "Este sábado voy a ir a la librería.",
           "explanation": "问「去哪儿」，答地点；也可答 我要去图书馆 / 我要去公园。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 25
         },
         {
           "id": "ex-17-6-item-2",
@@ -1889,7 +1941,8 @@
           "answerPinyin": "Wǒ xiǎng shàngwǔ qù.",
           "answerSpanish": "Quiero ir por la mañana.",
           "explanation": "问「什么时候」，时间词放在动词前（上午 / 下午 / 晚上）。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 25
         },
         {
           "id": "ex-17-6-item-3",
@@ -1902,7 +1955,8 @@
           "answerPinyin": "Wǒ xiǎng zuò chē qù.",
           "answerSpanish": "Quiero ir en transporte.",
           "explanation": "问「怎么去」，答「坐 + 交通工具 + 去」（或 骑车去 / 走路去）。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 25
         },
         {
           "id": "ex-17-6-item-4",
@@ -1915,7 +1969,8 @@
           "answerPinyin": "Wǒ yào gēn wǒ de péngyou yìqǐ qù.",
           "answerSpanish": "Voy con mi amigo.",
           "explanation": "问「跟谁一起去」，用「跟 + 人 + 一起 + 动词」。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 25
         },
         {
           "id": "ex-17-6-item-5",
@@ -1928,7 +1983,8 @@
           "answerPinyin": "Wǎnshang wǒ xiǎng zài shítáng chīfàn.",
           "answerSpanish": "A la noche quiero comer en el comedor.",
           "explanation": "问「在哪儿」，用「在 + 地点 + 动词」的介词短语前置。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 25
         },
         {
           "id": "ex-17-6-item-6",
@@ -1941,7 +1997,8 @@
           "answerPinyin": "Wǒ xiànzài zài dàxué xuéxí Hànyǔ.",
           "answerSpanish": "Ahora estudio chino en la universidad.",
           "explanation": "两个「在」缺一不可：我现在（时间）+ 在大学（地点）+ 学习汉语；这正是 组句 第（5）题的「在 + 地点 + 动词」结构。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 25
         },
         {
           "id": "ex-17-6-item-7",
@@ -1954,7 +2011,8 @@
           "answerPinyin": "Wǒmen yǒu liǎng ge lǎoshī.",
           "answerSpanish": "Tenemos dos profesores.",
           "explanation": "问「几个」要用数量词回答；老师 的量词是 个。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 25
         },
         {
           "id": "ex-17-6-item-8",
@@ -1967,7 +2025,8 @@
           "answerPinyin": "Lín lǎoshī jiāo wǒmen kèwén hé yǔfǎ.",
           "answerSpanish": "La profesora Lin nos enseña el texto y la gramática.",
           "explanation": "双宾语句：主语（谁）+ 教 + 我们 + 课文和语法。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 25
         }
       ]
     },
@@ -1994,7 +2053,8 @@
           "answerPinyin": "Xíng.",
           "answerSpanish": "Dale, está bien.",
           "explanation": "「吧」的问句/祈使句用降调读；同意时说 行 / 好 / 好吧，不说 *是。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 25
         },
         {
           "id": "ex-17-7-item-2",
@@ -2009,7 +2069,8 @@
           "answerPinyin": "Duìbuqǐ, xiàwǔ wǒ yǒu shìr. Míngtiān qù, xíng ma?",
           "answerSpanish": "Perdón, esta tarde tengo algo que hacer. ¿Vamos mañana?",
           "explanation": "拒绝时先说「对不起」再给理由（我有事儿）并提议替代时间；「明天去，行吗？」用「行」征求同意，与注释 2 呼应。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 25
         }
       ]
     },
@@ -2034,7 +2095,8 @@
           "answerPinyin": "Mǎlì lái zhǎo wǒ de shíhou, wǒ zhèngzài tīng kèwén lùyīn. Tā shuō xiàwǔ yào qù shūdiàn mǎi shū. Wǒ yě yǒu shìr qù shūdiàn, wǒmen yìqǐ qù. Tā zěnme qù? Zuò chē tài jǐ, qí chē qù bǐjiào hǎo. Xiàwǔ wǒmen yìqǐ qí chē qù shūdiàn.",
           "answerSpanish": "Cuando María vino a buscarme, yo estaba escuchando la grabación del texto. Dijo que a la tarde iba a la librería a comprar un libro. Yo también tenía que ir a la librería; vamos juntos. ¿Cómo va? El transporte está demasiado lleno; ir en bicicleta es mejor. A la tarde fuimos juntos a la librería en bicicleta.",
           "explanation": "复述必须用第一人称「我」（原文是迈克/爱德华式叙述的口吻），并且保留 在/正在……呢（当时正在做的事）和「怎么去」的问答结构。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 26
         },
         {
           "id": "ex-17-8-item-2",
@@ -2047,7 +2109,8 @@
           "answerPinyin": "Mǎlì zhè xuéqī yǒu sì mén kè: zōnghé kè, kǒuyǔ kè, tīnglì kè hé yuèdú kè, méiyǒu wénhuà kè hé tǐyù kè. Lín lǎoshī jiāo tāmen tīnglì hé yuèdú, Wáng lǎoshī jiāo tāmen zōnghé hé kǒuyǔ.",
           "answerSpanish": "María tiene cuatro materias este semestre: chino integral, expresión oral, comprensión auditiva y lectura; no tiene Cultura ni Educación Física. La profesora Lin les enseña auditiva y lectura, y el profesor Wang les enseña integral y oral.",
           "explanation": "陷阱：原文用「她们」（第三人称复数女性，指玛丽和她同学），不是「我们」；数量用「门」作量词。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 26
         }
       ]
     },
@@ -2070,7 +2133,8 @@
           ],
           "answerPinyin": "shè",
           "answerSpanish": "tienda, casa (舍不得 等词的构字)",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 26
         },
         {
           "id": "ex-17-9-item-2",
@@ -2081,7 +2145,8 @@
           ],
           "answerPinyin": "zhèng",
           "answerSpanish": "recto, justo; 正在",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 26
         },
         {
           "id": "ex-17-9-item-3",
@@ -2092,7 +2157,8 @@
           ],
           "answerPinyin": "lù",
           "answerSpanish": "grabar, registrar; 录音",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 26
         },
         {
           "id": "ex-17-9-item-4",
@@ -2103,7 +2169,8 @@
           ],
           "answerPinyin": "jiāo",
           "answerSpanish": "enseñar",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 26
         },
         {
           "id": "ex-17-9-item-5",
@@ -2114,7 +2181,8 @@
           ],
           "answerPinyin": "yuè",
           "answerSpanish": "música (lè 是「alegre」)",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 26
         },
         {
           "id": "ex-17-9-item-6",
@@ -2125,7 +2193,8 @@
           ],
           "answerPinyin": "shì",
           "answerSpanish": "asunto; 事儿",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 26
         },
         {
           "id": "ex-17-9-item-7",
@@ -2136,7 +2205,8 @@
           ],
           "answerPinyin": "xiǎng",
           "answerSpanish": "querer, pensar",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 26
         },
         {
           "id": "ex-17-9-item-8",
@@ -2147,7 +2217,8 @@
           ],
           "answerPinyin": "zuò",
           "answerSpanish": "sentarse; tomar (transporte)",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 26
         },
         {
           "id": "ex-17-9-item-9",
@@ -2158,7 +2229,8 @@
           ],
           "answerPinyin": "jǐ",
           "answerSpanish": "lleno, apretar",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 26
         },
         {
           "id": "ex-17-9-item-10",
@@ -2169,7 +2241,8 @@
           ],
           "answerPinyin": "mén",
           "answerSpanish": "puerta; clasificador de materias",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 26
         },
         {
           "id": "ex-17-9-item-11",
@@ -2180,7 +2253,8 @@
           ],
           "answerPinyin": "kè",
           "answerSpanish": "clase, lección",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 26
         },
         {
           "id": "ex-17-9-item-12",
@@ -2191,7 +2265,8 @@
           ],
           "answerPinyin": "hé",
           "answerSpanish": "juntar, unir; 综合",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 26
         },
         {
           "id": "ex-17-9-item-13",
@@ -2202,7 +2277,8 @@
           ],
           "answerPinyin": "lì",
           "answerSpanish": "fuerza; 听力、体育",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 26
         },
         {
           "id": "ex-17-9-item-14",
@@ -2214,7 +2290,8 @@
           "answerPinyin": "huà",
           "answerSpanish": "-ización, transformar; 文化",
           "explanation": "写汉字题没有判断性答案：按书上的笔顺格描摹即可（书 p.26 印 舍 正 录 教 乐，书 p.27 印 事 想 坐 挤 门 课 合 力 化），须注意 教 的笔顺与 乐/录 的捺笔位置；本表西班牙语释义为参考义，不是书上印的释义。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 26
         }
       ]
     }

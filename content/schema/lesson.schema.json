@@ -250,12 +250,17 @@
     "token": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["surface"],
+      "required": ["surface", "sourcePage"],
       "properties": {
         "surface": {
           "type": "string",
           "minLength": 1,
           "description": "Surface hanzi of the token as printed."
+        },
+        "sourcePage": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Book page of the token."
         },
         "pinyin": {
           "type": "string",
@@ -284,7 +289,7 @@
     "sentence": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "hanzi"],
+      "required": ["id", "hanzi", "sourcePage"],
       "properties": {
         "id": {
           "$ref": "#/$defs/id"
@@ -313,7 +318,7 @@
         "sourcePage": {
           "type": "integer",
           "minimum": 1,
-          "description": "Book page of the sentence, when known (PRD §10.2 traceability)."
+          "description": "Book page of the sentence (PRD §10.2 traceability)."
         },
         "tokens": {
           "type": "array",
@@ -601,7 +606,7 @@
     "exerciseItem": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "prompt", "answer", "accepted", "spotCheck"],
+      "required": ["id", "prompt", "answer", "accepted", "spotCheck", "sourcePage"],
       "properties": {
         "id": {
           "$ref": "#/$defs/id"
@@ -659,7 +664,7 @@
         "sourcePage": {
           "type": "integer",
           "minimum": 1,
-          "description": "Book page of the item when it differs from the exercise sourcePage."
+          "description": "Book page of the exercise item."
         }
       }
     }

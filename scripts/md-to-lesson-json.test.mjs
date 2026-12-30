@@ -18,6 +18,8 @@ const converterCli = path.join(scriptsDir, 'md-to-lesson-json.mjs');
 const validatorCli = path.join(scriptsDir, 'validate-lessons.mjs');
 const lessonMd = path.join(repoRoot, 'content', 'lessons', '17-他在做什么呢.md');
 const lesson17Json = path.join(repoRoot, 'content', 'lessons', '17-他在做什么呢.json');
+const lesson18Md = path.join(repoRoot, 'content', 'lessons', '18-我去超市买东西.md');
+const lesson18Json = path.join(repoRoot, 'content', 'lessons', '18-我去超市买东西.json');
 const manifestPath = path.join(repoRoot, 'content', 'audio', 'manifest.json');
 const malformedFixture = path.join(scriptsDir, '__fixtures__', 'malformed-lesson.md');
 
@@ -38,12 +40,22 @@ function runCli(args) {
   });
 }
 
-function convertRealLesson(t) {
+function convertRealLesson(t, md = lessonMd, outName = '17.json') {
   const dir = scratch(t);
-  const out = path.join(dir, '17.json');
-  const result = runCli([lessonMd, '--out', out]);
+  const out = path.join(dir, outName);
+  const result = runCli([md, '--out', out]);
   assert.equal(result.status, 0, output(result));
   return { out, json: JSON.parse(readFileSync(out, 'utf8')) };
+}
+
+function validateJson(t, json, fileName) {
+  const dir = scratch(t);
+  const file = path.join(dir, fileName);
+  writeFileSync(file, `${JSON.stringify(json, null, 2)}\n`);
+  return spawnSync(process.execPath, [validatorCli, '--file', file], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+  });
 }
 
 test('converts the real lesson-17 markdown into a validator-clean lesson JSON', (t) => {
@@ -159,6 +171,96 @@ test('re-converting lesson 17 produces a JSON byte-identical to the committed fi
     readFileSync(out, 'utf8'),
     readFileSync(lesson17Json, 'utf8'),
   );
+});
+
+test('converts the real lesson-18 markdown into a validator-clean JSON byte-identical to the committed file', (t) => {
+  const { out } = convertRealLesson(t, lesson18Md, '18.json');
+  const validation = spawnSync(process.execPath, [validatorCli, '--file', out], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+  });
+  assert.equal(validation.status, 0, output(validation));
+  assert.match(output(validation), /valid \(0 errors\)/);
+  assert.equal(
+    readFileSync(out, 'utf8'),
+    readFileSync(lesson18Json, 'utf8'),
+  );
+});
+
+test('every sentence and exercise item carries a sourcePage derived from its section', (t) => {
+  for (const [md, outName, expectedSentencePage] of [
+    [lessonMd, '17.json', 20],
+    [lesson18Md, '18.json', 32],
+  ]) {
+    const { json } = convertRealLesson(t, md, outName);
+    const reading = json.sections.find((section) => section.id === 'reading');
+    assert.equal(reading?.sourcePages?.book?.[0], expectedSentencePage);
+    assert.ok(json.sentences.length > 0, `${outName} has no sentences`);
+    for (const sentence of json.sentences) {
+      assert.equal(sentence.sourcePage, expectedSentencePage, `${sentence.id} sourcePage`);
+    }
+    for (const exercise of json.exercises) {
+      assert.ok(exercise.items.length > 0, `${exercise.id} has no items`);
+      for (const item of exercise.items) {
+        assert.equal(item.sourcePage, exercise.sourcePage, `${item.id} sourcePage`);
+      }
+    }
+  }
+});
+
+test('fails loudly when a sentence or exercise item page cannot be derived', (t) => {
+  const dir = scratch(t);
+
+  const noReadingPages = path.join(dir, '17-no-reading-page.md');
+  let md = readFileSync(lessonMd, 'utf8');
+  md = md.replace(/语音 20[–-]21 \/ 38[–-]39\s*·\s*/, '');
+  writeFileSync(noReadingPages, md);
+  const noReadingOut = path.join(dir, '17-no-reading-page.json');
+  const noReadingResult = runCli([noReadingPages, '--out', noReadingOut]);
+  assert.notEqual(noReadingResult.status, 0, output(noReadingResult));
+  assert.match(output(noReadingResult), /cannot determine sourcePage/);
+  assert.ok(!existsSync(noReadingOut), 'should not write output when a page is unknown');
+
+  const noExercisePage = path.join(dir, '17-no-exercise-page.md');
+  md = readFileSync(lessonMd, 'utf8').replace(
+    '### 3 组句 Make sentences (book p.23)',
+    '### 3 组句 Make sentences',
+  );
+  writeFileSync(noExercisePage, md);
+  const noExerciseOut = path.join(dir, '17-no-exercise-page.json');
+  const noExerciseResult = runCli([noExercisePage, '--out', noExerciseOut]);
+  assert.notEqual(noExerciseResult.status, 0, output(noExerciseResult));
+  assert.match(output(noExerciseResult), /has no book page for item sourcePage/);
+  assert.ok(!existsSync(noExerciseOut), 'should not write output when a page is unknown');
+});
+
+test('validator requires sourcePage on sentences, exercise items and tokens', (t) => {
+  const { json } = convertRealLesson(t);
+
+  const missingSentence = structuredClone(json);
+  delete missingSentence.sentences[0].sourcePage;
+  const sentenceResult = validateJson(t, missingSentence, 'missing-sentence-page.json');
+  assert.equal(sentenceResult.status, 1, output(sentenceResult));
+  assert.match(output(sentenceResult), /sentences\[0\]\.sourcePage/);
+
+  const missingItem = structuredClone(json);
+  delete missingItem.exercises[0].items[0].sourcePage;
+  const itemResult = validateJson(t, missingItem, 'missing-item-page.json');
+  assert.equal(itemResult.status, 1, output(itemResult));
+  assert.match(output(itemResult), /exercises\[0\]\.items\[0\]\.sourcePage/);
+
+  const withToken = structuredClone(json);
+  withToken.sentences[0].tokens = [{
+    surface: '他',
+    sourcePage: withToken.sentences[0].sourcePage,
+  }];
+  const tokenOk = validateJson(t, withToken, 'token-with-page.json');
+  assert.equal(tokenOk.status, 0, output(tokenOk));
+
+  delete withToken.sentences[0].tokens[0].sourcePage;
+  const tokenBad = validateJson(t, withToken, 'token-missing-page.json');
+  assert.equal(tokenBad.status, 1, output(tokenBad));
+  assert.match(output(tokenBad), /sentences\[0\]\.tokens\[0\]\.sourcePage/);
 });
 
 test('uses an explicit case-insensitive Title pinyin metadata row when present', (t) => {

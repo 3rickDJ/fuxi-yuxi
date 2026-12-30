@@ -905,103 +905,120 @@
       "id": "sent-18-01",
       "hanzi": "谁明天坐飞机去上海参观？—— '珍妮明天坐飞机去上海参观。",
       "pinyin": "Shéi míngtiān zuò fēijī qù Shànghǎi cānguān? — Zhēnní míngtiān zuò fēijī qù Shànghǎi cānguān.",
-      "audioRef": "18-4.mp3"
+      "audioRef": "18-4.mp3",
+      "sourcePage": 32
     },
     {
       "id": "sent-18-02",
       "hanzi": "珍妮什么时候坐飞机去上海参观？—— 珍妮'明天坐飞机去上海参观。",
       "pinyin": "Zhēnní shénme shíhou zuò fēijī qù Shànghǎi cānguān? — Zhēnní míngtiān zuò fēijī qù Shànghǎi cānguān.",
-      "audioRef": "18-4.mp3"
+      "audioRef": "18-4.mp3",
+      "sourcePage": 32
     },
     {
       "id": "sent-18-03",
       "hanzi": "珍妮明天怎么去上海？—— 珍妮明天'坐飞机去上海。",
       "pinyin": "Zhēnní míngtiān zěnme qù Shànghǎi? — Zhēnní míngtiān zuò fēijī qù Shànghǎi.",
-      "audioRef": "18-4.mp3"
+      "audioRef": "18-4.mp3",
+      "sourcePage": 32
     },
     {
       "id": "sent-18-04",
       "hanzi": "珍妮明天坐飞机去哪儿参观？—— 珍妮明天坐飞机去'上海参观。",
       "pinyin": "Zhēnní míngtiān zuò fēijī qù nǎr cānguān? — Zhēnní míngtiān zuò fēijī qù Shànghǎi cānguān.",
-      "audioRef": "18-4.mp3"
+      "audioRef": "18-4.mp3",
+      "sourcePage": 32
     },
     {
       "id": "sent-18-05",
       "hanzi": "珍妮明天坐飞机去上海做什么？—— 珍妮明天坐飞机去上海'参观。",
       "pinyin": "Zhēnní míngtiān zuò fēijī qù Shànghǎi zuò shénme? — Zhēnní míngtiān zuò fēijī qù Shànghǎi cānguān.",
-      "audioRef": "18-4.mp3"
+      "audioRef": "18-4.mp3",
+      "sourcePage": 32
     },
     {
       "id": "sent-18-06",
       "hanzi": "当老师",
       "pinyin": "dāng lǎoshī",
-      "audioRef": "18-4.mp3"
+      "audioRef": "18-4.mp3",
+      "sourcePage": 32
     },
     {
       "id": "sent-18-07",
       "hanzi": "当大夫",
       "pinyin": "dāng dàifu",
-      "audioRef": "18-4.mp3"
+      "audioRef": "18-4.mp3",
+      "sourcePage": 32
     },
     {
       "id": "sent-18-08",
       "hanzi": "当翻译",
       "pinyin": "dāng fānyì",
-      "audioRef": "18-4.mp3"
+      "audioRef": "18-4.mp3",
+      "sourcePage": 32
     },
     {
       "id": "sent-18-09",
       "hanzi": "当律师",
       "pinyin": "dāng lǜshī",
-      "audioRef": "18-4.mp3"
+      "audioRef": "18-4.mp3",
+      "sourcePage": 32
     },
     {
       "id": "sent-18-10",
       "hanzi": "替朋友借书",
       "pinyin": "tì péngyou jiè shū",
-      "audioRef": "18-4.mp3"
+      "audioRef": "18-4.mp3",
+      "sourcePage": 32
     },
     {
       "id": "sent-18-11",
       "hanzi": "替我还书",
       "pinyin": "tì wǒ huán shū",
-      "audioRef": "18-4.mp3"
+      "audioRef": "18-4.mp3",
+      "sourcePage": 32
     },
     {
       "id": "sent-18-12",
       "hanzi": "给他发微信",
       "pinyin": "gěi tā fā wēixìn",
-      "audioRef": "18-4.mp3"
+      "audioRef": "18-4.mp3",
+      "sourcePage": 32
     },
     {
       "id": "sent-18-13",
       "hanzi": "给代表团当翻译",
       "pinyin": "gěi dàibiǎotuán dāng fānyì",
-      "audioRef": "18-4.mp3"
+      "audioRef": "18-4.mp3",
+      "sourcePage": 32
     },
     {
       "id": "sent-18-14",
       "hanzi": "寄书",
       "pinyin": "jì shū",
-      "audioRef": "18-4.mp3"
+      "audioRef": "18-4.mp3",
+      "sourcePage": 32
     },
     {
       "id": "sent-18-15",
       "hanzi": "寄词典",
       "pinyin": "jì cídiǎn",
-      "audioRef": "18-4.mp3"
+      "audioRef": "18-4.mp3",
+      "sourcePage": 32
     },
     {
       "id": "sent-18-16",
       "hanzi": "寄照片",
       "pinyin": "jì zhàopiàn",
-      "audioRef": "18-4.mp3"
+      "audioRef": "18-4.mp3",
+      "sourcePage": 32
     },
     {
       "id": "sent-18-17",
       "hanzi": "寄中药",
       "pinyin": "jì zhōngyào",
-      "audioRef": "18-4.mp3"
+      "audioRef": "18-4.mp3",
+      "sourcePage": 32
     }
   ],
   "languagePoints": [
@@ -1167,7 +1184,8 @@
             "货车"
           ],
           "explanation": "书只印拼音，汉字为本文件转写；suíbiàn→随便、jiāohuá→狡猾、lǐxìng→理性、huòchē→货车 为推断转写，标记 `unverified`。陷阱是 sh/s、zh/z、un/ui、ǚ/ǐ、uǒ/uò 等音与声调成对对比，须成对朗读，不是词义练习。",
-          "spotCheck": "unverified"
+          "spotCheck": "unverified",
+          "sourcePage": 33
         },
         {
           "id": "ex-18-1-item-2",
@@ -1180,7 +1198,8 @@
             "主席团"
           ],
           "explanation": "书只印拼音，四个汉字写法为本文件据词义转写，其中 旅游团 与 主席团 不在本课生词表，均标记 `unverified`；练习目标是三音节、四音节连读（团 tuán 作后缀）。",
-          "spotCheck": "unverified"
+          "spotCheck": "unverified",
+          "sourcePage": 33
         },
         {
           "id": "ex-18-1-item-3",
@@ -1191,7 +1210,8 @@
             "见「朗读 Reading aloud」表（书上 五 语音 5 组逻辑重音问答 + 练习 1（3）12 个朗读短语）"
           ],
           "explanation": "朗读题无唯一文字答案；要按 18-4.mp3 跟读，注意逻辑重音位置随问句焦点变化（'珍妮、'明天、'坐飞机、'上海、'参观），以及 当翻译、替我还书、给代表团当翻译 的连动结构。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 33
         }
       ]
     },
@@ -1232,7 +1252,8 @@
             "¿A dónde van mañana los estudiantes extranjeros"
           ],
           "explanation": "替换主语时保持「去哪儿」和答句「去上海（他们明天去上海）」；玛丽和麦克、留学生都是复数用 他们，注意不说 *他们们。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 33
         },
         {
           "id": "ex-18-2-item-2",
@@ -1261,7 +1282,8 @@
             "¿Qué vas a hacer a la librería"
           ],
           "explanation": "全部是「去 + 地方 + 做什么（目的）」的连动句；答句 B 先给动词短语，括号里给出完整句（我去 + 地方 + 目的）。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 33
         },
         {
           "id": "ex-18-2-item-3",
@@ -1290,7 +1312,8 @@
             "¿Cómo trabajan"
           ],
           "explanation": "这里替换的是「方式」：坐车、骑车、用微信、听录音、用电脑都放在动词前；「联系」「练听力」「工作」不是「去 + 地方」，问句相应改为「怎么 + 动词」。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 33
         },
         {
           "id": "ex-18-2-item-4",
@@ -1324,7 +1347,8 @@
             "¿Nos hacés de intérprete un rato"
           ],
           "explanation": "请求用「……，行吗？」；答应统一用注释 ② 的「没问题」（也可说 行）。注意 帮 + 人 + 动词 vs 给 + 人 + 动词 的搭配：帮 强调帮忙，给 强调为某人做。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 33
         },
         {
           "id": "ex-18-2-item-5",
@@ -1348,7 +1372,8 @@
             "¿Ella traduce al chino o al inglés"
           ],
           "explanation": "选择问句用「A 还是 B？」；B 答句只选一个选项（也可选后项：用手机上网、去图书馆、用英语翻译）。陷阱：回宿舍 是动宾结构，不能加 去（不说 *去回宿舍）。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 33
         }
       ]
     },
@@ -1372,7 +1397,8 @@
           "answerPinyin": "huàn",
           "answerSpanish": "cambiar (dinero)",
           "explanation": "我去银行换钱。 银行 的常见动作是 换钱；词库中只有 换 合适。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 35
         },
         {
           "id": "ex-18-3-item-2",
@@ -1384,7 +1410,8 @@
           "answerPinyin": "gěi",
           "answerSpanish": "para; a favor de",
           "explanation": "下午老师来给我辅导。 「给 + 人 + 动词」表示服务对象；陷阱：不能填「代表」或「当」。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 35
         },
         {
           "id": "ex-18-3-item-3",
@@ -1396,7 +1423,8 @@
           "answerPinyin": "shùnbiàn",
           "answerSpanish": "de paso",
           "explanation": "你顺便给我买本《读者》，好吗？ 顺便 修饰「给我买本《读者》」，表示顺路、附带做。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 35
         },
         {
           "id": "ex-18-3-item-4",
@@ -1408,7 +1436,8 @@
           "answerPinyin": "yòng",
           "answerSpanish": "usar",
           "explanation": "我用手机跟爸爸妈妈网上聊天儿。 「用 + 工具 + 动词」表示方式。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 35
         },
         {
           "id": "ex-18-3-item-5",
@@ -1420,7 +1449,8 @@
           "answerPinyin": "huā",
           "answerSpanish": "flor",
           "explanation": "这些花很香。 这些 + 名词 + 很香；花 是名词。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 35
         },
         {
           "id": "ex-18-3-item-6",
@@ -1432,7 +1462,8 @@
           "answerPinyin": "dàibiǎo",
           "answerSpanish": "representante",
           "explanation": "我跟代表团一起去上海参观。 陷阱：空格后已有「团」，只能填「代表」组成 代表团，不能填「参观团」等整词。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 35
         },
         {
           "id": "ex-18-3-item-7",
@@ -1444,7 +1475,8 @@
           "answerPinyin": "zuò",
           "answerSpanish": "tomar (transporte)",
           "explanation": "他们坐飞机去北京旅行。 「坐 + 交通工具 + 去」表示方式。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 35
         },
         {
           "id": "ex-18-3-item-8",
@@ -1456,7 +1488,8 @@
           "answerPinyin": "dāng",
           "answerSpanish": "actuar como, servir de",
           "explanation": "我给代表团当翻译。 「给 + 人/团 + 当 + 职务」表示担任。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 35
         }
       ]
     },
@@ -1492,7 +1525,8 @@
           "answerPinyin": "Xiàwǔ wǒ gēn péngyou yìqǐ qù shāngdiàn mǎi dōngxi.",
           "answerSpanish": "Esta tarde voy con mi amigo a la tienda a comprar cosas.",
           "explanation": "时间词 下午 可在主语前；「跟 + 人 + 一起 + 去 + 地方 + 买东西」连动句；也可说 我跟朋友下午一起去商店买东西。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 35
         },
         {
           "id": "ex-18-4-item-2",
@@ -1514,7 +1548,8 @@
           "answerPinyin": "Dàibiǎotuán míngtiān zuò fēijī qù Shànghǎi cānguān.",
           "answerSpanish": "La delegación va mañana en avión a Shanghai de visita.",
           "explanation": "主语 + 时间 + 方式（坐飞机）+ 去 + 地方 + 目的（参观）；也可把 明天 放在句首。陷阱：不能排成 *代表团坐飞机去上海参观明天。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 35
         },
         {
           "id": "ex-18-4-item-3",
@@ -1534,7 +1569,8 @@
           "answerPinyin": "Tā gěi dàibiǎotuán dāng fānyì.",
           "answerSpanish": "Ella les hace de intérprete a la delegación.",
           "explanation": "「给 + 对象 + 当 + 职务」；给 短语在动词 当 前。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 35
         },
         {
           "id": "ex-18-4-item-4",
@@ -1555,7 +1591,8 @@
           "answerPinyin": "Wǒ qù Shànghǎi kàn yí ge péngyou.",
           "answerSpanish": "Voy a Shanghai a visitar a un amigo.",
           "explanation": "去 + 地方 + 目的动词（看朋友）；数量短语「一个」放在 朋友 前。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 35
         },
         {
           "id": "ex-18-4-item-5",
@@ -1575,7 +1612,8 @@
           "answerPinyin": "Tián Fāng cháng shàngwǎng chá zīliào.",
           "answerSpanish": "Tian Fang a menudo navega en internet para buscar información.",
           "explanation": "常 是副词，放在动词短语前；连动结构 上网 + 查资料。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 35
         },
         {
           "id": "ex-18-4-item-6",
@@ -1596,7 +1634,8 @@
           "answerPinyin": "Tā yòng wēixìn gēn péngyou liáotiānr.",
           "answerSpanish": "Ella charla con sus amigos usando WeChat.",
           "explanation": "方式短语 用微信 在前，「跟 + 人 + 聊天儿」在后；也可说 她跟朋友用微信聊天儿。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 35
         },
         {
           "id": "ex-18-4-item-7",
@@ -1616,7 +1655,8 @@
           "answerPinyin": "Wǒ cháng shàngwǎng mǎi shū.",
           "answerSpanish": "Yo a menudo compro libros por internet.",
           "explanation": "常 + 上网 + 买书（连动，目的）；不能把 常 放到句末。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 35
         },
         {
           "id": "ex-18-4-item-8",
@@ -1637,7 +1677,8 @@
           "answerPinyin": "Wǒ hé Zhāng Dōng qí chē qù shūdiàn.",
           "answerSpanish": "Zhang Dong y yo vamos en bicicleta a la librería.",
           "explanation": "和 连接并列主语；骑车 是方式短语，放在 去书店 前。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 35
         }
       ]
     },
@@ -1662,7 +1703,8 @@
           "answerPinyin": "Tā qù túshūguǎn jiè shū.",
           "answerSpanish": "Ella va a la biblioteca a pedir libros prestados.",
           "explanation": "连动句顺序是「去 + 地方 + 做什么」；原句把目的「借书」放到「去图书馆」前，语序错误。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 36
         },
         {
           "id": "ex-18-5-item-2",
@@ -1675,7 +1717,8 @@
           "answerPinyin": "Wǒmen yòng Hànyǔ gēn Zhōngguó péngyou liáotiānr.",
           "answerSpanish": "Nosotros charlamos en chino con amigos chinos.",
           "explanation": "方式短语 用汉语 必须在动词「聊天儿」前，不能放到句末；也可说 我们跟中国朋友用汉语聊天儿。 陷阱。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 36
         },
         {
           "id": "ex-18-5-item-3",
@@ -1688,7 +1731,8 @@
           "answerPinyin": "Wǒ qù bàngōngshì zhǎo Wáng lǎoshī.",
           "answerSpanish": "Voy a la oficina a buscar a la profesora Wang.",
           "explanation": "「去 + 地方 + 找 + 人」；原句「我找王老师去办公室」把目的和地点颠倒，语序错误。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 36
         },
         {
           "id": "ex-18-5-item-4",
@@ -1701,7 +1745,8 @@
           "answerPinyin": "Nǐ qù nǎr kàn diànyǐng?",
           "answerSpanish": "¿Adónde vas a ver una película?",
           "explanation": "疑问词「哪儿」作处所宾语要紧跟在「去」后、目的动词「看电影」前；不能放在句末。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 36
         },
         {
           "id": "ex-18-5-item-5",
@@ -1714,7 +1759,8 @@
           "answerPinyin": "Wǒmen dōu lái Zhōngguó xuéxí Hànyǔ.",
           "answerSpanish": "Todos venimos a China a estudiar chino.",
           "explanation": "「来 + 地方 + 目的」；「都」放在动词前。原句目的「学习汉语」跑到「来中国」前，语序错误。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 36
         },
         {
           "id": "ex-18-5-item-6",
@@ -1727,7 +1773,8 @@
           "answerPinyin": "Zhēnní zuò huǒchē qù Shànghǎi.",
           "answerSpanish": "Jenny va en tren a Shanghai.",
           "explanation": "方式短语 坐火车 放在「去上海」前；原句「去上海坐火车」像是先说动作再补方式，语序错误。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 36
         }
       ]
     },
@@ -1752,7 +1799,8 @@
           "answerPinyin": "Màikè bù cháng qù túshūguǎn jiè shū.",
           "answerSpanish": "Mike no va seguido a la biblioteca a pedir libros prestados.",
           "explanation": "「去 + 地方 + 借书」；图书馆 对应 借书。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 37
         },
         {
           "id": "ex-18-6-item-2",
@@ -1765,7 +1813,8 @@
           "answerPinyin": "Tā lái Zhōngguó xuéxí Hànyǔ.",
           "answerSpanish": "Ella viene a China a estudiar chino.",
           "explanation": "「来 + 地方 + 学习汉语」；与语法例句一致。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 37
         },
         {
           "id": "ex-18-6-item-3",
@@ -1778,7 +1827,8 @@
           "answerPinyin": "Wǒmen chángcháng qù chāoshì mǎi dōngxi.",
           "answerSpanish": "Nosotros vamos seguido al supermercado a comprar cosas.",
           "explanation": "超市 对应 买东西；连动句目的。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 37
         },
         {
           "id": "ex-18-6-item-4",
@@ -1791,7 +1841,8 @@
           "answerPinyin": "Wǒ gēn Mǎlì qù shūdiàn mǎi cídiǎn.",
           "answerSpanish": "Voy con María a la librería a comprar un diccionario.",
           "explanation": "书店 对应 买词典。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 37
         },
         {
           "id": "ex-18-6-item-5",
@@ -1804,7 +1855,8 @@
           "answerPinyin": "Shānběn xiǎng qù Běijīng lǚxíng.",
           "answerSpanish": "Yamamoto quiere ir a Pekín de viaje.",
           "explanation": "北京 对应 旅行；想去 + 地点 + 目的。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 37
         },
         {
           "id": "ex-18-6-item-6",
@@ -1817,7 +1869,8 @@
           "answerPinyin": "Mǎlì zhōngwǔ yào qù yínháng huàn qián.",
           "answerSpanish": "María va al mediodía al banco a cambiar dinero.",
           "explanation": "银行 对应 换钱；时间 中午 在动词短语前。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 37
         },
         {
           "id": "ex-18-6-item-7",
@@ -1830,7 +1883,8 @@
           "answerPinyin": "Wǒ yào qù bàngōngshì zhǎo lǎoshī.",
           "answerSpanish": "Voy a la oficina a buscar al profesor.",
           "explanation": "办公室 对应 找老师。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 37
         },
         {
           "id": "ex-18-6-item-8",
@@ -1843,7 +1897,8 @@
           "answerPinyin": "Tián Fāng shàngwǎng shōufā yóujiàn.",
           "answerSpanish": "Tian Fang navega en internet para enviar y recibir correos.",
           "explanation": "陷阱：「收发」的宾语直接是 邮件（收发邮件），不是「寄邮件」；B 中的「寄包裹」留给邮局 第 9 题。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 37
         },
         {
           "id": "ex-18-6-item-9",
@@ -1856,7 +1911,8 @@
           "answerPinyin": "Zhāng Dōng yào qù yóujú jì bāoguǒ.",
           "answerSpanish": "Zhang Dong va a la oficina de correos a enviar un paquete.",
           "explanation": "邮局 对应 寄包裹；「寄包裹（bāoguǒ, package）」按书上补充注音。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 37
         },
         {
           "id": "ex-18-6-item-10",
@@ -1869,7 +1925,8 @@
           "answerPinyin": "Míngtiān liúxuéshēng qù bówùguǎn cānguān.",
           "answerSpanish": "Mañana los estudiantes extranjeros van al museo de visita.",
           "explanation": "博物馆 对应 参观；时间 明天 在句首或主语后均可，留学生 本身表复数。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 37
         }
       ]
     },
@@ -1896,7 +1953,8 @@
           "answerPinyin": "Shénme shìr?",
           "answerSpanish": "¿Qué asunto? (¿de qué se trata?)",
           "explanation": "第一个空回应「替我办件事儿，行吗？」用「什么事儿？」问具体内容；第二个空答应「帮我买一本杂志」用「没问题」（或 行 / 好吧）。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 37
         },
         {
           "id": "ex-18-7-item-2",
@@ -1915,7 +1973,8 @@
           "answerPinyin": "Nǐ míngtiān qù nǎr?",
           "answerSpanish": "¿Adónde vas mañana?",
           "explanation": "根据答句反推问句：我明天去北京→问 去哪儿；坐飞机去→问 怎么去；不，我跟代表团一起去→必须是一般疑问句（一个人去吗），不能用「谁」；星期一回来→问 什么时候回来。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 37
         }
       ]
     },
@@ -1946,7 +2005,8 @@
             "Profesor, ¿cómo se dice “appointment” en chino"
           ],
           "explanation": "请教用「怎么读 / 怎么说」；书上印的是示范对话，注意 读“xiè” 与 说“约会” 的动词搭配。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 38
         },
         {
           "id": "ex-18-8-item-2",
@@ -1965,7 +2025,8 @@
             "¿Puedo usar un momento tu celular"
           ],
           "explanation": "请求用「……，行吗？」或「可以……吗？」；答应用 行 / 可以；与注释 ② 的「没问题」同属答应请求的表达。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 38
         }
       ]
     },
@@ -1989,7 +2050,8 @@
           "answerPinyin": "Yí ge wàimào dàibiǎotuán lái Zhōngguó cānguān. Míngtiān wǒ yào gēn tāmen yìqǐ qù Shànghǎi, gěi tāmen dāng fānyì. Wǒmen zuò fēijī qù, bā hào huílai. Wǒ qǐng Mǎlì bāng wǒ jiāo yíxiàr huā, tā shuō: “Xíng, méi wèntí.”",
           "answerSpanish": "Un grupo de comercio exterior viene a China de visita. Mañana voy con ellos a Shanghai, les hago de intérprete. Vamos en avión y volvemos el día ocho. Le pido a María que me riegue las flores; ella dice: «Está bien, no hay problema».",
           "explanation": "复述保持第一人称「我」和连动句结构（来中国参观、坐飞机去、给…当翻译）；把原文「我对玛丽说」改为「我请玛丽帮我…」，但保留玛丽答句「行，没问题」。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 38
         }
       ]
     },
@@ -2012,7 +2074,8 @@
           ],
           "answerPinyin": "fēi",
           "answerSpanish": "volar",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 38
         },
         {
           "id": "ex-18-10-item-2",
@@ -2023,7 +2086,8 @@
           ],
           "answerPinyin": "huǒ",
           "answerSpanish": "fuego",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 38
         },
         {
           "id": "ex-18-10-item-3",
@@ -2034,7 +2098,8 @@
           ],
           "answerPinyin": "yòng",
           "answerSpanish": "usar",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 38
         },
         {
           "id": "ex-18-10-item-4",
@@ -2045,7 +2110,8 @@
           ],
           "answerPinyin": "dài",
           "answerSpanish": "sustituir; generación; 代表",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 38
         },
         {
           "id": "ex-18-10-item-5",
@@ -2056,7 +2122,8 @@
           ],
           "answerPinyin": "biǎo",
           "answerSpanish": "superficie; reloj; 代表",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 38
         },
         {
           "id": "ex-18-10-item-6",
@@ -2067,7 +2134,8 @@
           ],
           "answerPinyin": "tuán",
           "answerSpanish": "grupo; 代表团、旅行团",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 38
         },
         {
           "id": "ex-18-10-item-7",
@@ -2078,7 +2146,8 @@
           ],
           "answerPinyin": "cān",
           "answerSpanish": "participar; 参观",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 38
         },
         {
           "id": "ex-18-10-item-8",
@@ -2089,7 +2158,8 @@
           ],
           "answerPinyin": "guān",
           "answerSpanish": "mirar, observar; 参观",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 38
         },
         {
           "id": "ex-18-10-item-9",
@@ -2100,7 +2170,8 @@
           ],
           "answerPinyin": "dāng",
           "answerSpanish": "ser, actuar como",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 38
         },
         {
           "id": "ex-18-10-item-10",
@@ -2111,7 +2182,8 @@
           ],
           "answerPinyin": "shùn",
           "answerSpanish": "suave, en orden; 顺便",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 38
         },
         {
           "id": "ex-18-10-item-11",
@@ -2122,7 +2194,8 @@
           ],
           "answerPinyin": "biàn",
           "answerSpanish": "conveniente; 顺便 (biàn)",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 38
         },
         {
           "id": "ex-18-10-item-12",
@@ -2133,7 +2206,8 @@
           ],
           "answerPinyin": "tì",
           "answerSpanish": "en lugar de; 替换",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 38
         },
         {
           "id": "ex-18-10-item-13",
@@ -2144,7 +2218,8 @@
           ],
           "answerPinyin": "ná",
           "answerSpanish": "tomar, agarrar",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 38
         },
         {
           "id": "ex-18-10-item-14",
@@ -2156,7 +2231,8 @@
           "answerPinyin": "bāng",
           "answerSpanish": "ayudar",
           "explanation": "写汉字题没有判断性答案：按书上的笔顺格描摹即可（书 p.38 印 飞 火，p.39 印 用 代 表 团 参 观 当 顺 便 替，p.40 印 拿 帮），共 14 字；注意「顺」的笔顺和「帮」上部。本表西班牙语释义为参考义，不是书上印的释义。",
-          "spotCheck": "verified"
+          "spotCheck": "verified",
+          "sourcePage": 38
         }
       ]
     }

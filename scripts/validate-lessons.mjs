@@ -285,6 +285,44 @@ function runtimeChecks(lesson) {
     });
   }
 
+  // Every sentence, exercise item and sentence/text token must carry a sourcePage.
+  const requireSourcePage = (entry, pathStr) => {
+    if (!entry || !Number.isInteger(entry.sourcePage) || entry.sourcePage < 1) {
+      errors.push({
+        path: joinPath(pathStr, 'sourcePage'),
+        message: 'sourcePage is required (positive integer book page)',
+      });
+    }
+  };
+  if (Array.isArray(lesson.sentences)) {
+    lesson.sentences.forEach((sentence, index) => {
+      requireSourcePage(sentence, `sentences[${index}]`);
+      if (Array.isArray(sentence?.tokens)) {
+        sentence.tokens.forEach((token, tokenIndex) => {
+          requireSourcePage(token, `sentences[${index}].tokens[${tokenIndex}]`);
+        });
+      }
+    });
+  }
+  if (Array.isArray(lesson.text)) {
+    lesson.text.forEach((line, index) => {
+      if (Array.isArray(line?.tokens)) {
+        line.tokens.forEach((token, tokenIndex) => {
+          requireSourcePage(token, `text[${index}].tokens[${tokenIndex}]`);
+        });
+      }
+    });
+  }
+  if (Array.isArray(lesson.exercises)) {
+    lesson.exercises.forEach((exercise, index) => {
+      if (Array.isArray(exercise?.items)) {
+        exercise.items.forEach((item, itemIndex) => {
+          requireSourcePage(item, `exercises[${index}].items[${itemIndex}]`);
+        });
+      }
+    });
+  }
+
   // Every non-null audioRef must name a file declared in audio[].
   const declaredAudioFiles = new Set(
     (Array.isArray(lesson.audio) ? lesson.audio : [])

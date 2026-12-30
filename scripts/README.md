@@ -127,11 +127,14 @@ Run the converter tests:
 node --test scripts/md-to-lesson-json.test.mjs
 ```
 
-They convert the real Lesson 17 Markdown, assert the vocabulary count, exercise
-answers/accepted lists, the 组句 erratum explanation, the four 17-* audio manifest
-ids/section mapping and `unverified` spot-check markers, and check that the
-malformed fixture `scripts/__fixtures__/malformed-lesson.md` fails loudly naming
-the section and line.
+They convert the real Lesson 17 and Lesson 18 Markdown, validate both and assert
+they re-convert byte-identically to the committed JSON. They also assert the
+vocabulary count, exercise answers/accepted lists, the 组句 erratum explanation,
+the four 17-* audio manifest ids/section mapping, `unverified` spot-check
+markers, per-item `sourcePage` values (including validator rejection when a
+sentence, exercise item or token drops `sourcePage`), and check that the malformed
+fixture `scripts/__fixtures__/malformed-lesson.md` fails loudly naming the section
+and line.
 
 ## The schema is the contract
 
@@ -148,8 +151,10 @@ translations, answers' pinyin/translation and explanations) carry
 The required/optional split follows the schema's `required` arrays: the lesson
 identity, `sourcePages`, `cardRules` and the `audio`/`sections`/`vocab`/`sentences`/`exercises`
 arrays are required (`audio`, `vocab`, `sentences` and `exercises` may be empty;
-`sections` needs at least one entry), while `text`, `languagePoints`, per-item
-`sourcePage`, `cedictId`, `gloss`, `hskLevel` and all `x-help` fields are optional.
+`sections` needs at least one entry). Each `sentences[]` item, each
+`exercises[].items[]` entry and every token object carry a required `sourcePage`.
+Other per-item fields (`text`/`vocab` `sourcePage`, `cedictId`, `gloss`, `hskLevel`)
+and all `x-help` fields are optional.
 
 ## Rules enforced by the validator outside JSON Schema
 
@@ -165,6 +170,9 @@ at runtime (only when the document is schema-valid):
   marker.
 - **Page ranges are ordered.** `sourcePages.pdf`/`sourcePages.book` (lesson and
   sections) must have `start <= end`.
+- **Item page references are present.** Every `sentences[]` item, every
+  `exercises[].items[]` entry and every sentence/text token object must carry a
+  positive integer `sourcePage` (the schema also requires the field).
 
 Cross-references that are conventions only and are not yet checked by the
 validator: `sections[].itemIds`, `audio[].sections`, `token.vocabId`,

@@ -49,7 +49,8 @@
           "accepted": [
             "你好"
           ],
-          "spotCheck": true
+          "spotCheck": true,
+          "sourcePage": 1
         },
         {
           "id": "ex-dup-item-1",
@@ -62,7 +63,8 @@
           "accepted": [
             "再见"
           ],
-          "spotCheck": true
+          "spotCheck": true,
+          "sourcePage": 1
         }
       ]
     }

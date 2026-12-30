@@ -199,31 +199,36 @@
           "surface": "他",
           "pinyin": "tā",
           "gloss": "he",
-          "vocabId": null
+          "vocabId": null,
+          "sourcePage": 14
         },
         {
           "surface": "正在",
           "pinyin": "zhèngzài",
           "gloss": "in the process of",
-          "vocabId": "vocab-17-01"
+          "vocabId": "vocab-17-01",
+          "sourcePage": 14
         },
         {
           "surface": "听",
           "pinyin": "tīng",
           "gloss": "to listen",
-          "vocabId": null
+          "vocabId": null,
+          "sourcePage": 14
         },
         {
           "surface": "音乐",
           "pinyin": "yīnyuè",
           "gloss": "music",
-          "vocabId": "vocab-17-02"
+          "vocabId": "vocab-17-02",
+          "sourcePage": 14
         },
         {
           "surface": "呢",
           "pinyin": "ne",
           "gloss": "(question particle)",
-          "vocabId": null
+          "vocabId": null,
+          "sourcePage": 14
         }
       ]
     }
@@ -297,7 +302,8 @@
             "我在图书馆借一本中文书"
           ],
           "explanation": "书上印的词表缺「在」，按本课语法补出。",
-          "spotCheck": "unverified"
+          "spotCheck": "unverified",
+          "sourcePage": 23
         }
       ]
     },
@@ -320,7 +326,8 @@
             "正"
           ],
           "explanation": "在/正在/正 + 动词 + 宾语（+ 呢）",
-          "spotCheck": false
+          "spotCheck": false,
+          "sourcePage": 21
         }
       ]
     }
