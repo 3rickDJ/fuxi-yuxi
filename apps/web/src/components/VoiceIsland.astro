@@ -1,0 +1,797 @@
+---
+// Voice studio shell: only the Chinese shell is pre-rendered. Lesson data,
+// pinyin and glosses are loaded by the external client module.
+---
+
+<section id="voice-island" class="vc-island">
+  <header class="vc-top">
+    <div class="top-row">
+      <div>
+        <p class="meta">第 17–18 课 · 汉语教程 1下</p>
+        <h1>语音室</h1>
+      </div>
+      <button
+        type="button"
+        class="btn small"
+        id="vc-help-button"
+        aria-haspopup="dialog"
+      >
+        帮助 ?
+      </button>
+    </div>
+    <p class="vc-stance">
+      没有发音分数；语音识别仅作词匹配提示。自评只记录 3 项具体检查，不生成 0–100 分。
+    </p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="语音练习方式">
+    <button
+      type="button"
+      class="tab"
+      role="tab"
+      id="vc-tab-shadow"
+      aria-selected="true"
+      aria-controls="vc-panel-shadow"
+      tabindex="0"
+    >
+      跟读对比
+    </button>
+    <button
+      type="button"
+      class="tab"
+      role="tab"
+      id="vc-tab-tone"
+      aria-selected="false"
+      aria-controls="vc-panel-tone"
+      tabindex="-1"
+    >
+      声调听辨
+    </button>
+  </div>
+
+  <div class="layout vc-layout">
+    <div class="vc-column">
+      <section
+        id="vc-panel-shadow"
+        role="tabpanel"
+        aria-labelledby="vc-tab-shadow"
+      >
+        <section class="card" aria-labelledby="vc-shadow-heading">
+          <div class="card-head">
+            <h2 id="vc-shadow-heading">跟读对比 · 第 1 条</h2>
+            <span class="spot-check" id="vc-native-badge">检查原声…</span>
+          </div>
+          <p class="sentence vc-prompt" id="vc-sentence" lang="zh-CN">
+            加载中…
+          </p>
+          <div class="meta-09">
+            <span id="vc-gloss" lang="es"></span>
+          </div>
+          <div class="audio-area">
+            <button type="button" class="btn primary" id="vc-play-native">
+              ▶ 听原声
+            </button>
+            <span class="audio-status" id="vc-native-status" role="status">
+              检查原声…
+            </span>
+            <button
+              type="button"
+              class="btn small"
+              id="vc-native-speed"
+              aria-pressed="false"
+            >
+              1×
+            </button>
+          </div>
+          <p class="help-hint">
+            点 ? 看拼音与意思；触屏长按 0.6 秒；桌面悬停 1.5 秒（仅桌面）。
+          </p>
+        </section>
+
+        <section class="card" aria-labelledby="vc-record-heading">
+          <div class="card-head">
+            <h2 id="vc-record-heading">跟读录音</h2>
+            <span class="meta tabular" id="vc-take-counter">第 1 次</span>
+          </div>
+          <p
+            class="vc-mic-state"
+            id="vc-mic-state"
+            data-state="idle"
+            role="status"
+          >
+            <span class="vc-mic-dot" aria-hidden="true"></span>
+            <span id="vc-mic-text">麦克风：待命 · 首次录音请求权限</span>
+          </p>
+          <p class="vc-rec-status" id="vc-rec-status" role="status">
+            按下开始，3 秒倒计时后录音（最长 10 秒）。
+          </p>
+          <div class="vc-wave" id="vc-wave" aria-hidden="true"></div>
+          <div class="vc-rec-row">
+            <button type="button" class="btn primary" id="vc-record-button">
+              ● 开始录音
+            </button>
+            <span
+              class="vc-rec-timer tabular"
+              id="vc-rec-timer"
+              aria-label="录音时长"
+            >
+              0:00
+            </span>
+          </div>
+          <p class="help-hint" id="vc-rec-hint">
+            若权限被拒会说明原因；仍可听原声与做声调听辨。
+          </p>
+        </section>
+
+        <aside
+          class="vc-notice"
+          id="vc-recovered-notice"
+          hidden
+          aria-live="polite"
+        >
+          <p id="vc-recovered-text">
+            <strong>↺ 已恢复上次中断的录音</strong>
+          </p>
+          <div class="vc-notice-actions">
+            <button type="button" class="btn small" id="vc-recovered-play">
+              ▶ 试听
+            </button>
+            <button type="button" class="btn small" id="vc-recovered-delete">
+              删除
+            </button>
+          </div>
+        </aside>
+
+        <section
+          class="card"
+          id="vc-review-block"
+          hidden
+          aria-labelledby="vc-review-heading"
+        >
+          <div class="card-head">
+            <h2 id="vc-review-heading">A/B 对比</h2>
+            <span class="meta">不给分数</span>
+          </div>
+          <div class="vc-ab-row">
+            <span class="vc-ab-tag" aria-hidden="true">A</span>
+            <span class="vc-ab-name">原声 · 本课录音</span>
+            <button type="button" class="btn small" id="vc-play-a">
+              ▶ 播放
+            </button>
+          </div>
+          <div class="vc-ab-row">
+            <span class="vc-ab-tag" aria-hidden="true">B</span>
+            <span class="vc-ab-name" id="vc-take-label">我的录音</span>
+            <button type="button" class="btn small" id="vc-play-b">
+              ▶ 播放
+            </button>
+          </div>
+          <p
+            class="vc-compare-line"
+            id="vc-compare-status"
+            role="status"
+          >
+            先分别听，再连续对比声调与节奏。
+          </p>
+          <div class="vc-ab-actions">
+            <button type="button" class="btn" id="vc-play-both">
+              ⇄ 连续对比 A→B
+            </button>
+            <button type="button" class="btn" id="vc-retake-button">
+              ↻ 重录
+            </button>
+            <button type="button" class="btn" id="vc-delete-button">
+              删除本次
+            </button>
+          </div>
+
+          <div class="vc-rubric" id="vc-rubric">
+            <h2>自评（3 项具体检查）</h2>
+            <div class="vc-rubric-row" data-check="0">
+              <p class="vc-rubric-text" id="vc-check-0"></p>
+              <div
+                class="vc-rubric-actions"
+                role="group"
+                aria-label="声调检查"
+              >
+                <button
+                  type="button"
+                  class="vc-rubric-btn"
+                  data-value="done"
+                  aria-pressed="false"
+                >
+                  ✓ 做到
+                </button>
+                <button
+                  type="button"
+                  class="vc-rubric-btn"
+                  data-value="close"
+                  aria-pressed="false"
+                >
+                  ~ 接近
+                </button>
+                <button
+                  type="button"
+                  class="vc-rubric-btn"
+                  data-value="again"
+                  aria-pressed="false"
+                >
+                  ✗ 再练
+                </button>
+              </div>
+            </div>
+            <div class="vc-rubric-row" data-check="1">
+              <p class="vc-rubric-text" id="vc-check-1"></p>
+              <div
+                class="vc-rubric-actions"
+                role="group"
+                aria-label="节奏检查"
+              >
+                <button
+                  type="button"
+                  class="vc-rubric-btn"
+                  data-value="done"
+                  aria-pressed="false"
+                >
+                  ✓ 做到
+                </button>
+                <button
+                  type="button"
+                  class="vc-rubric-btn"
+                  data-value="close"
+                  aria-pressed="false"
+                >
+                  ~ 接近
+                </button>
+                <button
+                  type="button"
+                  class="vc-rubric-btn"
+                  data-value="again"
+                  aria-pressed="false"
+                >
+                  ✗ 再练
+                </button>
+              </div>
+            </div>
+            <div class="vc-rubric-row" data-check="2">
+              <p class="vc-rubric-text" id="vc-check-2"></p>
+              <div
+                class="vc-rubric-actions"
+                role="group"
+                aria-label="音节检查"
+              >
+                <button
+                  type="button"
+                  class="vc-rubric-btn"
+                  data-value="done"
+                  aria-pressed="false"
+                >
+                  ✓ 做到
+                </button>
+                <button
+                  type="button"
+                  class="vc-rubric-btn"
+                  data-value="close"
+                  aria-pressed="false"
+                >
+                  ~ 接近
+                </button>
+                <button
+                  type="button"
+                  class="vc-rubric-btn"
+                  data-value="again"
+                  aria-pressed="false"
+                >
+                  ✗ 再练
+                </button>
+              </div>
+            </div>
+            <p
+              class="vc-saved-note"
+              id="vc-saved-note"
+              hidden
+              aria-live="polite"
+            ></p>
+            <div class="seal-row" id="vc-seal-row" hidden>
+              <span class="seal">
+                <span class="seal-mark solid" aria-hidden="true">复</span>
+                <span>本次已记录（本页）</span>
+              </span>
+              <p class="muted">
+                不生成发音分数；语音识别仅作词匹配提示。
+              </p>
+            </div>
+            <p class="help-hint">
+              下次先自评再对照：先录一次、自己说 3 项检查，再听原声对照，避免被原声带着走。
+            </p>
+          </div>
+        </section>
+      </section>
+
+      <section
+        id="vc-panel-tone"
+        role="tabpanel"
+        aria-labelledby="vc-tab-tone"
+        hidden
+      >
+        <section class="card" aria-labelledby="vc-tone-heading">
+          <div class="card-head">
+            <p class="meta" id="vc-tone-meta">声调听辨</p>
+            <span class="spot-check" id="vc-tone-badge">检查原声…</span>
+          </div>
+          <h2 id="vc-tone-heading">听录音，选出你听到的声调</h2>
+          <p
+            class="vc-tone-syllable serif"
+            id="vc-tone-hanzi"
+            lang="zh-CN"
+          ></p>
+          <div class="audio-area">
+            <button type="button" class="btn primary" id="vc-play-tone">
+              ▶ 播放录音
+            </button>
+            <span class="audio-status" id="vc-tone-status" role="status">
+              检查原声…
+            </span>
+          </div>
+          <div
+            class="vc-tone-options"
+            id="vc-tone-options"
+            role="group"
+            aria-labelledby="vc-tone-heading"
+          ></div>
+          <p class="help-hint">
+            同一个音节，只变声调；点击立即得到图标+文字反馈。只统计听辨选择，不是发音分数。
+          </p>
+
+          <section
+            class="vc-tone-feedback"
+            id="vc-tone-feedback"
+            hidden
+            aria-live="polite"
+          >
+            <p class="status-line" id="vc-tone-feedback-status"></p>
+            <div class="vc-contour-box">
+              <svg
+                viewBox="0 0 40 14"
+                width="48"
+                height="16"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  id="vc-tone-contour-path"
+                  d=""
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"></path>
+              </svg>
+              <span id="vc-tone-contour-text">声调走势</span>
+            </div>
+            <p class="vc-rule-line" id="vc-tone-rule"></p>
+            <p class="help-hint" id="vc-tone-record"></p>
+          </section>
+        </section>
+      </section>
+    </div>
+
+    <aside class="margin-note" aria-label="旁注">
+      <p>
+        <strong>旁注 · 先自评再对照。</strong>
+        自评不是分数：声调、节奏、音节各一项，做到 / 接近 / 再练。下次先自己录、先自评，再听原声对照，减少被原声锚定。
+      </p>
+      <p>
+        语音识别只做词匹配，不评价声调或发音好坏；没有任何 0–100 发音分。
+      </p>
+      <p>
+        录音片段只留在本机当前页面（不持久化）；中断后可在本页试听或删除。
+      </p>
+    </aside>
+  </div>
+
+  <footer class="vc-footer-bar">
+    <p class="vc-footer-hint" id="vc-footer-hint">
+      先听原声，再录一次并完成 3 项自评。
+    </p>
+    <button
+      type="button"
+      class="btn primary wide"
+      id="vc-main-action"
+      disabled
+    >
+      先完成一次录音
+    </button>
+  </footer>
+
+  <div class="sheet-wrap" id="vc-help-panel" hidden>
+    <section
+      class="sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="vc-help-title"
+      tabindex="-1"
+    >
+      <div class="sheet-head">
+        <h2 id="vc-help-title">提示</h2>
+        <button type="button" class="btn small" id="vc-help-close">
+          关闭
+        </button>
+      </div>
+      <p class="vc-help-line">
+        <strong>词句</strong>
+        <span id="vc-help-hanzi" lang="zh-CN"></span>
+      </p>
+      <p class="vc-help-line">
+        <strong>拼音</strong>
+        <span id="vc-help-pinyin"></span>
+      </p>
+      <div class="button-row" role="group" aria-label="帮助语言">
+        <button
+          type="button"
+          class="btn small"
+          id="vc-help-es"
+          aria-pressed="true"
+        >
+          ES 西语
+        </button>
+        <button
+          type="button"
+          class="btn small"
+          id="vc-help-en"
+          aria-pressed="false"
+        >
+          EN 英语
+        </button>
+      </div>
+      <p id="vc-help-gloss" lang="es"></p>
+      <p class="help-hint">
+        点 ? 或长按词句 0.6 秒打开；桌面悬停 1.5 秒（仅桌面）。
+      </p>
+    </section>
+  </div>
+</section>
+
+<style is:global>
+  .vc-island {
+    display: block;
+  }
+
+  .vc-top {
+    padding: 0.5rem 0 0.5rem;
+  }
+
+  .vc-stance {
+    font-size: 0.9rem;
+    margin: 0.25rem 0 0;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .vc-column {
+    min-width: 0;
+  }
+
+  .vc-layout {
+    margin-top: 0.75rem;
+  }
+
+  .vc-prompt {
+    margin-bottom: 0.5rem;
+  }
+
+  .vc-help-line {
+    font-size: 0.95rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .vc-mic-state {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    margin: 0 0 0.35rem;
+  }
+
+  .vc-mic-dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .vc-mic-state[data-state="recording"] .vc-mic-dot {
+    border-color: var(--text);
+    background: var(--text);
+  }
+
+  .vc-mic-state[data-state="countdown"] .vc-mic-dot,
+  .vc-mic-state[data-state="requesting"] .vc-mic-dot {
+    border-color: var(--text);
+  }
+
+  .vc-mic-state[data-state="blocked"] .vc-mic-dot,
+  .vc-mic-state[data-state="unsupported"] .vc-mic-dot {
+    border-color: var(--accent);
+  }
+
+  .vc-rec-status {
+    font-size: 0.9rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .vc-wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 44px;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--bg);
+    margin: 0 0 0.65rem;
+  }
+
+  .vc-wave-bar {
+    flex: 1 1 0;
+    height: 4px;
+    background: var(--muted);
+    border-radius: 1px;
+  }
+
+  .vc-wave.recording .vc-wave-bar {
+    background: var(--text);
+  }
+
+  .vc-rec-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .vc-rec-timer {
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vc-notice {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--bg);
+    font-size: 0.9rem;
+  }
+
+  .vc-notice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .vc-ab-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+
+  .vc-ab-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vc-ab-name {
+    flex: 1 1 auto;
+  }
+
+  .vc-ab-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.75rem 0;
+  }
+
+  .vc-compare-line {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0.5rem 0 0;
+  }
+
+  .vc-rubric {
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .vc-rubric-row {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .vc-rubric-text {
+    font-size: 0.9rem;
+    margin: 0 0 0.4rem;
+  }
+
+  .vc-rubric-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .vc-rubric-btn {
+    min-height: 2.75rem;
+    padding: 0.4rem 0.3rem;
+    border: 0;
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .vc-rubric-btn:last-child {
+    border-right: 0;
+  }
+
+  .vc-rubric-btn:hover {
+    background: var(--bg);
+  }
+
+  .vc-rubric-btn:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .vc-rubric-btn[aria-pressed="true"] {
+    color: var(--accent);
+    font-weight: 600;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .vc-saved-note {
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .vc-tone-syllable {
+    font-size: 2rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+  }
+
+  .vc-tone-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0.75rem 0 0;
+  }
+
+  .vc-tone-option {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+    background: var(--surface);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .vc-tone-option:hover {
+    border-color: var(--accent);
+  }
+
+  .vc-tone-option[aria-disabled="true"] {
+    cursor: default;
+  }
+
+  .vc-tone-option svg {
+    flex: 0 0 auto;
+  }
+
+  .vc-tone-label {
+    flex: 1 1 auto;
+    font-size: 0.95rem;
+  }
+
+  .vc-tone-detail {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .vc-tone-mark {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .vc-tone-option.correct {
+    border-color: #15803d;
+  }
+
+  .vc-tone-option.correct .vc-tone-mark {
+    color: #15803d;
+  }
+
+  .vc-tone-option.wrong {
+    border-color: var(--accent);
+  }
+
+  .vc-tone-option.wrong .vc-tone-mark {
+    color: var(--accent);
+  }
+
+  .vc-tone-feedback {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .vc-contour-box {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.35rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .vc-rule-line {
+    font-size: 0.9rem;
+    margin: 0 0 0.35rem;
+  }
+
+  .vc-footer-bar {
+    margin-top: 1rem;
+    padding: 0.75rem 0 0.5rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .vc-footer-hint {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0 0 0.5rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .vc-tone-option.correct {
+      border-color: #4ade80;
+    }
+
+    .vc-tone-option.correct .vc-tone-mark {
+      color: #4ade80;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vc-island {
+      scroll-behavior: auto;
+    }
+  }
+</style>
+
+<script>
+  import '../islands/voice';
+</script>

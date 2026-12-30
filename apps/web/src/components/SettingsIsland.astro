@@ -3,45 +3,278 @@ import {
   HOVER_THRESHOLD_MAX_MS,
   HOVER_THRESHOLD_MIN_MS,
 } from '../lib/settings-form.ts';
+import {
+  TOUCH_LONG_PRESS_MS,
+  formatAudioMirrorNote,
+} from '../lib/settings-extra.ts';
+
+const longPressSeconds = (TOUCH_LONG_PRESS_MS / 1000).toFixed(1);
+const audioMirrorNote = formatAudioMirrorNote();
 ---
 
-<section id="settings-island" class="card settings-panel">
-  <form id="settings-form" class="settings-form" novalidate>
-    <fieldset class="settings-fieldset">
-      <legend>帮助语言</legend>
-      <label class="radio-row">
-        <input type="radio" name="language" value="es" checked />
-        <span>Español（西班牙语）</span>
-      </label>
-      <label class="radio-row">
-        <input type="radio" name="language" value="en" />
-        <span>English（英语）</span>
-      </label>
-    </fieldset>
+<div id="settings-island" class="layout">
+  <div class="st-column">
+    <form id="settings-form" class="st-form" novalidate>
+      <section class="card" aria-labelledby="st-help-title">
+        <div class="card-head">
+          <h2 id="st-help-title">帮助与提示</h2>
+          <span class="meta">渐进披露</span>
+        </div>
 
-    <label class="field-label" for="hover-threshold">
-      悬停显示帮助的时间（毫秒）
-    </label>
-    <input
-      id="hover-threshold"
-      class="text-input"
-      name="hoverThresholdMs"
-      type="number"
-      inputmode="numeric"
-      min={HOVER_THRESHOLD_MIN_MS}
-      max={HOVER_THRESHOLD_MAX_MS}
-      step="100"
-      value="1500"
-      aria-describedby="hover-threshold-help"
-    />
-    <p id="hover-threshold-help" class="muted field-help">
-      范围 {HOVER_THRESHOLD_MIN_MS}–{HOVER_THRESHOLD_MAX_MS} 毫秒（默认 1500）。也可以按住 ? 键或长按屏幕查看帮助。
+        <fieldset class="fieldset">
+          <legend>帮助语言</legend>
+          <label class="radio-row">
+            <input type="radio" name="language" value="es" checked />
+            <span>ES · 西语（默认）</span>
+          </label>
+          <label class="radio-row">
+            <input type="radio" name="language" value="en" />
+            <span>EN · 英语</span>
+          </label>
+        </fieldset>
+        <p id="st-language-status" class="status-line" role="status" aria-live="polite"></p>
+
+        <hr class="divider" />
+
+        <label class="field-label" for="hover-threshold">
+          悬停显示帮助时间（毫秒）
+        </label>
+        <div class="st-number-row">
+          <input
+            id="hover-threshold"
+            class="text-input"
+            name="hoverThresholdMs"
+            type="number"
+            inputmode="numeric"
+            min={HOVER_THRESHOLD_MIN_MS}
+            max={HOVER_THRESHOLD_MAX_MS}
+            step="100"
+            value="1500"
+            aria-describedby="hover-threshold-help st-hover-error"
+          />
+          <span class="meta-09 tabular" id="st-hover-readout">1.5 秒</span>
+        </div>
+        <p id="hover-threshold-help" class="field-help">
+          范围 {HOVER_THRESHOLD_MIN_MS}–{HOVER_THRESHOLD_MAX_MS} 毫秒（默认 1500）。桌面鼠标悬停只是桌面快捷键，手机无效。
+        </p>
+        <p id="st-hover-error" class="error-text" role="alert"></p>
+
+        <hr class="divider" />
+
+        <div class="st-static-row">
+          <span class="field-label">触屏长按显示帮助</span>
+          <span class="tabular" id="st-longpress-readout">
+            {TOUCH_LONG_PRESS_MS} 毫秒（{longPressSeconds} 秒）
+          </span>
+        </div>
+        <p class="field-help">
+          长按是手机/触屏的主要方式（默认 {TOUCH_LONG_PRESS_MS} 毫秒）；桌面悬停 1.5 秒只是快捷键。
+        </p>
+        <p id="st-help-status" class="status-line" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="st-read-title">
+        <div class="card-head">
+          <h2 id="st-read-title">阅读与复习</h2>
+          <span class="meta">显示与评分</span>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>拼音显示</legend>
+          <label class="radio-row">
+            <input type="radio" name="pinyinMode" value="all" />
+            <span>全部</span>
+          </label>
+          <label class="radio-row">
+            <input type="radio" name="pinyinMode" value="difficult" />
+            <span>难词</span>
+          </label>
+          <label class="radio-row">
+            <input type="radio" name="pinyinMode" value="tones" checked />
+            <span>只标声调（默认）</span>
+          </label>
+        </fieldset>
+        <p class="field-help">课程与复习读取同一设置；默认只标声调。</p>
+        <p id="st-pinyin-status" class="status-line" role="status" aria-live="polite"></p>
+
+        <hr class="divider" />
+
+        <fieldset class="fieldset">
+          <legend>评分模式</legend>
+          <label class="radio-row">
+            <input type="radio" name="gradingMode" value="2" checked />
+            <span>2 档：重来 / 良好（默认）</span>
+          </label>
+          <label class="radio-row">
+            <input type="radio" name="gradingMode" value="4" />
+            <span>4 档：重来 / 困难 / 良好 / 容易</span>
+          </label>
+        </fieldset>
+        <p class="field-help">
+          2 档与 4 档的准确率差异没有同行评议证据；按偏好选。
+        </p>
+        <p id="st-grading-status" class="status-line" role="status" aria-live="polite"></p>
+
+        <hr class="divider" />
+
+        <label class="st-switch-row">
+          <input type="checkbox" id="voice-wordmatch" name="voiceWordmatch" />
+          <span class="st-switch-text">
+            <strong>语音提示</strong>
+            <span>仅词匹配，不是发音评分</span>
+          </span>
+        </label>
+        <p class="field-help">
+          开启后只在设备支持时显示词匹配提示；不会给出发音分数、声调分或 0–100 评分。
+        </p>
+        <p id="st-wordmatch-status" class="status-line" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card" id="data" aria-labelledby="st-data-title">
+        <div class="card-head">
+          <h2 id="st-data-title">数据</h2>
+          <span class="meta">本机</span>
+        </div>
+        <p class="meta-09">
+          进度、复习记录与录音索引都保存在本机；导出文件可用于备份或换设备。
+        </p>
+        <div class="button-row">
+          <button type="button" class="btn primary" id="export-progress">导出进度</button>
+          <button type="button" class="btn" id="import-progress">导入进度</button>
+        </div>
+        <input
+          id="import-progress-file"
+          type="file"
+          accept="application/json,.json"
+          hidden
+        />
+        <p id="progress-status" class="status-line" role="status" aria-live="polite"></p>
+
+        <div class="st-confirm-box" id="import-confirm" hidden>
+          <p id="import-confirm-text">
+            确认导入？导入会覆盖本机进度，此操作不可撤销。
+          </p>
+          <div class="st-confirm-actions">
+            <button type="button" class="btn" id="import-cancel">取消</button>
+            <button type="button" class="btn primary" id="import-confirm-button">
+              确认导入并覆盖
+            </button>
+          </div>
+        </div>
+
+        <p class="st-offline-box">
+          离线状态：<strong id="st-offline-status">在线</strong> ·
+          <span id="st-audio-note">{audioMirrorNote}</span>
+        </p>
+      </section>
+    </form>
+  </div>
+
+  <aside class="margin-note" aria-label="旁注">
+    <p>
+      <strong>旁注 · 立即生效。</strong>
+      设置保存在本机；导入前先显示覆盖后果再确认。
     </p>
+    <p>
+      帮助在手机上是可见 ? 与长按（默认 0.6 秒）；桌面悬停 1.5 秒只是快捷键。语音提示只做词匹配，不冒充发音评分。
+    </p>
+  </aside>
+</div>
 
-    <button type="submit" class="primary">保存设置</button>
-    <p id="settings-status" class="muted status-line" role="status" aria-live="polite"></p>
-  </form>
-</section>
+<style is:global>
+  .st-column {
+    min-width: 0;
+  }
+
+  .st-form {
+    margin: 0;
+  }
+
+  .st-number-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .st-static-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.35rem 0;
+  }
+
+  .st-switch-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 0;
+    cursor: pointer;
+  }
+
+  .st-switch-row input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.25rem;
+    flex: 0 0 auto;
+    accent-color: var(--accent);
+  }
+
+  .st-switch-text {
+    font-size: 0.95rem;
+  }
+
+  .st-switch-text strong {
+    display: block;
+    font-weight: 600;
+  }
+
+  .st-switch-text span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .st-confirm-box {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid var(--accent);
+    border-radius: 0.5rem;
+    background: var(--bg);
+    font-size: 0.9rem;
+  }
+
+  .st-confirm-box p {
+    margin: 0 0 0.6rem;
+  }
+
+  .st-confirm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .st-offline-box {
+    margin-top: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .st-offline-box strong {
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .st-form {
+      scroll-behavior: auto;
+    }
+  }
+</style>
 
 <script>
   import '../islands/settings';
