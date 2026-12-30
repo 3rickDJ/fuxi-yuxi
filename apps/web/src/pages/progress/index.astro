@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProgressIsland from '../../components/ProgressIsland.astro';
+---
+
+<BaseLayout title="进度 · 复习预习">
+  <header class="top pg-header" slot="header">
+    <p class="meta">汉语教程 1下 · 第 17–18 课</p>
+    <h1>进度</h1>
+    <div class="honest-strip" aria-label="记忆保持与期望">
+      <span>
+        <span class="label">记忆保持</span>
+        <strong id="pg-retention">—</strong>
+        <span class="muted" id="pg-retention-expected">期望 90%</span>
+      </span>
+      <span>
+        <span class="label">今日到期</span>
+        <strong id="pg-due-today">—</strong>
+        <span class="muted">张</span>
+      </span>
+      <span>
+        <span class="label">已学</span>
+        <strong id="pg-learned">—</strong>
+        <span class="muted">张</span>
+      </span>
+    </div>
+    <p class="meta-09 pg-retention-hint" id="pg-retention-hint" hidden>
+      校准从第一次复习后开始。
+    </p>
+    <p class="streak-line" id="pg-streak">连续 — 天（次要指标，不作为学习目标）</p>
+  </header>
+
+  <div class="layout">
+    <div class="pg-main">
+      <ProgressIsland variant="dashboard" />
+    </div>
+    <aside class="margin-note" aria-label="旁注">
+      <p>
+        <strong>旁注 · 诚实指标。</strong>
+        连续天数只是次要信息；主看保持率 vs 期望、到期预测、四方向平衡、弱声调对。
+      </p>
+      <p>立即评分容易高估，所以这里用延迟校准检查。声调矩阵只标听辨选择，不冒充发音评分。</p>
+    </aside>
+  </div>
+</BaseLayout>

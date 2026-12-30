@@ -1,23 +1,555 @@
 ---
+interface Props {
+  variant?: 'transfer' | 'dashboard';
+}
+
+const { variant = 'transfer' } = Astro.props;
+const isDashboard = variant === 'dashboard';
+
+const fronts = [
+  { key: 'listen', label: '听 · 听力' },
+  { key: 'speak', label: '说 · 口语' },
+  { key: 'read', label: '读 · 阅读' },
+  { key: 'write', label: '写 · 写作' },
+];
+
+const toneColumns = [
+  { tone: 1, label: '一声' },
+  { tone: 2, label: '二声' },
+  { tone: 3, label: '三声' },
+  { tone: 4, label: '四声' },
+  { tone: 5, label: '轻声' },
+];
+
+const toneRows = [
+  { first: 1, label: '一声' },
+  { first: 2, label: '二声' },
+  { first: 3, label: '三声' },
+  { first: 4, label: '四声' },
+];
 ---
 
-<section id="progress-island" class="card settings-panel">
-  <p class="muted">
-    进度只保存在这台设备的浏览器里。导出 JSON 文件备份；换设备或清除浏览器数据后，可以再导入。
-  </p>
-  <div class="button-row">
-    <button id="export-progress" type="button" class="primary">导出进度</button>
-    <button id="import-progress" type="button">导入进度</button>
-  </div>
-  <input
-    id="import-progress-file"
-    type="file"
-    accept="application/json,.json"
-    hidden
-  />
-  <p id="progress-status" class="muted status-line" role="status" aria-live="polite"></p>
-</section>
+{
+  isDashboard ? (
+    <div id="progress-dashboard" class="pg-dashboard">
+      <section id="pg-empty-state" class="card pg-empty-card" hidden>
+        <p class="meta-09">
+          还没有复习记录：到期数来自尚未学过的卡片队列，记忆保持、会话历史和声调弱项表会在第一次复习后开始累积。
+        </p>
+      </section>
+
+      <section class="card pg-retention-card" aria-labelledby="pg-retention-title">
+        <div class="card-head">
+          <h2 id="pg-retention-title">记忆保持 vs 期望</h2>
+          <span class="meta">FSRS 估计 · 期望 90%</span>
+        </div>
+        <p class="pg-retention-big">
+          <strong class="tabular" id="pg-retention-big">—</strong>
+          <span class="muted" id="pg-retention-delta">等待第一次复习</span>
+        </p>
+        <p class="meta-09" id="pg-retention-note">
+          FSRS 记忆保持估计来自本机卡片状态；校准从第一次复习后开始。
+        </p>
+        <ul class="pg-real-counts" aria-label="真实计数">
+          <li>
+            <span>复习记录</span>
+            <strong class="tabular" id="pg-reviews-count">—</strong>
+          </li>
+          <li>
+            <span>有状态卡片</span>
+            <strong class="tabular" id="pg-distinct-count">—</strong>
+          </li>
+          <li>
+            <span>今日到期</span>
+            <strong class="tabular" id="pg-due-count">—</strong>
+          </li>
+          <li>
+            <span>剩余可复习</span>
+            <strong class="tabular" id="pg-remaining-count">—</strong>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="pg-forecast-title">
+        <div class="card-head">
+          <h2 id="pg-forecast-title">到期预测</h2>
+          <span class="meta">FSRS 间隔</span>
+        </div>
+        <ul class="pg-forecast" aria-label="到期预测">
+          <li class="pg-today">
+            <span class="pg-day">今天</span>
+            <span class="pg-num tabular" id="pg-forecast-today">—</span>
+          </li>
+          <li>
+            <span class="pg-day">明天</span>
+            <span class="pg-num tabular" id="pg-forecast-tomorrow">—</span>
+          </li>
+          <li>
+            <span class="pg-day">后天</span>
+            <span class="pg-num tabular" id="pg-forecast-day-after">—</span>
+          </li>
+        </ul>
+        <p class="meta-09 pg-forecast-note" id="pg-forecast-note">
+          记忆保持估计在第一次复习后开始累积。
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="pg-fronts-title">
+        <div class="card-head">
+          <h2 id="pg-fronts-title">四方向平衡</h2>
+          <span class="meta">分开记录</span>
+        </div>
+        <div class="pg-table-wrap">
+          <table class="ledger pg-fronts-table">
+            <thead>
+              <tr>
+                <th scope="col">方向</th>
+                <th scope="col" class="num">到期</th>
+                <th scope="col" class="num">强度</th>
+                <th scope="col" class="num">已学</th>
+                <th scope="col">上次练习</th>
+              </tr>
+            </thead>
+            <tbody>
+              {fronts.map((front) => (
+                <tr data-pg-front={front.key}>
+                  <th scope="row">
+                    <strong>{front.label}</strong>
+                  </th>
+                  <td class="num" data-pg-front-due>—</td>
+                  <td class="num" data-pg-front-strength>—</td>
+                  <td class="num" data-pg-front-learned>—</td>
+                  <td data-pg-front-last>—</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="meta-09 pg-note">
+          不合并成一个「掌握度」：输入练习很少迁移到口语，四个方向各自到期、各自强度。
+        </p>
+      </section>
+
+      <section class="card pg-calibration" aria-labelledby="pg-cal-title">
+        <div class="card-head">
+          <h2 id="pg-cal-title">校准检查</h2>
+          <span class="meta">延迟自评</span>
+        </div>
+        <div id="pg-cal-empty" class="pg-empty" hidden>
+          <p class="meta-09">
+            还没有足够的会话数据：最近一次复习不足 10 项或还没有复习记录。完成一次至少 10 项的复习后，这里会出现校准检查。
+          </p>
+        </div>
+        <div id="pg-cal-form">
+          <p class="meta-09">
+            延迟判断（delayed JOL）比刚看完答案立刻自信更准。先估，再看真实结果。
+          </p>
+          <label class="pg-cal-label" for="pg-cal-range">预估：刚才 10 项你记得几项？</label>
+          <div class="pg-range-row">
+            <input
+              type="range"
+              id="pg-cal-range"
+              min="0"
+              max="10"
+              step="1"
+              value="7"
+              aria-describedby="pg-cal-value"
+            />
+            <span class="pg-range-value tabular" id="pg-cal-value">7/10</span>
+          </div>
+          <button type="button" class="btn primary wide" id="pg-cal-submit">
+            提交预估并看结果
+          </button>
+          <p class="error-text" id="pg-cal-error" role="alert" hidden></p>
+        </div>
+        <div class="pg-cal-result" id="pg-cal-result" hidden aria-live="polite">
+          <p class="pg-cal-status" id="pg-cal-status"></p>
+          <p class="meta-09" id="pg-cal-detail"></p>
+          <div class="seal-row">
+            <span class="seal">
+              <span class="seal-mark solid" aria-hidden="true">复</span>
+              <span>校准已记录</span>
+            </span>
+            <p class="muted">不参与评分，只帮你看清高估或低估。</p>
+          </div>
+          <div class="pg-cal-actions">
+            <button type="button" class="btn small" id="pg-cal-reset">重新校准</button>
+          </div>
+        </div>
+        <div class="pg-cal-history" id="pg-cal-history" hidden></div>
+      </section>
+
+      <section class="card" aria-labelledby="pg-tone-title">
+        <div class="card-head">
+          <h2 id="pg-tone-title">弱项声调对（4×5）</h2>
+          <span class="meta">听辨选择</span>
+        </div>
+        <div id="pg-tone-empty" class="pg-empty" hidden>
+          <p class="meta-09">
+            声调对数据还不足：当前还没有可归属到双音节声调对的听辨复习记录。每次听辨复习后会按「第一个音节声调→第二个音节声调」累积，之后这里显示 4×5 弱项表。
+          </p>
+        </div>
+        <div id="pg-tone-wrap" class="pg-tone-wrap">
+          <table class="pg-tone-grid">
+            <caption class="meta pg-tone-caption">
+              行＝第一个音节声调，列＝第二个音节声调（含轻声）；格内为听辨正确率。
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">↓ 前 / 后 →</th>
+                {toneColumns.map((column) => (
+                  <th scope="col">{column.label}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {toneRows.map((row) => (
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  {toneColumns.map((column) => (
+                    <td data-tone-cell={`${row.first}:${column.tone}`}>
+                      <span class="pg-pair">
+                        {row.first}→{column.tone === 5 ? '轻' : column.tone}
+                      </span>
+                      <span class="pg-num tabular">—</span>
+                      <span class="pg-weak-label" hidden>弱</span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="pg-legend">
+          文字「弱」= 低于 65%；不只靠颜色。只统计听辨选择，不代表发音分。
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="pg-history-title">
+        <div class="card-head">
+          <h2 id="pg-history-title">最近会话</h2>
+          <span class="meta">本机记录</span>
+        </div>
+        <div id="pg-history-empty" class="pg-empty" hidden>
+          <p class="meta-09">
+            还没有会话记录。完成第一次复习后，这里会出现按天汇总的复习行。
+          </p>
+        </div>
+        <ul class="pg-history" id="pg-history-list"></ul>
+        <p class="meta-09 pg-history-note">
+          按天汇总本机复习记录；当前存储不含会话时长，因此不显示分钟数。
+        </p>
+        <div class="pg-export-row">
+          <span class="muted">进度与音频都在本机；导出后在设置里管理。</span>
+          <a id="pg-export-link" href="/settings">导出进度（前往设置）</a>
+        </div>
+      </section>
+    </div>
+  ) : (
+    <section id="progress-island" class="card settings-panel">
+      <p class="muted">
+        进度只保存在这台设备的浏览器里。导出 JSON 文件备份；换设备或清除浏览器数据后，可以再导入。
+      </p>
+      <div class="button-row">
+        <button id="export-progress" type="button" class="primary">导出进度</button>
+        <button id="import-progress" type="button">导入进度</button>
+      </div>
+      <input
+        id="import-progress-file"
+        type="file"
+        accept="application/json,.json"
+        hidden
+      />
+      <p id="progress-status" class="muted status-line" role="status" aria-live="polite"></p>
+    </section>
+  )
+}
 
 <script>
   import '../islands/progress';
 </script>
+
+<style is:global>
+  .pg-retention-hint {
+    margin: 0.35rem 0 0;
+  }
+
+  .pg-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .pg-dashboard > .card + .card {
+    margin-top: 0;
+  }
+
+  .pg-empty {
+    padding: 0.5rem 0;
+  }
+
+  .pg-retention-big {
+    margin: 0 0 0.35rem;
+    font-size: var(--type-meta-lg);
+  }
+
+  .pg-retention-big strong {
+    font-size: 2rem;
+    line-height: 1.1;
+    font-weight: 600;
+    margin-right: 0.35rem;
+  }
+
+  .pg-real-counts {
+    list-style: none;
+    margin: 0.65rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .pg-real-counts li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--type-meta-lg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pg-real-counts span {
+    color: var(--muted);
+  }
+
+  .pg-real-counts strong {
+    font-size: var(--type-card);
+    font-weight: 600;
+  }
+
+  .pg-forecast {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0.5rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pg-forecast li {
+    padding: 0.55rem 0.4rem;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .pg-forecast li:last-child {
+    border-right: 0;
+  }
+
+  .pg-day {
+    display: block;
+    font-size: var(--type-meta);
+    color: var(--muted);
+  }
+
+  .pg-num {
+    display: block;
+    font-size: var(--type-card);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pg-forecast .pg-today .pg-num {
+    color: var(--accent);
+  }
+
+  .pg-forecast-note {
+    margin-top: 0.5rem;
+  }
+
+  .pg-table-wrap {
+    overflow-x: auto;
+  }
+
+  .pg-fronts-table td,
+  .pg-fronts-table th {
+    white-space: nowrap;
+  }
+
+  .pg-note {
+    margin-top: 0.5rem;
+  }
+
+  .pg-cal-label {
+    display: block;
+    font-size: 0.95rem;
+    margin: 0.55rem 0 0.25rem;
+  }
+
+  .pg-range-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .pg-range-row input[type='range'] {
+    flex: 1 1 auto;
+    min-height: 2.75rem;
+    accent-color: var(--accent);
+  }
+
+  .pg-range-value {
+    min-width: 3rem;
+    text-align: right;
+    font-size: var(--type-card);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pg-cal-result {
+    margin-top: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border);
+    font-size: var(--type-meta-lg);
+  }
+
+  .pg-cal-status {
+    margin: 0 0 0.35rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .pg-cal-status.over {
+    color: var(--accent);
+  }
+
+  .pg-cal-status.under {
+    color: var(--text);
+  }
+
+  .pg-cal-status.exact {
+    color: var(--muted);
+  }
+
+  .pg-cal-actions {
+    margin-top: 0.6rem;
+  }
+
+  .pg-cal-history {
+    margin-top: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .pg-tone-wrap {
+    overflow-x: auto;
+    margin-top: 0.5rem;
+  }
+
+  .pg-tone-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--type-meta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pg-tone-grid th,
+  .pg-tone-grid td {
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.15rem;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .pg-tone-grid thead th {
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .pg-tone-grid tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .pg-tone-caption {
+    text-align: left;
+    margin-bottom: 0.35rem;
+    caption-side: top;
+  }
+
+  .pg-pair {
+    display: block;
+  }
+
+  .pg-tone-grid .pg-num {
+    font-size: var(--type-meta-lg);
+    font-weight: 600;
+  }
+
+  .pg-weak-label {
+    display: block;
+    font-size: var(--type-meta);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .pg-tone-grid td.weak {
+    border-color: var(--accent);
+  }
+
+  .pg-legend {
+    font-size: var(--type-meta);
+    color: var(--muted);
+    margin: 0.5rem 0 0;
+  }
+
+  .pg-history {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .pg-history li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--type-meta-lg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pg-h-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .pg-h-sub {
+    display: block;
+    font-size: var(--type-meta);
+    color: var(--muted);
+    margin-top: 0.1rem;
+  }
+
+  .pg-history-note {
+    margin-top: 0.5rem;
+  }
+
+  .pg-export-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border);
+    font-size: var(--type-meta-lg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pg-dashboard {
+      scroll-behavior: auto;
+    }
+  }
+</style>

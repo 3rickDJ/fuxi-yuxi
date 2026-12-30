@@ -1,26 +1,45 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import lessonData from '../generated/lessons/17-他在做什么呢.json';
-import { generateCards, type LessonInput } from '../lib/cards.ts';
-
-const lesson = lessonData as unknown as LessonInput & { title?: string };
-const cards = generateCards(lesson);
-const lessonTitle = lesson.title ?? lesson.id;
+import HomeIsland from '../components/HomeIsland.astro';
 ---
 
-<BaseLayout title="复习预习">
-  <h1>复习预习</h1>
-  <p class="muted">每天十五分钟，复习和预习汉语课程。</p>
+<BaseLayout title="今日 · 复习预习">
+  <header class="top home-top" slot="header">
+    <p class="meta">第 17–18 课 · 汉语教程 1下</p>
+    <h1>今日</h1>
+    <div class="honest-strip" aria-label="今日诚实概览">
+      <span>
+        <span class="label">记忆保持</span>
+        <strong id="home-retention">—</strong>
+        <span class="muted" id="home-retention-expected">期望 90%</span>
+      </span>
+      <span class="urgent">
+        <span class="label">今日到期</span>
+        <strong id="home-due-today">—</strong>
+        <span class="muted">张</span>
+      </span>
+      <span>
+        <span class="label">已学</span>
+        <strong id="home-learned">—</strong>
+        <span class="muted">张</span>
+      </span>
+    </div>
+    <p class="meta-09 home-retention-hint" id="home-retention-hint" hidden>
+      校准从第一次复习后开始。
+    </p>
+    <p class="streak-line" id="home-streak">连续 — 天（次要）</p>
+  </header>
 
-  <nav class="home-nav" aria-label="导航">
-    <a href="/lessons/">课程浏览</a>
-    <a href="/settings/">设置与进度</a>
-  </nav>
-
-  <h2>课程</h2>
-  <a class="lesson-link" href="/review/">
-    <strong>{lessonTitle}</strong>
-    <span class="muted"> · 词汇 {lesson.vocab.length} · 练习 {lesson.exercises.length} · 卡片 {cards.length}</span>
-    <p class="muted" style="margin: 0.5rem 0 0;">开始复习 →</p>
-  </a>
+  <div class="layout">
+    <div class="home-main">
+      <HomeIsland />
+    </div>
+    <aside class="margin-note" aria-label="旁注">
+      <p>
+        <strong>旁注 · 听和说先。</strong>
+        四个方向分开记录到期、强度与上次练习，不合成一个「掌握度」。输入练习几乎不迁移到口语，所以口语单独排进每次 15 分钟。
+      </p>
+      <p>混学只在易混材料（声调对立、同课易混词）之间交替；词形本身用间隔复习。</p>
+    </aside>
+  </div>
 </BaseLayout>

@@ -1,0 +1,217 @@
+---
+---
+
+<section id="home-island" class="home-island" aria-label="今日学习">
+  <section id="home-empty" class="card home-empty" hidden>
+    <h2>还没有学习记录</h2>
+    <p class="meta-09">
+      完成第一次复习后，这里会按真实数据统计四个方向、记忆保持和到期数量。当前显示的到期数包含尚未学过的卡片。
+    </p>
+    <a class="btn primary home-empty-cta" href="/review">开始第一次复习</a>
+  </section>
+
+  <section class="home-fronts" aria-labelledby="home-fronts-title">
+    <div class="fronts-head home-fronts-head">
+      <h2 class="section-title" id="home-fronts-title">四个方向</h2>
+      <span class="meta">到期数可直接点开</span>
+    </div>
+    <ul class="home-ledger" id="home-fronts" aria-label="四个方向：到期数与下次任务">
+      <li class="front-row home-front-row" data-front="listen">
+        <div>
+          <span class="front-name">听 · 听力</span>
+          <span class="front-task" data-front-task>—</span>
+          <span class="front-last" data-front-last>上次：—</span>
+        </div>
+        <a
+          class="due-btn home-due-btn"
+          data-front-due
+          href="/review"
+          aria-label="听力到期，打开听力方向"
+        >
+          <span class="home-due-num" data-front-due-count>—</span>
+          <span>到期</span>
+        </a>
+      </li>
+      <li class="front-row home-front-row" data-front="speak">
+        <div>
+          <span class="front-name">说 · 口语</span>
+          <span class="front-task" data-front-task>—</span>
+          <span class="front-last" data-front-last>上次：—</span>
+        </div>
+        <a
+          class="due-btn home-due-btn"
+          data-front-due
+          href="/voice"
+          aria-label="口语到期，打开口语方向"
+        >
+          <span class="home-due-num" data-front-due-count>—</span>
+          <span>到期</span>
+        </a>
+      </li>
+      <li class="front-row home-front-row" data-front="read">
+        <div>
+          <span class="front-name">读 · 阅读</span>
+          <span class="front-task" data-front-task>—</span>
+          <span class="front-last" data-front-last>上次：—</span>
+        </div>
+        <a
+          class="due-btn home-due-btn"
+          data-front-due
+          href="/lessons"
+          aria-label="阅读到期，打开阅读方向"
+        >
+          <span class="home-due-num" data-front-due-count>—</span>
+          <span>到期</span>
+        </a>
+      </li>
+      <li class="front-row home-front-row" data-front="write">
+        <div>
+          <span class="front-name">写 · 写作</span>
+          <span class="front-task" data-front-task>—</span>
+          <span class="front-last" data-front-last>上次：—</span>
+        </div>
+        <a
+          class="due-btn home-due-btn"
+          data-front-due
+          href="/lessons"
+          aria-label="写作到期，打开写作方向"
+        >
+          <span class="home-due-num" data-front-due-count>—</span>
+          <span>到期</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="card home-plan-card" aria-labelledby="home-plan-title">
+    <div class="plan-head home-plan-head">
+      <h2 id="home-plan-title">今日 15 分钟混学</h2>
+      <span class="meta tabular">15 分钟</span>
+    </div>
+    <ul
+      class="home-mix"
+      aria-label="本次方向时间分配：听 5 分钟，说 4 分钟，读 4 分钟，写 2 分钟"
+    >
+      <li class="home-mix-lead">听 5′</li>
+      <li class="home-mix-lead">说 4′</li>
+      <li>读 4′</li>
+      <li>写 2′</li>
+    </ul>
+    <p class="home-plan-note">
+      先听话后产出：先听后说，再用读和写收尾。<strong>听 5′ · 说 4′</strong> 放在最前。
+    </p>
+    <div class="home-plan-actions">
+      <a class="btn primary wide" href="/review">开始今日复习</a>
+      <a class="btn wide" href="/review?mode=due">只做到期复习</a>
+    </div>
+  </section>
+</section>
+
+<script>
+  import '../islands/home';
+</script>
+
+<style is:global>
+  .home-retention-hint {
+    margin: 0.35rem 0 0;
+  }
+
+  .home-island {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .home-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .home-empty h2 {
+    margin: 0;
+  }
+
+  .home-empty-cta {
+    align-self: flex-start;
+  }
+
+  .home-fronts-head {
+    margin-bottom: 0.25rem;
+  }
+
+  .home-ledger {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .home-due-btn {
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .home-due-btn .home-due-num {
+    font-size: var(--type-card);
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.1;
+  }
+
+  .home-plan-card {
+    margin-top: 0;
+  }
+
+  .home-plan-head {
+    margin-bottom: 0.75rem;
+  }
+
+  .home-mix {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0 0 0.75rem;
+    padding: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .home-mix li {
+    padding: 0.45rem 0.25rem;
+    text-align: center;
+    font-size: var(--type-meta-lg);
+    font-variant-numeric: tabular-nums;
+    border-right: 1px solid var(--border);
+  }
+
+  .home-mix li:last-child {
+    border-right: 0;
+  }
+
+  .home-mix .home-mix-lead {
+    font-weight: 600;
+  }
+
+  .home-plan-note {
+    font-size: var(--type-meta-lg);
+    margin: 0 0 0.9rem;
+  }
+
+  .home-plan-note strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .home-plan-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-island {
+      scroll-behavior: auto;
+    }
+  }
+</style>
