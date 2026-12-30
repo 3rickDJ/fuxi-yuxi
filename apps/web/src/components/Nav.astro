@@ -1,0 +1,40 @@
+---
+interface Props {
+  pathname?: string;
+}
+
+const { pathname = Astro.url.pathname } = Astro.props;
+const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+const items = [
+  {
+    href: '/',
+    label: '今日',
+    active: (path: string) => path === '/' || path.startsWith('/review'),
+  },
+  {
+    href: '/lessons',
+    label: '课程',
+    active: (path: string) => path.startsWith('/lessons'),
+  },
+  {
+    href: '/progress',
+    label: '进度',
+    active: (path: string) => path.startsWith('/progress'),
+  },
+  {
+    href: '/settings',
+    label: '设置',
+    active: (path: string) => path.startsWith('/settings'),
+  },
+];
+---
+
+<nav class="bottom-nav" aria-label="主导航">
+  {
+    items.map((item) => (
+      <a href={item.href} aria-current={item.active(normalized) ? 'page' : undefined}>
+        {item.label}
+      </a>
+    ))
+  }
+</nav>

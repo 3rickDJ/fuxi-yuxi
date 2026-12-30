@@ -1,0 +1,29 @@
+---
+interface Props {
+  title: string;
+  meta?: string;
+  note?: string;
+  headingClass?: string;
+}
+
+const { title, meta, note, headingClass } = Astro.props;
+---
+
+<header class="top">
+  {meta && <p class="meta">{meta}</p>}
+  <div class="head-row">
+    <div>
+      <h1 class={headingClass}>{title}</h1>
+      {note && <p class="meta-09">{note}</p>}
+      <slot name="summary" />
+    </div>
+    {
+      Astro.slots.has('actions') && (
+        <div class="head-actions">
+          <slot name="actions" />
+        </div>
+      )
+    }
+  </div>
+  <slot />
+</header>

@@ -1,0 +1,17 @@
+---
+// 白文 (baiwen) = accent fill with paper glyph; 朱文 (zhuwen) = accent keyline with accent glyph.
+interface Props {
+  glyph: string;
+  label: string;
+  variant?: 'baiwen' | 'zhuwen';
+}
+
+const { glyph, label, variant = 'baiwen' } = Astro.props;
+---
+
+<span class="seal">
+  <span
+    class:list={['seal-mark', { solid: variant === 'baiwen' }]}
+    aria-hidden="true">{glyph}</span>
+  <span>{label}</span>
+</span>

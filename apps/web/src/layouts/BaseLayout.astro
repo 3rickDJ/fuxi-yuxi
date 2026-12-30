@@ -1,23 +1,27 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
+import Nav from '../components/Nav.astro';
 
 interface Props {
   title: string;
   description?: string;
+  wide?: boolean;
 }
 
 const {
   title,
   description = '用间隔重复复习和预习汉语课程的离线 PWA',
+  wide = false,
 } = Astro.props;
+const pathname = Astro.url.pathname;
 ---
 
 <!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#b91c1c" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -28,9 +32,25 @@ const {
     <ClientRouter />
   </head>
   <body>
-    <main>
-      <slot />
-    </main>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class:list={['app', { 'app-wide': wide }]}>
+      {
+        Astro.slots.has('header') ? (
+          <slot name="header" />
+        ) : (
+          <header class="top site-header">
+            <a class="site-title" href="/">复习预习</a>
+          </header>
+        )
+      }
+      <main id="main">
+        <slot />
+      </main>
+      <footer class="foot-note">
+        <slot name="footer">离线可用 · 数据保存在本机</slot>
+      </footer>
+      <Nav pathname={pathname} />
+    </div>
     <script>
       import { registerSW } from 'virtual:pwa-register';
       registerSW({ immediate: true });
