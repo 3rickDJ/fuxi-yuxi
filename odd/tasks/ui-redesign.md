@@ -1,0 +1,35 @@
+# UI redesign — science-based study, speaking & listening first (fuxi-yuxi)
+
+Branch: `feat/ui-redesign` · Status: active
+
+Design-led redesign of the fuxi-yuxi PWA through gentle-design artboards under `design/<slug>/`; app code changes only after the human picks a direction.
+
+## Specs
+
+S1 — The redesign runs with gentle-design artboards first: "me gustaría que me ayudaras a disegnar iniciemosgentle design" (user, verbatim), so directions are written to `design/<slug>/` and reviewed on the canvas before any `apps/web/` change.
+
+S2 — Scope is all four screen groups the user selected: "Repaso (review), Inicio + navegación, Lecciones y ejercicios, Configuración y progreso".
+
+S3 — The learning criterion is the user's own: "aprender basado en ciencia [con tres frentes de tipos de input o output: habla, escucha, escritura, lectura; habla y escucha es lo mas importante del mundo]" — the design makes the four skill fronts (speaking, listening, reading, writing) explicit and puts speaking and listening first.
+
+S4 — Design system comes from the project's real styles: source `apps/web/src/styles/global.css` (and component styles); `design/system.md` and `design/system.html` are synced first, and every artboard uses only those tokens and component rules.
+
+S5 — Existing product constraints stay: Chinese-first UI with progressive disclosure help (Spanish default, English option), installable offline PWA, 15-minute daily session, Lessons 17–18 content (汉语教程 1下).
+
+## Tasks
+
+T1 · Design system sync: write design/system.md and design/system.html from apps/web/src/styles/global.css · S4 · gentle-ai-worker · commit: yes
+T2 · Three direction artboards for the core study loop (review screen), differing in structure/visual strategy, built on the synced system · S1, S2, S3, S5 · gentle-ai-worker · commit: yes
+T3 · Expand the chosen direction to all four screen groups · S2, S3, S5 · gentle-ai-worker · commit: yes
+T4 · Implement the chosen artboards in apps/web (only after the human picks and approves) · S5 · gentle-ai-worker · commit: yes
+T5 · Research digest recorded at docs/design-research.md (evidence→UI mapping, product patterns, PWA feasibility, ergonomics, the three directions) · S1, S3 · gentle-ai-worker · commit: yes
+
+## Log
+
+L1 · User (verbatim): "ya la vi pero me gustaría que me ayudaras a disegnar iniciemosgentle design lo ahre ahortia porfa"
+
+L2 · User scope + criterion answers (verbatim): "Repaso (review), Inicio + navegación, Lecciones y ejercicios, Configuración y progreso" — criterion: "aprender basado en ciencia [con tres frentes de tipos de input o output: habla, escucha, escritura, lectura; habla y escucha es lo mas importante del mundo]"
+
+L3 · Design gate: gentle_design list reported no designs in design/, no design/system.md, one design source (apps/web/src/styles/global.css), canvas not running — so the design system sync (T1) runs before any artboard.
+
+L4 · Design research digest (explorer, sources kept in docs/design-research.md): retrieval practice g≈0.50 and immediate corrective feedback (answer + diff + one-line rule + recycle later); interleaving g≈0.40 so sessions mix lessons/tones, not blocked by lesson; default Again/Good grade with next-interval labels and undo (4-button optional); input before output in the same session; separate listening/speaking/reading/writing tracking (input practice barely transfers to speaking); listening via dictation with replay, blurred transcript and peek; speaking via native→record→A/B compare→short rubric self-grade (never label ASR as pronunciation mastery); honest progress (retention, due forecast, front balance, tone map) instead of streak as main metric; on mobile replace hover-help with a visible ? + press/long-press, keep hover as desktop shortcut. Three directions the evidence suggests: 1. Cuatro Frentes, una sesión (home = 听/说/读/写 fronts + a mixed 15-min session weighted to listening/speaking); 2. Estudio de voz sin nota (speaking studio: shadow→record→A/B compare→self-grade, tone minimal pairs); 3. Dificultad honesta (reveal-before-grade 2-button loop, immediate diff+rule feedback, honest progress).
