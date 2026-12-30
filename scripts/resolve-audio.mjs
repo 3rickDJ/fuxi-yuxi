@@ -15,16 +15,18 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, '..');
 
 export const DEFAULT_FOLDER_ID = '1OtnqKG1rO96JR0HSqzL6uZpsMIoJDjhi';
+export const SHANG_FOLDER_ID = '13YKqt7ZpK_FCBPdM6Bvzfm35OwwuQWyy';
+export const DEFAULT_FOLDER_IDS = [DEFAULT_FOLDER_ID, SHANG_FOLDER_ID];
 export const MANIFEST_SOURCE_KIND = 'google-drive-public-folder';
 export const DEFAULT_OUT = path.join('content', 'audio', 'manifest.json');
 
 const LISTING_URL = (folderId) =>
   `https://drive.google.com/embeddedfolderview?id=${encodeURIComponent(folderId)}#list`;
 
-const USAGE = `Usage: node scripts/resolve-audio.mjs [--folder <id>] [--out <path>] [--from <html-file>]
+const USAGE = `Usage: node scripts/resolve-audio.mjs [--folder <id>]... [--out <path>] [--from <html-file>]
 
-Lists a public Google Drive folder and writes the audio manifest.
-  --folder <id>   Drive folder id (default: ${DEFAULT_FOLDER_ID})
+Lists one or more public Google Drive folders and writes the audio manifest.
+  --folder <id>   Drive folder id (repeatable; default: ${DEFAULT_FOLDER_IDS.join(' and ')})
   --out <path>    manifest path (default: ${DEFAULT_OUT})
   --from <path>   read a captured listing HTML file instead of the network (offline/testing)
 Exit code 0 when the manifest was written, 1 on any failure (nothing is written then).`;
@@ -70,14 +72,34 @@ export function parseListing(html) {
   return entries;
 }
 
-export function buildManifest(entries, folderId) {
-  const files = entries
+function sortedFiles(entries) {
+  return entries
     .map(({ file, driveId }) => ({ file, driveId }))
     .sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0));
+}
+
+export function buildManifest(entries, folderId) {
   return {
     source: {
       kind: MANIFEST_SOURCE_KIND,
       folderId,
+      downloadUrlTemplate: DEFAULT_DOWNLOAD_URL_TEMPLATE,
+    },
+    files: sortedFiles(entries),
+  };
+}
+
+export function buildMultiFolderManifest(groups) {
+  if (groups.length === 1) {
+    return buildManifest(groups[0].entries, groups[0].folderId);
+  }
+  const folderIds = groups.map((group) => group.folderId);
+  const files = sortedFiles(groups.flatMap((group) => group.entries));
+  return {
+    source: {
+      kind: MANIFEST_SOURCE_KIND,
+      folderId: folderIds[0],
+      folderIds,
       downloadUrlTemplate: DEFAULT_DOWNLOAD_URL_TEMPLATE,
     },
     files,
@@ -85,7 +107,7 @@ export function buildManifest(entries, folderId) {
 }
 
 function parseArgs(argv) {
-  const options = { folder: DEFAULT_FOLDER_ID, out: DEFAULT_OUT, from: null, help: false };
+  const options = { folders: [], out: DEFAULT_OUT, from: null, help: false };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--help' || arg === '-h') {
@@ -95,7 +117,11 @@ function parseArgs(argv) {
       if (!value || value.startsWith('--')) {
         throw new Error(`missing value for ${arg}`);
       }
-      options[arg.slice(2)] = value;
+      if (arg === '--folder') {
+        options.folders.push(value);
+      } else {
+        options[arg.slice(2)] = value;
+      }
       i += 1;
     } else {
       throw new Error(`unknown argument: ${arg}`);
@@ -155,9 +181,24 @@ async function main() {
   }
 
   try {
-    const html = await loadHtml(options);
-    const entries = parseListing(html);
-    const manifest = buildManifest(entries, options.folder);
+    const folderIds =
+      options.folders.length > 0
+        ? options.folders
+        : options.from
+          ? [DEFAULT_FOLDER_ID]
+          : DEFAULT_FOLDER_IDS;
+    if (options.from && folderIds.length > 1) {
+      throw new Error('--from reads a single listing; pass at most one --folder with --from');
+    }
+    const groups = [];
+    for (const folderId of folderIds) {
+      const html = await loadHtml({ folder: folderId, from: options.from });
+      groups.push({ folderId, entries: parseListing(html) });
+    }
+    const manifest =
+      groups.length === 1
+        ? buildManifest(groups[0].entries, groups[0].folderId)
+        : buildMultiFolderManifest(groups);
     const outPath = path.resolve(process.cwd(), options.out);
     writeManifestAtomically(outPath, manifest);
     const shown = path.relative(process.cwd(), outPath) || outPath;

@@ -52,11 +52,14 @@ node scripts/fetch-audio.mjs --only 17- --force --dir /tmp/audio-check
 ```
 
 `resolve-audio.mjs` reads the unauthenticated listing endpoint
-`https://drive.google.com/embeddedfolderview?id=<FOLDER_ID>#list` (default folder
-`1OtnqKG1rO96JR0HSqzL6uZpsMIoJDjhi`, override with `--folder <id>`, output
-`content/audio/manifest.json`, override with `--out <path>`; `--from <html-file>`
-reads a captured listing instead of the network for offline tests). Each entry is
-parsed from `<div class="flip-entry" id="entry-<FILE_ID>">` plus its
+`https://drive.google.com/embeddedfolderview?id=<FOLDER_ID>#list` for the two
+textbook audio folders by default — 1下 `1OtnqKG1rO96JR0HSqzL6uZpsMIoJDjhi` and
+1上 `13YKqt7ZpK_FCBPdM6Bvzfm35OwwuQWyy` — merges their files into
+`content/audio/manifest.json` (override with repeated `--folder <id>`, output
+override with `--out <path>`). `--from <html-file>` reads a single captured
+listing instead of the network for offline tests (it defaults to the 1下 folder
+when no `--folder` is given). Each entry is parsed from
+`<div class="flip-entry" id="entry-<FILE_ID>">` plus its
 `<div class="flip-entry-title">NAME</div>`. The manifest is deterministic: files
 sorted by name, no timestamps, stable 2-space JSON, written temp-then-rename. A
 network failure, an empty listing or a truncated listing exits non-zero and
@@ -69,11 +72,18 @@ Manifest shape (`content/audio/manifest.json`):
   "source": {
     "kind": "google-drive-public-folder",
     "folderId": "1OtnqKG1rO96JR0HSqzL6uZpsMIoJDjhi",
+    "folderIds": [
+      "1OtnqKG1rO96JR0HSqzL6uZpsMIoJDjhi",
+      "13YKqt7ZpK_FCBPdM6Bvzfm35OwwuQWyy"
+    ],
     "downloadUrlTemplate": "https://drive.google.com/uc?export=download&id={id}"
   },
   "files": [{ "file": "17-1.mp3", "driveId": "1mVaZG4YFnvdzCebCnla7gR8Ncs9brAGE" }]
 }
 ```
+
+`source.folderId` is the first/default folder and `source.folderIds` lists every
+folder merged into the manifest; single-folder manifests omit `folderIds`.
 
 `fetch-audio.mjs` downloads each entry from
 `https://drive.google.com/uc?export=download&id=<DRIVE_ID>` (or the manifest's
@@ -93,8 +103,10 @@ node --test scripts/audio.test.mjs
 
 They use the real captured listing `scripts/__fixtures__/embeddedfolderview-mp3.html`
 (plus `-empty.html` and `-truncated.html`) to pin the four Lesson 17 Drive ids and
-manifest determinism, and exercise the magic check and the fetch CLI offline via a
-`file://` download template.
+manifest determinism, with a multi-folder merge test and a check that the committed
+manifest covers lessons 1–20 with the per-lesson track counts and preserved
+lessons 17/18 ids; they also exercise the magic check and the fetch CLI offline via
+a `file://` download template.
 
 ## Markdown to JSON
 

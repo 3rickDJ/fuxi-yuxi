@@ -14,7 +14,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { parseListing, buildManifest, MANIFEST_SOURCE_KIND } from './resolve-audio.mjs';
+import {
+  parseListing,
+  buildManifest,
+  buildMultiFolderManifest,
+  MANIFEST_SOURCE_KIND,
+} from './resolve-audio.mjs';
 import {
   isAudioBuffer,
   validateAudioBytes,
@@ -34,6 +39,36 @@ const EXPECTED_17 = {
   '17-3.mp3': '1dsSEeNz8wUX_Y8pO0ijt2vq3Ej89yZAG',
   '17-4.mp3': '1vU0-ChLe8gGPNklk-N1gIwfW5f-n7iKd',
 };
+
+const EXPECTED_18 = {
+  '18-1.mp3': '10q1ZKz2-vNGfY77zUE2SXVHNXzyU90LB',
+  '18-2.mp3': '1O047xphhTo9JJADJ50xGoR7uszfronW6',
+  '18-3.mp3': '1hg694Og2ixJ4Dqa7FZpAtv6wG7LgUfuj',
+  '18-4.mp3': '1qSqCu4p1Huzoep_3xf2gtYLjCgocHcb7',
+};
+
+const EXPECTED_TRACK_COUNTS = new Map([
+  [1, 4],
+  [2, 4],
+  [3, 5],
+  [4, 5],
+  [5, 4],
+  [6, 4],
+  [7, 3],
+  [8, 3],
+  [9, 3],
+  [10, 3],
+  [11, 5],
+  [12, 4],
+  [13, 4],
+  [14, 4],
+  [15, 4],
+  [16, 4],
+  [17, 4],
+  [18, 4],
+  [19, 4],
+  [20, 4],
+]);
 
 function output(result) {
   return (result.stdout ?? '') + (result.stderr ?? '');
@@ -106,6 +141,36 @@ test('buildManifest is deterministic, sorted by file name, and carries the sourc
   }
 });
 
+test('buildMultiFolderManifest merges folders deterministically and records all folder ids', () => {
+  const html = readFileSync(path.join(fixtures, 'embeddedfolderview-mp3.html'), 'utf8');
+  const xia = parseListing(html);
+  const shang = [
+    { file: '15-4.mp3', driveId: 'shang-15-4' },
+    { file: '01-1.mp3', driveId: 'shang-01-1' },
+    { file: '00 汉语教程（第3版）第一册 上.mp3', driveId: 'shang-intro' },
+  ];
+  const manifest = buildMultiFolderManifest([
+    { folderId: 'folder-xia', entries: xia },
+    { folderId: 'folder-shang', entries: shang },
+  ]);
+  assert.deepEqual(manifest.source, {
+    kind: MANIFEST_SOURCE_KIND,
+    folderId: 'folder-xia',
+    folderIds: ['folder-xia', 'folder-shang'],
+    downloadUrlTemplate: DEFAULT_DOWNLOAD_URL_TEMPLATE,
+  });
+  const names = manifest.files.map((entry) => entry.file);
+  assert.deepEqual(names, [...names].sort());
+  assert.equal(manifest.files.length, 43);
+  assert.ok(names.includes('01-1.mp3'));
+
+  const reversed = buildMultiFolderManifest([
+    { folderId: 'folder-xia', entries: [...xia].reverse() },
+    { folderId: 'folder-shang', entries: [...shang].reverse() },
+  ]);
+  assert.equal(JSON.stringify(manifest, null, 2), JSON.stringify(reversed, null, 2));
+});
+
 test('resolve-audio CLI writes a byte-identical manifest for the same fixture', (t) => {
   const dir = scratch(t);
   const a = path.join(dir, 'a.json');
@@ -151,6 +216,45 @@ test('resolve-audio CLI exits non-zero on a truncated listing and writes no mani
   assert.match(output(result), /malformed/i);
   assert.equal(existsSync(out), false);
   assert.deepEqual(readdirSync(dir), []);
+});
+
+test('committed manifest covers lessons 1-20 with live Drive ids and preserves existing entries', () => {
+  const manifest = JSON.parse(
+    readFileSync(path.join(repoRoot, 'content', 'audio', 'manifest.json'), 'utf8'),
+  );
+  assert.equal(manifest.source.kind, MANIFEST_SOURCE_KIND);
+  assert.equal(manifest.source.downloadUrlTemplate, DEFAULT_DOWNLOAD_URL_TEMPLATE);
+  assert.ok(Array.isArray(manifest.files));
+
+  const names = manifest.files.map((entry) => entry.file);
+  assert.deepEqual(names, [...names].sort());
+  assert.equal(new Set(names).size, names.length);
+  assert.equal(manifest.files.length, 100);
+
+  const counts = new Map();
+  for (const entry of manifest.files) {
+    assert.deepEqual(Object.keys(entry).sort(), ['driveId', 'file']);
+    assert.ok(entry.driveId.length > 0, `empty driveId for ${entry.file}`);
+    assert.match(entry.driveId, /^[A-Za-z0-9_-]+$/);
+    const match = /^(\d{2})-(\d+)\.mp3$/.exec(entry.file);
+    if (match) {
+      const lesson = Number(match[1]);
+      counts.set(lesson, (counts.get(lesson) ?? 0) + 1);
+    }
+  }
+  for (const [lesson, expected] of EXPECTED_TRACK_COUNTS) {
+    assert.equal(counts.get(lesson), expected, `unexpected track count for lesson ${lesson}`);
+  }
+  assert.equal(names.includes('22-4.mp3'), false);
+  assert.ok(names.includes('00 汉语教程（第3版）第一册 上.mp3'));
+  assert.ok(names.includes('00 汉语教程 第三版 第一册 下.mp3'));
+
+  const byFile = new Map(manifest.files.map((entry) => [entry.file, entry.driveId]));
+  for (const expected of [EXPECTED_17, EXPECTED_18]) {
+    for (const [file, driveId] of Object.entries(expected)) {
+      assert.equal(byFile.get(file), driveId, `unexpected drive id for ${file}`);
+    }
+  }
 });
 
 // ---------------------------------------------------------------------------
