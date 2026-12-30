@@ -2,19 +2,19 @@
   "arrangement": "free",
   "positions": {
     "system": {
-      "x": 36,
-      "y": 8
+      "x": 0,
+      "y": 21
     },
     "01-cuatro-frentes.html": {
-      "x": 1520,
-      "y": 0
+      "x": 1523,
+      "y": 4
     },
     "02-estudio-de-voz.html": {
-      "x": 1990,
+      "x": 2022,
       "y": 0
     },
     "03-dificultad-honesta.html": {
-      "x": 2460,
+      "x": 2492,
       "y": 0
     }
   }
