@@ -1,30 +1,343 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import LessonBrowse from '../../components/LessonBrowse.astro';
 import ExerciseIsland from '../../components/ExerciseIsland.astro';
 import type { BrowseLesson } from '../../lib/lesson-browse.ts';
 import type { ExerciseSectionSummary } from '../../lib/exercise-sections.ts';
+import {
+  PINYIN_MODES,
+  buildRubyUnits,
+  findDictationItem,
+  pinyinModeHint,
+  pinyinModeLabel,
+  type LessonViewLesson,
+} from '../../lib/lesson-view.ts';
 
 export function getStaticPaths() {
   const lessonModules = import.meta.glob('../../generated/lessons/*.json', {
     eager: true,
     import: 'default',
   });
-  const allLessons = Object.values(lessonModules) as BrowseLesson[];
+  const allLessons = Object.values(lessonModules) as LessonViewLesson[];
   return allLessons.map((lesson) => ({
     params: { slug: lesson.id },
     props: { lesson },
   }));
 }
 
-const { lesson } = Astro.props;
+const { lesson } = Astro.props as { lesson: LessonViewLesson };
+const browseLesson = lesson as unknown as BrowseLesson;
+const vocab = lesson.vocab ?? [];
+const languagePoints = lesson.languagePoints ?? [];
 const exercises =
   (lesson as unknown as { exercises?: ExerciseSectionSummary[] }).exercises ?? [];
+const passageItems = lesson.text ?? [];
+const passageBlocks = passageItems.map((item) => ({
+  item,
+  units: buildRubyUnits(item.hanzi, item.pinyin ?? '', vocab),
+}));
+const dictation = findDictationItem(lesson);
+const pinyinHint = pinyinModeHint('tones');
 ---
 
 <BaseLayout title={`${lesson.title} · 复习预习`}>
-  <a class="back-link" href="/lessons/">← 返回课程</a>
-  <h1>{lesson.title}</h1>
-  <LessonBrowse lesson={lesson} />
-  <ExerciseIsland lessonId={lesson.id} exercises={exercises} />
+  <div class="ls-page" data-lesson-page data-lesson-id={lesson.id}>
+    <PageHeader
+      title={lesson.title}
+      headingClass="lesson-title"
+      meta={`第 ${lesson.number ?? ''} 课 · 汉语教程 1下`}
+      note={`${lesson.pinyin ? `${lesson.pinyin} · ` : ''}生词 ${vocab.length} · 语言点 ${languagePoints.length}`}
+    >
+      <div slot="actions" class="ls-head-actions">
+        <a class="btn small ls-back-btn" href="/lessons/">← 返回课程</a>
+        <span
+          class="offline-badge ls-offline"
+          data-offline-badge
+          hidden>已离线</span
+        >
+      </div>
+    </PageHeader>
+
+    <div class="layout">
+      <div class="ls-main-col">
+        <nav class="section-tabs ls-section-tabs" aria-label="本课内容">
+          <a class="section-tab ls-section-link" href="#section-text">课文</a>
+          <a class="section-tab ls-section-link" href="#section-vocab">生词</a>
+          <a class="section-tab ls-section-link" href="#section-points">语言点</a>
+          <a class="section-tab ls-section-link" href="#section-practice">练习</a>
+        </nav>
+
+        <section
+          class="card ls-section ls-text-section"
+          id="section-text"
+          aria-labelledby="text-heading"
+        >
+          <div class="card-head">
+            <h2 id="text-heading">课文</h2>
+            <span class="meta">{passageItems.length} 句</span>
+          </div>
+          <div class="ls-pinyin-toggle" role="group" aria-label="拼音显示方式">
+            {
+              PINYIN_MODES.map((mode) => (
+                <button
+                  type="button"
+                  class="btn small ls-pinyin-btn"
+                  data-pinyin-mode={mode}
+                  aria-pressed={mode === 'tones' ? 'true' : 'false'}
+                >
+                  {pinyinModeLabel(mode)}
+                </button>
+              ))
+            }
+          </div>
+          <p class="meta-09 ls-pinyin-hint" data-pinyin-hint>
+            {pinyinHint}
+          </p>
+          <div class="ls-passage ls-mode-tones" id="ls-passage">
+            {
+              passageBlocks.map(({ item, units }) => (
+                <p class="ls-passage-line" data-text-item-id={item.id}>
+                  {item.speaker && (
+                    <span class="ls-speaker">{item.speaker}</span>
+                  )}
+                  {units.map((unit) =>
+                    unit.type === 'punct' ? (
+                      <span class="ls-punct">{unit.text}</span>
+                    ) : (
+                      <button
+                        type="button"
+                        class:list={['ls-word', { 'ls-hard': unit.difficult }]}
+                        data-item-id={item.id}
+                        data-hanzi={unit.hanzi}
+                        data-pinyin={unit.pinyin}
+                        data-vocab-id={unit.vocabId ?? ''}
+                        aria-label={`${unit.hanzi} ${unit.pinyin}，点按看释义`}
+                      >
+                        <ruby>{unit.hanzi}<rt data-full={unit.pinyin} data-tone={unit.tone}>{unit.tone}</rt></ruby>
+                      </button>
+                    ),
+                  )}
+                </p>
+              ))
+            }
+          </div>
+        </section>
+
+        <LessonBrowse lesson={browseLesson} />
+        <ExerciseIsland
+          lessonId={lesson.id}
+          exercises={exercises}
+          dictation={dictation}
+        />
+      </div>
+
+      <aside class="margin-note ls-margin-note" aria-label="旁注">
+        <p>
+          <strong>旁注 · 先读字再求助。</strong>
+          拼音默认「只标声调」，可切「难词 / 全部」；点词语才打开释义，避免整段翻译替代阅读。
+        </p>
+        <p>
+          听写原文在提交一次或跳过后才可「看一眼」——这是先尝试再揭晓的设计假设，不是已证实的优越性。
+        </p>
+      </aside>
+    </div>
+
+    <div class="sheet-wrap ls-sheet-wrap" id="ls-word-sheet" hidden>
+      <section
+        class="sheet ls-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ls-sheet-hanzi"
+        tabindex="-1"
+      >
+        <div class="sheet-head">
+          <div>
+            <h2 class="ls-sheet-hanzi" id="ls-sheet-hanzi" lang="zh-CN"></h2>
+            <p class="ls-sheet-pinyin" id="ls-sheet-pinyin"></p>
+          </div>
+          <button type="button" class="btn small" id="ls-sheet-close">
+            关闭
+          </button>
+        </div>
+        <div class="ls-sheet-lines" id="ls-sheet-lines"></div>
+      </section>
+    </div>
+  </div>
 </BaseLayout>
+
+<style is:global>
+  .ls-page {
+    min-width: 0;
+  }
+
+  .ls-main-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .ls-head-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  .ls-back-btn {
+    text-decoration: none;
+  }
+
+  .ls-section-tabs {
+    margin: 0.25rem 0 0;
+  }
+
+  .ls-section-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+
+  .ls-section {
+    scroll-margin-top: 1rem;
+  }
+
+  .ls-pinyin-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .ls-pinyin-btn[aria-pressed='true'] {
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  .ls-pinyin-hint {
+    margin: 0 0 0.75rem;
+  }
+
+  .ls-passage {
+    margin: 0;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ls-passage-line {
+    margin: 0;
+    padding: 0.25rem 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-synthesis-weight: none;
+    font-size: 1.5rem;
+    line-height: 2.2;
+  }
+
+  .ls-speaker {
+    display: inline-block;
+    margin-right: 0.35rem;
+    padding: 0 0.35rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: var(--type-meta);
+    color: var(--muted);
+    vertical-align: middle;
+  }
+
+  .ls-word {
+    display: inline;
+    min-height: 0;
+    min-width: 0;
+    margin: 0 0.04rem;
+    padding: 0 0.05rem;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-synthesis-weight: none;
+    font-size: inherit;
+    line-height: inherit;
+    cursor: pointer;
+  }
+
+  .ls-word:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  .ls-word ruby {
+    ruby-position: over;
+  }
+
+  .ls-word rt {
+    font-family: var(--font-sans);
+    font-size: 0.45em;
+    line-height: 1.2;
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .ls-mode-difficult .ls-word:not(.ls-hard) rt {
+    visibility: hidden;
+  }
+
+  .ls-punct {
+    margin: 0 0.12rem;
+  }
+
+  .ls-margin-note {
+    margin-top: 0.5rem;
+  }
+
+  .ls-sheet-hanzi {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-synthesis-weight: none;
+    font-size: var(--type-section);
+    line-height: 1.3;
+  }
+
+  .ls-sheet-pinyin {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-sans);
+    font-size: var(--type-meta-lg);
+    color: var(--muted);
+  }
+
+  .ls-sheet-lines {
+    font-size: var(--type-meta-lg);
+  }
+
+  .ls-sheet-lines p {
+    margin: 0 0 0.4rem;
+  }
+
+  .ls-sheet-lines p:last-child {
+    margin-bottom: 0;
+  }
+
+  .ls-sheet-label {
+    color: var(--muted);
+  }
+
+  .ls-sheet-value {
+    font-family: var(--font-sans);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ls-page,
+    .ls-section {
+      scroll-behavior: auto;
+    }
+  }
+</style>

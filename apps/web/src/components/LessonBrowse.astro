@@ -8,54 +8,182 @@ interface Props {
 const { lesson } = Astro.props;
 ---
 
-<section class="lesson-browse" id="lesson-browse" data-lesson-id={lesson.id}>
-  <p class="muted">
-    生词 {lesson.vocab.length} · 语言点 {lesson.languagePoints.length}
-  </p>
-
-  <section class="browse-section" aria-labelledby="vocab-heading">
-    <h2 id="vocab-heading">生词</h2>
-    <p class="muted browse-hint">
-      悬停或长按片刻，或按住 ? 键查看拼音和释义
+<section class="lesson-browse ls-browse" id="lesson-browse" data-lesson-id={lesson.id}>
+  <section class="card ls-section" id="section-vocab" aria-labelledby="vocab-heading">
+    <div class="card-head">
+      <h2 id="vocab-heading">生词</h2>
+      <span class="meta">{lesson.vocab.length} 个</span>
+    </div>
+    <p class="muted ls-browse-hint">
+      点「?」查看释义；也可悬停或长按片刻。
     </p>
-    <ul class="vocab-list">
-      {lesson.vocab.map((item) => (
-        <li class="vocab-item browse-item" data-vocab-id={item.id} tabindex="0">
-          <span class="vocab-hanzi">{item.hanzi}</span>
-          <div class="browse-help" hidden></div>
-        </li>
-      ))}
+    <ul class="ls-ledger">
+      {
+        lesson.vocab.map((item) => (
+          <li class="ls-row ls-vocab-row" data-vocab-id={item.id}>
+            <div class="ls-row-main">
+              <span class="ls-vocab-hanzi" lang="zh-CN">
+                {item.hanzi}
+              </span>
+              {item.pinyin && (
+                <span class="ls-vocab-pinyin">{item.pinyin}</span>
+              )}
+              <button
+                type="button"
+                class="help-btn ls-help-btn"
+                aria-expanded="false"
+                aria-controls={`vocab-help-${item.id}`}
+                aria-label={`查看「${item.hanzi}」释义`}
+              >
+                ?
+              </button>
+            </div>
+            <div
+              class="ls-row-help"
+              id={`vocab-help-${item.id}`}
+              hidden
+            ></div>
+          </li>
+        ))
+      }
     </ul>
   </section>
 
-  <section class="browse-section" aria-labelledby="language-points-heading">
-    <h2 id="language-points-heading">语言点</h2>
-    <p class="muted browse-hint">
-      悬停或长按片刻，或按住 ? 键查看说明
+  <section class="card ls-section" id="section-points" aria-labelledby="points-heading">
+    <div class="card-head">
+      <h2 id="points-heading">语言点</h2>
+      <span class="meta">{lesson.languagePoints.length} 条</span>
+    </div>
+    <p class="muted ls-browse-hint">
+      点「?」查看说明；也可悬停或长按片刻。
     </p>
-    <ul class="language-point-list">
-      {lesson.languagePoints.map((point) => (
-        <li
-          class="language-point browse-item"
-          data-language-point-id={point.id}
-          tabindex="0"
-        >
-          <span class="language-point-title">{point.title}</span>
-          <div class="browse-help" hidden></div>
-        </li>
-      ))}
+    <ul class="ls-ledger">
+      {
+        lesson.languagePoints.map((point) => (
+          <li
+            class="ls-row ls-point-row"
+            data-language-point-id={point.id}
+          >
+            <div class="ls-row-main">
+              <span class="ls-point-title">{point.title}</span>
+              <button
+                type="button"
+                class="help-btn ls-help-btn"
+                aria-expanded="false"
+                aria-controls={`point-help-${point.id}`}
+                aria-label={`查看「${point.title}」说明`}
+              >
+                ?
+              </button>
+            </div>
+            <div
+              class="ls-row-help"
+              id={`point-help-${point.id}`}
+              hidden
+            ></div>
+          </li>
+        ))
+      }
     </ul>
   </section>
-
-  <nav class="browse-actions" aria-label="学习操作">
-    <a class="lesson-link" href="/review/">
-      <strong>开始复习</strong>
-      <span class="muted"> · 进入复习 →</span>
-    </a>
-    <a class="back-link" href="/lessons/">← 返回课程列表</a>
-  </nav>
 </section>
 
 <script>
   import '../islands/lesson-browse';
 </script>
+
+<style is:global>
+  .ls-browse {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .ls-section {
+    scroll-margin-top: 1rem;
+  }
+
+  .ls-browse-hint {
+    margin: 0 0 0.75rem;
+    font-size: var(--type-meta-lg);
+  }
+
+  .ls-ledger {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .ls-row {
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ls-row-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.75rem;
+    min-height: 2.75rem;
+  }
+
+  .ls-vocab-hanzi {
+    font-family: var(--font-serif);
+    font-size: var(--type-card);
+    font-weight: 400;
+    font-synthesis-weight: none;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+  }
+
+  .ls-vocab-pinyin {
+    font-family: var(--font-sans);
+    font-size: var(--type-meta-lg);
+    color: var(--muted);
+  }
+
+  .ls-point-title {
+    flex: 1 1 12rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .ls-help-btn {
+    margin-left: auto;
+    flex: 0 0 auto;
+    min-width: 2.75rem;
+    font-weight: 600;
+  }
+
+  .ls-row-help {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+    font-size: var(--type-meta-lg);
+  }
+
+  .ls-row-help p {
+    margin: 0 0 0.35rem;
+  }
+
+  .ls-row-help p:last-child {
+    margin-bottom: 0;
+  }
+
+  .ls-help-label {
+    color: var(--muted);
+  }
+
+  .ls-help-value {
+    font-family: var(--font-sans);
+    white-space: pre-line;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ls-section {
+      scroll-behavior: auto;
+    }
+  }
+</style>

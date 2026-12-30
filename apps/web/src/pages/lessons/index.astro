@@ -1,32 +1,228 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { lessonPath, type BrowseLesson } from '../../lib/lesson-browse.ts';
+import PageHeader from '../../components/PageHeader.astro';
+import Seal from '../../components/Seal.astro';
+import { lessonPath } from '../../lib/lesson-browse.ts';
+import {
+  summarizeLessonChecklist,
+  type LessonViewLesson,
+} from '../../lib/lesson-view.ts';
+import { emptyChecklistProgress } from '../../lib/checklist-progress.ts';
 
 const lessonModules = import.meta.glob('../../generated/lessons/*.json', {
   eager: true,
   import: 'default',
 });
-const lessons = (Object.values(lessonModules) as BrowseLesson[]).sort(
+const lessons = (Object.values(lessonModules) as LessonViewLesson[]).sort(
   (a, b) => (a.number ?? 0) - (b.number ?? 0) || a.id.localeCompare(b.id),
 );
+const numbers = lessons
+  .map((lesson) => lesson.number)
+  .filter((value): value is number => typeof value === 'number');
+const minNumber = numbers.length > 0 ? Math.min(...numbers) : null;
+const maxNumber = numbers.length > 0 ? Math.max(...numbers) : null;
+const rangeLabel =
+  minNumber === null || maxNumber === null
+    ? '课程'
+    : minNumber === maxNumber
+      ? `第 ${minNumber} 课`
+      : `第 ${minNumber}–${maxNumber} 课`;
+const meta = `汉语教程 1下 · ${rangeLabel}`;
+const rows = lessons.map((lesson) => ({
+  lesson,
+  checklistTotal: summarizeLessonChecklist(lesson, emptyChecklistProgress()).total,
+}));
 ---
 
 <BaseLayout title="课程 · 复习预习">
-  <a class="back-link" href="/">← 返回</a>
-  <h1>课程</h1>
-  <p class="muted">浏览生词和语言点，再进入复习。</p>
+  <div class="ls-page" data-lesson-list>
+    <div class="layout">
+      <div class="ls-main-col">
+        <PageHeader title="课程" meta={meta} note="按课浏览课文、生词、语言点与练习。">
+          <span
+            slot="actions"
+            class="offline-badge ls-offline"
+            data-offline-badge
+            hidden>已离线</span
+          >
+        </PageHeader>
 
-  <ul class="lesson-list">
-    {lessons.map((lesson) => (
-      <li class="lesson-list-item">
-        <a class="lesson-link" href={lessonPath(lesson.id)}>
-          <strong>{lesson.title}</strong>
-          <span class="muted">
-            {' '}· 生词 {lesson.vocab.length} · 语言点 {lesson.languagePoints.length}
-          </span>
-        </a>
-        <a class="review-link" href="/review/">去复习 →</a>
-      </li>
-    ))}
-  </ul>
+        <section class="ls-list-section" aria-labelledby="lessons-title">
+          <div class="ls-list-head">
+            <h2 id="lessons-title">课程列表</h2>
+            <span class="meta">共 {rows.length} 课</span>
+          </div>
+          <ul class="ls-lesson-list">
+            {
+              rows.map(({ lesson, checklistTotal }) => (
+                <li
+                  class="ls-lesson-row"
+                  data-list-lesson
+                  data-lesson-id={lesson.id}
+                >
+                  <div class="ls-lesson-main">
+                    <a class="ls-lesson-link" href={lessonPath(lesson.id)}>
+                      <span class="ls-lesson-name" lang="zh-CN">
+                        {lesson.title}
+                      </span>
+                      <span class="ls-lesson-sub">
+                        生词 {(lesson.vocab ?? []).length} · 语言点{' '}
+                        {(lesson.languagePoints ?? []).length}
+                      </span>
+                    </a>
+                    <span class="ls-lesson-count tabular" data-lesson-count>
+                      练习 0/{checklistTotal}
+                    </span>
+                  </div>
+                  <div class="ls-lesson-actions">
+                    <span class="ls-seal-slot" data-lesson-seal hidden>
+                      <Seal glyph="课" label="清单已完成" variant="baiwen" />
+                    </span>
+                    <a
+                      class="btn primary small ls-open-btn"
+                      href={lessonPath(lesson.id)}
+                      aria-label={`打开${lesson.title}`}
+                    >
+                      打开
+                    </a>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </div>
+
+      <aside class="margin-note ls-margin-note" aria-label="旁注">
+        <p>
+          <strong>旁注 · 先读字再求助。</strong>
+          进度数字来自本机保存的自检清单；只有清单全部勾选，课程才盖上完成印。
+        </p>
+        <p>
+          离线徽标只在页面由 Service Worker 接管或离线加载时显示；本地数据不会上传。
+        </p>
+      </aside>
+    </div>
+  </div>
 </BaseLayout>
+
+<script>
+  import '../../islands/lesson-browse';
+</script>
+
+<style is:global>
+  .ls-page {
+    min-width: 0;
+  }
+
+  .ls-main-col {
+    min-width: 0;
+  }
+
+  .ls-list-section {
+    margin-top: 0.75rem;
+  }
+
+  .ls-list-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border);
+    margin-bottom: 0.5rem;
+  }
+
+  .ls-list-head h2 {
+    margin: 0;
+  }
+
+  .ls-lesson-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ls-lesson-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ls-lesson-row:first-child {
+    border-top: 1px solid var(--border);
+  }
+
+  .ls-lesson-main {
+    min-width: 0;
+  }
+
+  .ls-lesson-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .ls-lesson-link:hover .ls-lesson-name {
+    color: var(--accent);
+  }
+
+  .ls-lesson-name {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: var(--type-card);
+    font-weight: 400;
+    font-synthesis-weight: none;
+    line-height: 1.35;
+  }
+
+  .ls-lesson-sub {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: var(--type-meta-lg);
+  }
+
+  .ls-lesson-count {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: var(--type-meta);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ls-lesson-row.ls-complete .ls-lesson-count {
+    color: var(--text);
+  }
+
+  .ls-lesson-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .ls-seal-slot {
+    display: inline-flex;
+  }
+
+  .ls-open-btn {
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .ls-offline {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ls-margin-note {
+    margin-top: 0.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ls-page {
+      scroll-behavior: auto;
+    }
+  }
+</style>

@@ -4,30 +4,372 @@
 // glosses, explanations or answers. Section titles and Chinese instructions
 // are pre-rendered so every exercise section is visible without JavaScript.
 import { exerciseHeading, type ExerciseSectionSummary } from '../lib/exercise-sections.ts';
+import {
+  isChecklistExerciseType,
+  type LessonViewTextItem,
+} from '../lib/lesson-view.ts';
 
 interface Props {
   lessonId: string;
   exercises?: ExerciseSectionSummary[];
+  dictation?: LessonViewTextItem | null;
 }
 
-const { lessonId, exercises = [] } = Astro.props;
+const { lessonId, exercises = [], dictation = null } = Astro.props;
+const checklistTotal = exercises
+  .filter((exercise) => isChecklistExerciseType(exercise.type))
+  .reduce((total, exercise) => total + exercise.items.length, 0);
 ---
 
-<section class="exercise-island" id="exercise-island" data-lesson-id={lessonId}>
-  <h2>练习</h2>
-  <p class="muted exercise-hint">组句、填空与清单</p>
-  <div id="exercise-list">
-    {exercises.map((exercise) => (
-      <section class="exercise-section" data-exercise-id={exercise.id}>
-        <h3>{exerciseHeading(exercise)}</h3>
-        {exercise.instruction?.zh && (
-          <p class="muted exercise-instruction">{exercise.instruction.zh}</p>
-        )}
-      </section>
-    ))}
+<section class="ex-practice card" id="section-practice">
+  <div id="exercise-island" class="ex-root" data-lesson-id={lessonId}>
+    <div class="card-head ex-head">
+      <h2>练习</h2>
+      <span
+        class="meta tabular"
+        id="ex-checklist-count"
+        data-checklist-total={checklistTotal}
+      >
+        清单 0/{checklistTotal} 完成
+      </span>
+    </div>
+    <p class="muted exercise-hint ex-hint">组句、填空与清单</p>
+    <div id="exercise-list">
+      {
+        exercises.map((exercise) => (
+          <section
+            class="exercise-section ex-block"
+            data-exercise-id={exercise.id}
+          >
+            <h3>{exerciseHeading(exercise)}</h3>
+            {exercise.instruction?.zh && (
+              <p class="muted exercise-instruction ex-instruction">
+                {exercise.instruction.zh}
+              </p>
+            )}
+          </section>
+        ))
+      }
+    </div>
+
+    {
+      dictation && dictation.audioRef && (
+        <section
+          class="ex-dictation"
+          id="ex-dictation"
+          data-dictation-id={dictation.id}
+          data-audio-ref={dictation.audioRef}
+        >
+          <h3>听力听写</h3>
+          <p class="muted exercise-instruction ex-instruction">
+            听录音，写下你听到的句子（汉字或拼音）。原文先遮住，提交一次或跳过后才能看一眼。
+          </p>
+          <div class="ex-dictation-row">
+            <button
+              type="button"
+              class="btn primary small"
+              id="ex-dictation-play"
+            >
+              ▶ 播放录音
+            </button>
+            <span
+              class="audio-status ex-replays tabular"
+              id="ex-dictation-status"
+              role="status"
+            >
+              已播 0 次
+            </span>
+            <button
+              type="button"
+              class="btn small"
+              id="ex-dictation-speed"
+              aria-pressed="false"
+            >
+              0.8×
+            </button>
+          </div>
+          <label class="meta-09 ex-label" for="ex-dictation-input">
+            你的听写
+          </label>
+          <input
+            class="text-input ex-dictation-input"
+            id="ex-dictation-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="写下你听到的句子"
+          />
+          <div class="ex-actions">
+            <button
+              type="button"
+              class="btn primary small"
+              id="ex-dictation-submit"
+            >
+              提交听写
+            </button>
+            <button
+              type="button"
+              class="btn small"
+              id="ex-dictation-skip"
+            >
+              跳过，先看原文
+            </button>
+          </div>
+          <div class="ex-peek-row">
+            <button
+              type="button"
+              class="btn small"
+              id="ex-dictation-peek"
+              disabled
+              aria-expanded="false"
+            >
+              看一眼原文（先尝试或跳过）
+            </button>
+            <span class="meta" id="ex-dictation-peek-status">
+              原文已遮住
+            </span>
+          </div>
+          <div
+            class="ex-transcript masked"
+            id="ex-dictation-transcript"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="ex-feedback"
+            id="ex-dictation-feedback"
+            hidden
+            aria-live="polite"
+          >
+            <p class="status-line" id="ex-dictation-feedback-status"></p>
+            <p class="ex-rule" id="ex-dictation-feedback-rule"></p>
+          </div>
+        </section>
+      )
+    }
   </div>
 </section>
 
 <script>
   import '../islands/exercises';
 </script>
+
+<style is:global>
+  .ex-practice {
+    margin-top: 1rem;
+    scroll-margin-top: 1rem;
+  }
+
+  .ex-head {
+    margin-bottom: 0.5rem;
+  }
+
+  .ex-hint {
+    margin: 0 0 0.75rem;
+    font-size: var(--type-meta-lg);
+  }
+
+  .ex-root {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .ex-block {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .ex-block:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .ex-block h3,
+  .ex-dictation h3 {
+    font-size: 1.05rem;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .ex-instruction {
+    margin: 0;
+    font-size: var(--type-meta-lg);
+  }
+
+  .ex-item {
+    gap: 0.65rem;
+  }
+
+  .ex-item-head {
+    gap: 0.5rem;
+  }
+
+  .ex-help-btn {
+    margin-left: auto;
+  }
+
+  .ex-selection {
+    margin: 0;
+  }
+
+  .ex-selection .ex-selected-tile {
+    min-height: 2rem;
+    min-width: 2rem;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--accent);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+  }
+
+  .ex-selection .ex-selected-tile:hover {
+    border-color: var(--accent);
+  }
+
+  .ex-token-bank {
+    margin: 0;
+  }
+
+  .ex-tile {
+    background: var(--bg);
+  }
+
+  .ex-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ex-input {
+    margin: 0;
+  }
+
+  .ex-feedback {
+    margin-top: 0.65rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border);
+    font-size: var(--type-meta-lg);
+  }
+
+  .ex-feedback .status-line {
+    margin: 0 0 0.4rem;
+  }
+
+  .ex-diff {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0 0 0.35rem;
+  }
+
+  .ex-rule,
+  .ex-answer {
+    margin: 0 0 0.25rem;
+    font-size: var(--type-meta-lg);
+  }
+
+  .ex-answer {
+    color: var(--muted);
+  }
+
+  .ex-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 0;
+    width: 100%;
+    cursor: pointer;
+  }
+
+  .ex-check input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.25rem;
+    flex: 0 0 auto;
+  }
+
+  .ex-check-text {
+    flex: 1 1 auto;
+  }
+
+  .ex-check-state {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: var(--type-meta);
+    color: var(--muted);
+  }
+
+  .ex-item.done .ex-check-state {
+    color: var(--text);
+  }
+
+  .ex-dictation {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .ex-dictation-row,
+  .ex-peek-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .ex-replays {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ex-label {
+    display: block;
+    margin: 0;
+  }
+
+  .ex-dictation-input {
+    width: 100%;
+    margin: 0;
+  }
+
+  .ex-transcript {
+    margin: 0.25rem 0 0;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--bg);
+    line-height: 1.8;
+  }
+
+  .ex-transcript.masked {
+    filter: blur(5px);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .ex-transcript-hanzi {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: var(--type-card);
+  }
+
+  .ex-transcript-pinyin {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: var(--type-meta-lg);
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ex-practice {
+      scroll-behavior: auto;
+    }
+  }
+</style>
