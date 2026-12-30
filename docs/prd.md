@@ -189,22 +189,25 @@ are no administrators, teachers or other learners in this version.
 
 ### 7.3 Exit criteria checklist
 
-- [ ] `content/lessons/lesson-17.json` and `lesson-18.json` validate against the
+- [x] `content/lessons/lesson-17.json` and `lesson-18.json` validate against the
       schema in section 10, and every item carries a source PDF page reference.
-- [ ] Lesson 17 has all five exercise sections present, and at least the 组句
+- [x] Lesson 17 has all five exercise sections present, and at least the 组句
       exercise is solvable in-app with answer checking.
-- [ ] Every Lesson 17 vocabulary item has hanzi, pinyin, English gloss and either an
+- [x] Every Lesson 17 vocabulary item has hanzi, pinyin, English gloss and either an
       audio reference or a visible missing-audio marker (G1).
-- [ ] A review session of at least 20 cards completes in the browser, and the card
+- [x] A review session of at least 20 cards completes in the browser, and the card
       states produce identical due dates after a reload and after an export/import
       round trip (US-2, US-6).
-- [ ] With the network disabled, a full session (review, audio, 组句) completes with
+- [x] With the network disabled, a full session (review, audio, 组句) completes with
       no lost progress (G4, US-5).
 - [ ] The app is reachable at the D1 deployment target and installs as a PWA on
-      mobile.
-- [ ] The JS bundle for the review screen is within the section 11 budget or the
+      mobile. — Verified live at https://fuxi-yuxi-web.vercel.app over HTTPS with
+      manifest, 192/512/maskable icons, active service worker and offline precache,
+      and start_url in scope; actual install on a physical mobile device is pending
+      the owner's one-tap step.
+- [x] The JS bundle for the review screen is within the section 11 budget or the
       overage is recorded with its cause.
-- [ ] M1 record in the repository names the decisions D1–D8 that affected it and
+- [x] M1 record in the repository names the decisions D1–D8 that affected it and
       their answers.
 
 ## 8. Milestones

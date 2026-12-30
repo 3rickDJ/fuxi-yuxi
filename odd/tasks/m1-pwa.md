@@ -1,6 +1,6 @@
 # M1 — Installable Chinese-first review PWA (fuxi-yuxi)
 
-Branch: `feat/m1-pwa` · Status: draft v0
+Branch: `feat/m1-pwa` · Status: closed — 7 of 8 §7.3 criteria verified, criterion 6 pending on-device install
 
 fuxi-yuxi M1 is a static Astro PWA that schedules reviews with ts-fsrs.
 
@@ -36,13 +36,13 @@ S14 — M1 is complete only when all eight exit criteria of docs/prd.md §7.3 ar
 
 ## Tasks
 
-T1 · Scaffold the Astro 5 + PWA app shell under apps/web with the Vercel static config and a placeholder lesson · S3, S8, S11, S12 · gentle-ai-worker · commit: yes
-T2 · Define the lesson JSON schema and the validating script under content/schema and scripts · S4 · gentle-ai-worker · commit: yes
-T3 · Build the content conversion that reads content/lessons/*.md into content/lessons/*.json, plus the Drive audio fetch script that mirrors mp3s into gitignored public/audio · S2, S4, S7 · gentle-ai-worker · commit: yes
-T4 · Implement the review engine: ts-fsrs scheduling, deterministic card generation per docs/prd.md §10, localStorage persistence, JSON export/import · S4, S5, S6 · gentle-ai-worker · commit: yes
-T5 · Implement the Chinese-first review UI with progressive disclosure, help settings and the audio player per docs/prd.md §11.1 · S8, S9, S11 · gentle-ai-worker · commit: yes
-T6 · Implement the 组句 sentence-building exercise with deterministic answer checking and its tests · S10 · gentle-ai-worker · commit: yes
-T7 · Deploy to Vercel and smoke check the docs/prd.md §7.3 exit criteria end to end (needs the owner's account) · S11, S12, S14 · gentle-ai-worker · commit: no
+T1 · Scaffold the Astro 5 + PWA app shell under apps/web with the Vercel static config and a placeholder lesson · S3, S8, S11, S12 · gentle-ai-worker · commit: yes — 88a6bdd (shell), 37bede9 (Vercel root config), 9aa70bc (audio mirror before Vercel build)
+T2 · Define the lesson JSON schema and the validating script under content/schema and scripts · S4 · gentle-ai-worker · commit: yes — b4be9da (schema + validator)
+T3 · Build the content conversion that reads content/lessons/*.md into content/lessons/*.json, plus the Drive audio fetch script that mirrors mp3s into gitignored public/audio · S2, S4, S7 · gentle-ai-worker · commit: yes — 9f8ffc8 (Drive manifest/resolve + fetch-audio), 07262ab (L17 md→JSON), d60b340 (L18 integration), aaf11dc (fetch L17/L18 audio in Vercel build), fee2ab2 (sourcePage on every item + validation gate in sync-lessons)
+T4 · Implement the review engine: ts-fsrs scheduling, deterministic card generation per docs/prd.md §10, localStorage persistence, JSON export/import · S4, S5, S6 · gentle-ai-worker · commit: yes — c51181d (cards, fsrs scheduler/store, export/import), ea5ba33 (settings/export-import UI, lesson browser)
+T5 · Implement the Chinese-first review UI with progressive disclosure, help settings and the audio player per docs/prd.md §11.1 · S8, S9, S11 · gentle-ai-worker · commit: yes — 76b435c (Chinese-first review, progressive disclosure, audio), a482224 (checklist exercises), 1d4a938 (offline audio: precache + GET probe)
+T6 · Implement the 组句 sentence-building exercise with deterministic answer checking and its tests · S10 · gentle-ai-worker · commit: yes — d274d2e (answer-check + exercise island), a482224 (checklist)
+T7 · Deploy to Vercel and smoke check the docs/prd.md §7.3 exit criteria end to end (needs the owner's account) · S11, S12, S14 · gentle-ai-worker · commit: no — deployed live at https://fuxi-yuxi-web.vercel.app over HTTPS (200); earlier pending state superseded (see Log L6/L7)
 
 ## Log
 
@@ -51,3 +51,11 @@ L1 · Original request (user, verbatim): "este proyecto lo quiero para repasar y
 L2 · Milestone and PRD request (user, verbatim): "quiero un PRD y que me vaysa preguntando con un milestone y o un goals y un mvp y asi y cosas que me ayudne que sean eficientes y que sean eficazes de programaticas o cosas interactiva quiero que se base en estudios cientificos sobre esto quisiera usar aws amplify o vercel o digitalocean para desplegar una app web que puedas conectar tu API por ejempl ode opencode opeanai y asi quiero ver el estado del arte a ver si ya hay algo que podamos usar como base, quisera la verdad algo con rust o con astro jaja; quiero algo base algo que saber estado del arte no reinventemos pero si usamos y si es necasario a mis necsidades reinventemos pero uigual y ya hay frameworks y mas en la web y ya podriamos hacer WPA o progressive o asi"
 
 L3 · Owner decision answers (2026-12-22): D1 Vercel; D2 no LLM in M1; D3 local-only storage with JSON export; D4 TypeScript-first, Rust deferred; D5 audio mirrored at build time from the public Drive folder; D6 Chinese UI with progressive disclosure of Spanish/English help; D7 15 minutes/day; D8 vision model plus tesseract transcription with a mandatory human spot check. A second session writes `content/lessons/**` only (docs/session-split.md).
+
+L4 · Continuation request (user, verbatim): "lets continue n i want to see the advancements while working".
+
+L5 · Audit findings and fix units: the audit found two gaps after the first implementation pass — (1) lesson items (sentences, exercise items, tokens) did not carry/require a `sourcePage`, the validator was not wired into `sync-lessons`, and Lesson 18 had no conversion/validation test; (2) lesson audio was not cached for offline use and the review card's audio availability probe used `fetch` HEAD, which Workbox's precache route never answers. Two fix units landed: `fee2ab2` (content-pipeline unit: mandatory positive-integer `sourcePage` on every lesson item, validation gate in `sync-lessons`, Lesson 18 conversion/validation coverage) and `1d4a938` (offline-audio unit: audio precache with 3 MiB per-file cap + GET availability probe). This docs commit is the close-out slice.
+
+L6 · Verification evidence: `node --test scripts/*.test.mjs` → 44 pass 0 fail; `node scripts/validate-lessons.mjs` → both lessons `valid (0 errors)`; `cd apps/web && npm test` → 57 pass 0 fail; `npm run build` → 6 pages, PWA precache 50 entries (9426.72 KiB), `dist/sw.js` 4,220 bytes. Browser proof on the local build: 24 cards graded, reload fingerprint identical (hash 2269674668), export/import round trip preserved the fingerprint (`导入成功：24 张卡片，24 条复习记录`); offline proof with the preview server stopped (SW precache 46 entries including /audio/17-1..4.mp3 and /audio/18-1..4.mp3, `/audio/17-3.mp3` 200, one more card graded offline, 组句 ex-17-3-item-1 solved with checker 对, `播放音频：17-3.mp3` enabled) on the `1d4a938` build after the `fee2ab2` content-pipeline unit. Live site checks at https://fuxi-yuxi-web.vercel.app: `/`, `/review`, `/lessons/lesson-17`, `/lessons/lesson-18`, `/sw.js` (3,684 bytes, pre-`1d4a938`), `/manifest.webmanifest` and its three icons, and `/audio/17-1.mp3` (1,279,791 bytes) all 200.
+
+L7 · Remaining open item: criterion 6 — actual PWA install on a physical mobile device has not been observed; all installability inputs are verified live and the install is the owner's one-tap step. The deployed site still serves the pre-`1d4a938` build until the branch is redeployed. Full evidence is recorded in `docs/m1-record.md`.

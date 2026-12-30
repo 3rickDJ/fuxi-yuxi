@@ -13,6 +13,20 @@ Run from `apps/web`:
 | `npm run build` | Build the static site to `dist/` |
 | `npm run preview` | Preview the production build locally |
 
+## Tests
+
+- Web app tests, from `apps/web`: `cd apps/web && npm test` (57 tests).
+- Content script tests, from the repository root:
+  `node --test scripts/*.test.mjs` (44 tests).
+
+## Offline audio precache
+
+Lesson audio is precached by the service worker so a full review session works
+without network after first load. The eight mirrored Lesson 17/18 mp3s total
+9.4 MiB (largest `17-4.mp3` is 2,188,433 bytes), and
+`maximumFileSizeToCacheInBytes` is set to 3 MiB so the largest file is included
+instead of being skipped by Workbox's 2 MiB default.
+
 ## Vercel deployment
 
 - Project root directory: repository root (not `apps/web`)
@@ -38,5 +52,9 @@ the audio validation check, `fetch-audio.mjs` exits non-zero and the `&&` stops
 the build before `npm --prefix apps/web run build`. The Vercel deployment fails
 instead of publishing a site with missing or partial audio.
 
-The actual Vercel project creation and deploy are tracked in T7 and require the
-owner's account.
+The project is deployed at https://fuxi-yuxi-web.vercel.app (live over HTTPS; `/`
+returns 200). Root `vercel.json` holds the install, build and output settings; the
+build command fetches the Lesson 17 and Lesson 18 audio into
+`apps/web/public/audio/` before building `apps/web`. The currently deployed build
+predates `1d4a938`, so it does not yet include the offline audio precache and GET
+probe until the branch is redeployed.
