@@ -1,0 +1,1929 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>复习预习 · 设计系统</title>
+  <style>
+    /* Captured light tokens from apps/web/src/styles/global.css */
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #b91c1c;
+      --accent-text: #ffffff;
+      --border: #e7e0d8;
+    }
+
+    /* Component and base rules captured from apps/web/src/styles/global.css */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family:
+        'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC',
+        'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+      font-size: 100%;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    main {
+      width: min(100%, 40rem);
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      line-height: 1.3;
+      margin: 0 0 0.75rem;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      line-height: 1.4;
+      margin: 0 0 0.5rem;
+    }
+
+    p {
+      margin: 0 0 0.75rem;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .card {
+      display: block;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      background: var(--surface);
+    }
+
+    .lesson-link {
+      display: block;
+      margin-top: 1rem;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      background: var(--surface);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .lesson-link:hover {
+      border-color: var(--accent);
+    }
+
+    .hanzi {
+      font-size: clamp(2.75rem, 12vw, 4.5rem);
+      line-height: 1.2;
+      letter-spacing: 0.08em;
+      margin: 0.5rem 0 1rem;
+      font-weight: 600;
+    }
+
+    button {
+      min-height: 2.75rem;
+      min-width: 2.75rem;
+      padding: 0.6rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .help {
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .help p {
+      margin: 0 0 0.4rem;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1rem;
+      min-height: 2.75rem;
+      padding: 0.5rem 0;
+    }
+
+    @media (min-width: 40rem) {
+      main {
+        padding-top: 2.5rem;
+      }
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .summary-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      padding: 0.6rem 0.4rem;
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      background: var(--surface);
+    }
+
+    .summary-item strong {
+      font-size: 1.35rem;
+      line-height: 1.2;
+    }
+
+    .review-card {
+      padding: 1.25rem;
+    }
+
+    .card-meta {
+      margin: 0 0 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .prompt {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .prompt.hanzi {
+      margin: 0.25rem 0 0.75rem;
+    }
+
+    .recall-prompt {
+      font-size: clamp(1.4rem, 5vw, 2rem);
+      line-height: 1.35;
+      margin: 0.25rem 0 0.75rem;
+      overflow-wrap: anywhere;
+    }
+
+    .prompt-instruction {
+      font-size: 0.95rem;
+    }
+
+    .exercise-prompt {
+      margin: 0;
+      font-size: 1.25rem;
+      overflow-wrap: anywhere;
+    }
+
+    .token-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .token {
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--bg);
+      font-size: 1.15rem;
+    }
+
+    .audio-area {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0.5rem 0 0.75rem;
+    }
+
+    .audio-button.small {
+      min-height: 2.25rem;
+      min-width: 2.25rem;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .audio-status {
+      font-size: 0.9rem;
+    }
+
+    .audio-unavailable {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .help-hint {
+      margin: 0.5rem 0 0;
+      font-size: 0.85rem;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .skip-button {
+      align-self: flex-start;
+    }
+
+    .grade-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.4rem;
+    }
+
+    .grade-button {
+      padding: 0.6rem 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    .grade-button.good {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    button:disabled:hover {
+      border-color: var(--border);
+    }
+
+    @media (max-width: 24rem) {
+      .grade-buttons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .home-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 0 0 1.5rem;
+    }
+
+    .home-nav a {
+      min-height: 2.75rem;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .settings-panel {
+      margin-bottom: 1.5rem;
+    }
+
+    .settings-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .settings-fieldset {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .settings-fieldset legend {
+      padding: 0;
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+    }
+
+    .radio-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 2.75rem;
+    }
+
+    .field-label {
+      font-weight: 600;
+    }
+
+    .text-input {
+      min-height: 2.75rem;
+      width: min(100%, 12rem);
+      padding: 0.5rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .field-help,
+    .status-line {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .status-line:empty {
+      display: none;
+    }
+
+    .error-text {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1rem 0 0.75rem;
+    }
+
+    .lesson-list {
+      list-style: none;
+      margin: 1rem 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .lesson-list-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .lesson-list-item .lesson-link {
+      margin-top: 0;
+    }
+
+    .review-link {
+      align-self: flex-start;
+      min-height: 2.75rem;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .lesson-browse {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .browse-section h2 {
+      margin-bottom: 0.25rem;
+    }
+
+    .browse-hint {
+      margin: 0 0 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .vocab-list,
+    .language-point-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .browse-item {
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      background: var(--surface);
+      min-height: 2.75rem;
+    }
+
+    .vocab-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 1rem;
+    }
+
+    .vocab-hanzi {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .language-point-title {
+      font-weight: 600;
+    }
+
+    .browse-help {
+      flex-basis: 100%;
+      margin-top: 0.4rem;
+      padding-top: 0.4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .browse-help p {
+      margin: 0 0 0.3rem;
+    }
+
+    .browse-help p:last-child {
+      margin-bottom: 0;
+    }
+
+    .browse-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .browse-actions .lesson-link {
+      margin-top: 0;
+    }
+
+    .browse-actions .back-link {
+      margin-bottom: 0;
+    }
+
+    .exercise-island {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .exercise-hint {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .exercise-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .exercise-section h3 {
+      font-size: 1.05rem;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .exercise-instruction {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .exercise-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1rem;
+    }
+
+    .exercise-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .exercise-item-head .exercise-prompt {
+      margin: 0;
+      font-size: 1.15rem;
+      flex: 1 1 auto;
+    }
+
+    .checklist-prompt {
+      white-space: pre-wrap;
+    }
+
+    .checklist-toggle {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .checklist-toggle input {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    .exercise-item.done .exercise-prompt {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .spot-check {
+      padding: 0.1rem 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .sentence-selection {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 2.75rem;
+      padding: 0.45rem;
+      border: 1px dashed var(--border);
+      border-radius: 0.6rem;
+      background: var(--bg);
+    }
+
+    .token-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .token-button {
+      min-height: 2.75rem;
+      padding: 0.45rem 0.8rem;
+      font-size: 1.1rem;
+    }
+
+    .token.selected {
+      border-color: var(--accent);
+    }
+
+    .exercise-controls {
+      margin: 0;
+    }
+
+    .exercise-input {
+      width: 100%;
+    }
+
+    .exercise-item > button.primary {
+      align-self: flex-start;
+    }
+
+    .exercise-status {
+      margin: 0;
+      min-height: 1.6rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .exercise-status.correct {
+      color: #15803d;
+    }
+
+    .exercise-status.wrong {
+      color: var(--accent);
+    }
+
+    .exercise-help p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Board-only layout helpers; colors, fonts, and components stay on captured values */
+    .ds-shell {
+      width: min(100%, 88rem);
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    @media (min-width: 40rem) {
+      .ds-shell {
+        padding-top: 2.5rem;
+      }
+    }
+
+    .ds-shell > main {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ds-header {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (min-width: 40rem) {
+      .ds-header {
+        grid-template-columns: minmax(0, 1fr) 12rem;
+        align-items: start;
+      }
+    }
+
+    .ds-header-hanzi {
+      text-align: center;
+    }
+
+    .ds-header-hanzi .hanzi {
+      margin: 0;
+    }
+
+    .ds-header-hanzi p {
+      margin: 0;
+    }
+
+    .ds-lead {
+      max-width: 40rem;
+    }
+
+    .ds-section {
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    main > .ds-section:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .ds-group-title {
+      font-size: 1.05rem;
+      line-height: 1.4;
+      font-weight: 600;
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    .ds-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      align-items: start;
+      margin: 0 0 1rem;
+    }
+
+    @media (min-width: 40rem) {
+      .ds-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .ds-specimen {
+      min-width: 0;
+    }
+
+    .specimen-label {
+      margin: 0 0 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .ds-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      gap: 0.75rem;
+      margin: 0 0 1rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .ds-swatch {
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .ds-swatch-chip {
+      display: block;
+      height: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ds-swatch-body {
+      padding: 0.6rem 0.7rem;
+    }
+
+    .ds-swatch-body strong {
+      display: block;
+    }
+
+    .ds-swatch-body span {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .ds-swatch-body p {
+      margin: 0.25rem 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .ds-dark-preview {
+      --bg: #171412;
+      --surface: #211d1a;
+      --text: #f5f0e8;
+      --muted: #c7bdb1;
+      --accent: #ef4444;
+      --accent-text: #1c1917;
+      --border: #3a332d;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+    }
+
+    .ds-type-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .ds-type-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    @media (min-width: 40rem) {
+      .ds-type-row {
+        grid-template-columns: 12rem minmax(0, 1fr);
+        gap: 1rem;
+        align-items: baseline;
+      }
+    }
+
+    .ds-type-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .ds-type-meta strong {
+      display: block;
+      color: var(--text);
+    }
+
+    .ds-type-sample {
+      min-width: 0;
+    }
+
+    .ds-type-h1 {
+      font-size: 1.6rem;
+      line-height: 1.3;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .ds-type-h2 {
+      font-size: 1.2rem;
+      line-height: 1.4;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .ds-type-summary {
+      font-size: 1.35rem;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .ds-font-stack {
+      margin: 0;
+      font-size: 0.9rem;
+      overflow-wrap: anywhere;
+    }
+
+    .ds-space-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      gap: 0.5rem 1rem;
+      margin: 0 0 1rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .ds-space-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ds-space-label {
+      flex: 0 0 3rem;
+      width: 3rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .ds-space-bar {
+      display: block;
+      height: 0.6rem;
+      min-width: 1px;
+      background: var(--accent);
+      border-radius: 0.5rem;
+    }
+
+    .ds-rule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin: 0 0 1rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .ds-rule-list li {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.5rem;
+      align-items: baseline;
+    }
+
+    .ds-radius-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      gap: 0.75rem;
+      margin: 0 0 1rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .ds-radius-card {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      background: var(--surface);
+    }
+
+    .ds-radius-sample {
+      flex: 0 0 auto;
+      width: 3rem;
+      height: 3rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .ds-radius-card strong {
+      display: block;
+    }
+
+    .ds-radius-card span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .ds-motion-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 0.75rem 0;
+    }
+
+    .ds-meter {
+      height: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--bg);
+      overflow: hidden;
+      margin: 0 0 0.75rem;
+    }
+
+    .ds-meter-fill {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+    }
+
+    .ds-meter-fill.is-waiting {
+      animation: ds-wait 1500ms linear forwards;
+    }
+
+    .ds-meter-fill.is-full {
+      width: 100%;
+    }
+
+    @keyframes ds-wait {
+      from {
+        width: 0;
+      }
+      to {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ds-meter-fill.is-waiting {
+        animation: none;
+        width: 100%;
+        opacity: 0.45;
+      }
+    }
+
+    .ds-app-h2 {
+      font-size: 1.2rem;
+      line-height: 1.4;
+      margin: 0 0 0.25rem;
+    }
+
+    .ds-app-h3 {
+      font-size: 1.05rem;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .ds-footer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .ds-footer p:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-shell">
+    <header class="ds-header">
+      <div>
+        <p class="muted card-meta">fuxi-yuxi · 设计系统同步 · S4 / T1</p>
+        <h1>复习预习 · 设计系统</h1>
+        <p class="muted ds-lead">
+          从 <strong>apps/web/src/styles/global.css</strong> 捕获的真实令牌与组件规则，用于所有设计方向图板。
+          中文优先；帮助默认 Español，可切换 English。
+        </p>
+        <p class="muted card-meta">
+          唯一设计样式源：apps/web/src/styles/global.css（642 行）· 无外部请求 · 仅系统字体栈
+        </p>
+      </div>
+      <div class="ds-header-hanzi">
+        <div class="hanzi">在</div>
+        <p class="muted card-meta">拼音 zài</p>
+        <p class="muted card-meta">estar (en medio de)</p>
+      </div>
+    </header>
+
+    <nav class="home-nav" aria-label="设计系统章节">
+      <a href="#colors">色彩</a>
+      <a href="#typography">字体</a>
+      <a href="#spacing">间距</a>
+      <a href="#radius">圆角</a>
+      <a href="#shadows">阴影</a>
+      <a href="#motion">动效</a>
+      <a href="#components">组件</a>
+    </nav>
+
+    <main>
+      <section id="colors" class="ds-section" aria-labelledby="colors-title">
+        <p class="muted card-meta">01 · 令牌</p>
+        <h2 id="colors-title">色彩</h2>
+        <p class="muted ds-lead">
+          7 个颜色自定义属性，浅色在 <strong>:root</strong>，深色在 <strong>@media (prefers-color-scheme: dark)</strong> 中重定义同一组名称。
+          根声明 <strong>color-scheme: light dark</strong>。本图板以浅色渲染便于对照，下方同时列出深色令牌并给出深色预览。
+        </p>
+
+        <h3 class="ds-group-title">浅色主题 · :root</h3>
+        <ul class="ds-swatch-grid" aria-label="浅色颜色令牌">
+          <li class="ds-swatch">
+            <span class="ds-swatch-chip" style="background: var(--bg)" aria-hidden="true"></span>
+            <div class="ds-swatch-body">
+              <strong>--bg</strong>
+              <span>#faf7f2</span>
+              <p>页面背景 · .token / .sentence-selection</p>
+            </div>
+          </li>
+          <li class="ds-swatch">
+            <span class="ds-swatch-chip" style="background: var(--surface)" aria-hidden="true"></span>
+            <div class="ds-swatch-body">
+              <strong>--surface</strong>
+              <span>#ffffff</span>
+              <p>卡片与控件表面</p>
+            </div>
+          </li>
+          <li class="ds-swatch">
+            <span class="ds-swatch-chip" style="background: var(--text)" aria-hidden="true"></span>
+            <div class="ds-swatch-body">
+              <strong>--text</strong>
+              <span>#1c1917</span>
+              <p>正文与主要文字</p>
+            </div>
+          </li>
+          <li class="ds-swatch">
+            <span class="ds-swatch-chip" style="background: var(--muted)" aria-hidden="true"></span>
+            <div class="ds-swatch-body">
+              <strong>--muted</strong>
+              <span>#57534e</span>
+              <p>次要文本 · .muted</p>
+            </div>
+          </li>
+          <li class="ds-swatch">
+            <span class="ds-swatch-chip" style="background: var(--accent)" aria-hidden="true"></span>
+            <div class="ds-swatch-body">
+              <strong>--accent</strong>
+              <span>#b91c1c</span>
+              <p>链接、焦点、悬停、主按钮、错误</p>
+            </div>
+          </li>
+          <li class="ds-swatch">
+            <span class="ds-swatch-chip" style="background: var(--accent-text)" aria-hidden="true"></span>
+            <div class="ds-swatch-body">
+              <strong>--accent-text</strong>
+              <span>#ffffff</span>
+              <p>主按钮与 .grade-button.good 文字</p>
+            </div>
+          </li>
+          <li class="ds-swatch">
+            <span class="ds-swatch-chip" style="background: var(--border)" aria-hidden="true"></span>
+            <div class="ds-swatch-body">
+              <strong>--border</strong>
+              <span>#e7e0d8</span>
+              <p>边框、分隔线、虚线选区</p>
+            </div>
+          </li>
+        </ul>
+
+        <h3 class="ds-group-title">深色主题 · @media (prefers-color-scheme: dark)</h3>
+        <ul class="ds-swatch-grid" aria-label="深色颜色令牌">
+          <li class="ds-swatch">
+            <span class="ds-swatch-chip" style="background: #171412" aria-hidden="true"></span>
+            <div class="ds-swatch-body">
+              <strong>--bg</strong>
+              <span>#171412</span>
+              <p>深色页面背景</p>
+            </div>
+          </li>
+          <li class="ds-swatch">
+            <span class="ds-swatch-chip" style="background: #211d1a" aria-hidden="true"></span>
+            <div class="ds-swatch-body">
+              <strong>--surface</strong>
+              <span>#211d1a</span>
+              <p>深色卡片表面</p>
+            </div>
+          </li>
+          <li class="ds-swatch">
+            <span class="ds-swatch-chip" style="background: #f5f0e8" aria-hidden="true"></span>
+            <div class="ds-swatch-body">
+              <strong>--text</strong>
+              <span>#f5f0e8</span>
+              <p>深色正文</p>
+            </div>
+          </li>
+          <li class="ds-swatch">
+            <span class="ds-swatch-chip" style="background: #c7bdb1" aria-hidden="true"></span>
+            <div class="ds-swatch-body">
+              <strong>--muted</strong>
+              <span>#c7bdb1</span>
+              <p>深色次要文本</p>
+            </div>
+          </li>
+          <li class="ds-swatch">
+            <span class="ds-swatch-chip" style="background: #ef4444" aria-hidden="true"></span>
+            <div class="ds-swatch-body">
+              <strong>--accent</strong>
+              <span>#ef4444</span>
+              <p>深色强调色</p>
+            </div>
+          </li>
+          <li class="ds-swatch">
+            <span class="ds-swatch-chip" style="background: #1c1917" aria-hidden="true"></span>
+            <div class="ds-swatch-body">
+              <strong>--accent-text</strong>
+              <span>#1c1917</span>
+              <p>深色主按钮文字</p>
+            </div>
+          </li>
+          <li class="ds-swatch">
+            <span class="ds-swatch-chip" style="background: #3a332d" aria-hidden="true"></span>
+            <div class="ds-swatch-body">
+              <strong>--border</strong>
+              <span>#3a332d</span>
+              <p>深色边框与分隔线</p>
+            </div>
+          </li>
+        </ul>
+
+        <h3 class="ds-group-title">规则内直接声明的颜色（非自定义属性）</h3>
+        <ul class="ds-swatch-grid" aria-label="状态文字颜色">
+          <li class="ds-swatch">
+            <span class="ds-swatch-chip" style="background: #15803d" aria-hidden="true"></span>
+            <div class="ds-swatch-body">
+              <strong>.exercise-status.correct</strong>
+              <span>#15803d</span>
+              <p>浅色主题答案正确状态</p>
+            </div>
+          </li>
+          <li class="ds-swatch">
+            <span class="ds-swatch-chip" style="background: #4ade80" aria-hidden="true"></span>
+            <div class="ds-swatch-body">
+              <strong>.exercise-status.correct</strong>
+              <span>#4ade80</span>
+              <p>深色主题答案正确状态</p>
+            </div>
+          </li>
+        </ul>
+
+        <h3 class="ds-group-title">深色主题组件预览</h3>
+        <div class="ds-dark-preview" role="group" aria-label="深色主题卡片预览">
+          <p class="muted card-meta">深色令牌局部替换 · 认读卡片</p>
+          <div class="card review-card">
+            <p class="muted card-meta">认读 · 1 / 12</p>
+            <div class="prompt hanzi">在</div>
+            <p class="muted help-hint">帮助提示与次要文本</p>
+            <div class="card-actions">
+              <button type="button" class="skip-button">跳过</button>
+              <div class="grade-buttons" role="group" aria-label="深色预览评分">
+                <button type="button" class="grade-button">重来</button>
+                <button type="button" class="grade-button">困难</button>
+                <button type="button" class="grade-button good">良好</button>
+                <button type="button" class="grade-button">容易</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="muted card-meta" style="margin-top: 1rem; margin-bottom: 0;">
+          样式文件外发现：BaseLayout.astro 的 theme-color 为 #b91c1c；pages/index.astro 有唯一内联样式
+          <strong>margin: 0.5rem 0 0</strong>；islands/*.ts 仅使用类名，无内联颜色或样式声明。
+        </p>
+      </section>
+
+      <section id="typography" class="ds-section" aria-labelledby="typography-title">
+        <p class="muted card-meta">02 · 令牌</p>
+        <h2 id="typography-title">字体</h2>
+        <p class="muted ds-lead">
+          没有字体自定义属性。全站使用一个系统字体栈，基础字号 100%、行高 1.6。以下为 global.css 中声明的字族与字号角色。
+        </p>
+
+        <div class="card">
+          <p class="specimen-label muted">html font-family（唯一字族）</p>
+          <p class="ds-font-stack">
+            'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Source Han Sans SC',
+            'Microsoft YaHei', system-ui, -apple-system, sans-serif
+          </p>
+          <p class="muted card-meta" style="margin-top: 0.75rem; margin-bottom: 0;">
+            汉字 Aa 123 · 拼音 zài · Español / English
+          </p>
+        </div>
+
+        <h3 class="ds-group-title">字号与行高角色</h3>
+        <ul class="ds-type-list">
+          <li class="ds-type-row">
+            <div class="ds-type-meta"><strong>h1</strong>1.6rem / 1.3 · 浏览器粗体</div>
+            <div class="ds-type-sample"><p class="ds-type-h1">复习预习</p></div>
+          </li>
+          <li class="ds-type-row">
+            <div class="ds-type-meta"><strong>h2</strong>1.2rem / 1.4 · 浏览器粗体</div>
+            <div class="ds-type-sample"><p class="ds-type-h2">今日复习</p></div>
+          </li>
+          <li class="ds-type-row">
+            <div class="ds-type-meta"><strong>.hanzi</strong>clamp(2.75rem, 12vw, 4.5rem) / 1.2 · ls 0.08em · 600</div>
+            <div class="ds-type-sample"><div class="hanzi" style="margin: 0;">在</div></div>
+          </li>
+          <li class="ds-type-row">
+            <div class="ds-type-meta"><strong>.recall-prompt</strong>clamp(1.4rem, 5vw, 2rem) / 1.35</div>
+            <div class="ds-type-sample"><div class="recall-prompt" style="margin: 0;">图书馆</div></div>
+          </li>
+          <li class="ds-type-row">
+            <div class="ds-type-meta"><strong>.exercise-prompt</strong>1.25rem · 头部 1.15rem</div>
+            <div class="ds-type-sample"><p class="exercise-prompt">他在听音乐呢。</p></div>
+          </li>
+          <li class="ds-type-row">
+            <div class="ds-type-meta"><strong>.summary-item strong</strong>1.35rem / 1.2</div>
+            <div class="ds-type-sample"><span class="ds-type-summary">38</span></div>
+          </li>
+          <li class="ds-type-row">
+            <div class="ds-type-meta"><strong>.vocab-hanzi</strong>1.35rem · 600 · ls 0.04em</div>
+            <div class="ds-type-sample"><span class="vocab-hanzi">出来</span></div>
+          </li>
+          <li class="ds-type-row">
+            <div class="ds-type-meta"><strong>body</strong>100% / 1.6</div>
+            <div class="ds-type-sample"><p style="margin: 0;">每天十五分钟，复习和预习汉语课程。</p></div>
+          </li>
+          <li class="ds-type-row">
+            <div class="ds-type-meta"><strong>.card-meta</strong>0.9rem</div>
+            <div class="ds-type-sample"><p class="card-meta" style="margin: 0;">认读 · 1 / 12</p></div>
+          </li>
+          <li class="ds-type-row">
+            <div class="ds-type-meta"><strong>.help-hint</strong>0.85rem</div>
+            <div class="ds-type-sample"><p class="muted help-hint" style="margin: 0;">悬停或长按 1.5 秒，或按住 ? 键查看帮助</p></div>
+          </li>
+          <li class="ds-type-row">
+            <div class="ds-type-meta"><strong>.spot-check</strong>0.8rem · 999px pill</div>
+            <div class="ds-type-sample"><span class="spot-check">未核对</span></div>
+          </li>
+          <li class="ds-type-row">
+            <div class="ds-type-meta"><strong>.exercise-status</strong>1.2rem / 600 · min-height 1.6rem</div>
+            <div class="ds-type-sample">
+              <span class="exercise-status">对</span>
+              <span class="exercise-status wrong">错</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="spacing" class="ds-section" aria-labelledby="spacing-title">
+        <p class="muted card-meta">03 · 令牌</p>
+        <h2 id="spacing-title">间距</h2>
+        <p class="muted ds-lead">
+          没有间距自定义属性。global.css 直接使用 rem：页面留白、卡片内边距、控件间距共享下列 21 个非零步长（另有大量 0 复位）。
+        </p>
+
+        <h3 class="ds-group-title">21 个间距步长</h3>
+        <ul class="ds-space-grid" aria-label="间距步长">
+          <li class="ds-space-item"><span class="ds-space-label">0.1rem</span><span class="ds-space-bar" style="width: 0.1rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">0.15rem</span><span class="ds-space-bar" style="width: 0.15rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">0.25rem</span><span class="ds-space-bar" style="width: 0.25rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">0.3rem</span><span class="ds-space-bar" style="width: 0.3rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">0.35rem</span><span class="ds-space-bar" style="width: 0.35rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">0.4rem</span><span class="ds-space-bar" style="width: 0.4rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">0.45rem</span><span class="ds-space-bar" style="width: 0.45rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">0.5rem</span><span class="ds-space-bar" style="width: 0.5rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">0.6rem</span><span class="ds-space-bar" style="width: 0.6rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">0.65rem</span><span class="ds-space-bar" style="width: 0.65rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">0.7rem</span><span class="ds-space-bar" style="width: 0.7rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">0.75rem</span><span class="ds-space-bar" style="width: 0.75rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">0.8rem</span><span class="ds-space-bar" style="width: 0.8rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">0.9rem</span><span class="ds-space-bar" style="width: 0.9rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">1rem</span><span class="ds-space-bar" style="width: 1rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">1.1rem</span><span class="ds-space-bar" style="width: 1.1rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">1.25rem</span><span class="ds-space-bar" style="width: 1.25rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">1.5rem</span><span class="ds-space-bar" style="width: 1.5rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">2rem</span><span class="ds-space-bar" style="width: 2rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">2.5rem</span><span class="ds-space-bar" style="width: 2.5rem"></span></li>
+          <li class="ds-space-item"><span class="ds-space-label">3rem</span><span class="ds-space-bar" style="width: 3rem"></span></li>
+        </ul>
+
+        <h3 class="ds-group-title">布局、宽度与触控目标</h3>
+        <ul class="ds-rule-list">
+          <li><strong>main</strong><span class="muted">width: min(100%, 40rem) · margin: 0 auto · padding: 1.25rem 1rem 3rem · ≥40rem 时 padding-top: 2.5rem</span></li>
+          <li><strong>触控目标</strong><span class="muted">button / 链接 / 输入 / radio-row / checklist-toggle / sentence-selection / token-button 最小高度 2.75rem；.audio-button.small 最小 2.25rem</span></li>
+          <li><strong>输入宽度</strong><span class="muted">.text-input width: min(100%, 12rem) · .exercise-input width: 100%</span></li>
+          <li><strong>复选输入</strong><span class="muted">.checklist-toggle input 1.25rem × 1.25rem</span></li>
+          <li><strong>网格</strong><span class="muted">.summary 3 列 gap 0.5rem · .grade-buttons 4 列 gap 0.4rem · ≤24rem 时 .grade-buttons 2 列</span></li>
+        </ul>
+      </section>
+
+      <section id="radius" class="ds-section" aria-labelledby="radius-title">
+        <p class="muted card-meta">04 · 令牌</p>
+        <h2 id="radius-title">圆角与边框</h2>
+        <p class="muted ds-lead">
+          没有圆角自定义属性。4 个圆角值共 9 处声明；边框统一 1px solid var(--border)，句子选区用 1px 虚线，聚焦轮廓为 3px solid var(--accent) 加 2px offset。
+        </p>
+
+        <h3 class="ds-group-title">圆角值</h3>
+        <ul class="ds-radius-grid" aria-label="圆角示例">
+          <li class="ds-radius-card">
+            <span class="ds-radius-sample" style="border-radius: 0.5rem" aria-hidden="true"></span>
+            <div><strong>0.5rem</strong><span>.token</span></div>
+          </li>
+          <li class="ds-radius-card">
+            <span class="ds-radius-sample" style="border-radius: 0.6rem" aria-hidden="true"></span>
+            <div><strong>0.6rem</strong><span>button / .summary-item / .text-input / .browse-item / .sentence-selection</span></div>
+          </li>
+          <li class="ds-radius-card">
+            <span class="ds-radius-sample" style="border-radius: 0.75rem" aria-hidden="true"></span>
+            <div><strong>0.75rem</strong><span>.card / .lesson-link</span></div>
+          </li>
+          <li class="ds-radius-card">
+            <span class="ds-radius-sample" style="border-radius: 999px" aria-hidden="true"></span>
+            <div><strong>999px</strong><span>.spot-check</span></div>
+          </li>
+        </ul>
+
+        <h3 class="ds-group-title">边框与焦点</h3>
+        <ul class="ds-rule-list">
+          <li><strong>实线边框</strong><span class="muted">1px solid var(--border)：卡片、链接卡、按钮、输入、摘要项、词块、浏览项、状态 pill</span></li>
+          <li><strong>顶部隔线</strong><span class="muted">.help / .browse-help：border-top: 1px solid var(--border)</span></li>
+          <li><strong>虚线选区</strong><span class="muted">.sentence-selection：border: 1px dashed var(--border)</span></li>
+          <li><strong>强调边框</strong><span class="muted">.lesson-link:hover / button:hover / .token.selected / button.primary / .grade-button.good</span></li>
+          <li><strong>键盘焦点</strong><span class="muted">:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }</span></li>
+        </ul>
+      </section>
+
+      <section id="shadows" class="ds-section" aria-labelledby="shadows-title">
+        <p class="muted card-meta">05 · 令牌</p>
+        <h2 id="shadows-title">阴影</h2>
+        <p class="muted ds-lead">
+          捕获结果：0 个阴影令牌，0 条 box-shadow / text-shadow 声明。层级只由 1px 边框、--surface 与 --bg 的对比以及聚焦轮廓表达。
+        </p>
+        <div class="card">
+          <p class="specimen-label muted">无阴影层级示例</p>
+          <p class="muted" style="margin-bottom: 0;">
+            卡片不悬浮、不使用投影；边界来自 border: 1px solid var(--border) 和 background: var(--surface)。
+          </p>
+        </div>
+      </section>
+
+      <section id="motion" class="ds-section" aria-labelledby="motion-title">
+        <p class="muted card-meta">06 · 令牌</p>
+        <h2 id="motion-title">动效</h2>
+        <p class="muted ds-lead">
+          global.css 中 transition、animation、@keyframes、缓动曲线、stagger 均为 0；也没有 prefers-reduced-motion 媒体查询，因为没有 CSS 动效需要关闭。
+          状态变化是瞬时的。真实“运动”来自 JS 帮助延迟：默认悬停/触摸阈值 1500 ms，范围 300–10000 ms，步进 100 ms；? 键立即显示。
+        </p>
+        <div class="ds-motion-demo">
+          <p class="specimen-label muted">帮助显示时机 · 1500 ms 阈值（示意）</p>
+          <p class="muted help-hint" id="ds-motion-hint" aria-live="polite">将指针悬停在按钮上，或按下并按住 ? 键。</p>
+          <div class="ds-motion-row">
+            <button type="button" class="primary" id="ds-motion-trigger">悬停或长按查看帮助</button>
+            <button type="button" id="ds-motion-skip">跳过等待（立即显示）</button>
+          </div>
+          <div class="ds-meter" aria-hidden="true">
+            <span class="ds-meter-fill" id="ds-meter-fill"></span>
+          </div>
+          <div class="help" id="ds-motion-help" hidden>
+            <p><span class="muted">拼音 </span>zài</p>
+            <p><span class="muted">西语 </span>estar (en medio de), estar + gerundio</p>
+          </div>
+          <p class="muted card-meta" id="ds-reduced-status" style="margin: 0.75rem 0 0;">
+            减少动态效果：检查中…
+          </p>
+        </div>
+      </section>
+
+      <section id="components" class="ds-section" aria-labelledby="components-title">
+        <p class="muted card-meta">07 · 组件规则</p>
+        <h2 id="components-title">核心组件</h2>
+        <p class="muted ds-lead">
+          以下组件直接使用 global.css 的类与规则。真实文案来自第十七课（他在做什么呢）：在 / zài / estar (en medio de), estar + gerundio；
+          组句与练习同样使用该课内容。
+        </p>
+
+        <h3 class="ds-group-title">导航与课程卡片</h3>
+        <div class="ds-grid">
+          <div class="ds-specimen">
+            <p class="specimen-label muted">.home-nav / .back-link</p>
+            <nav class="home-nav" aria-label="应用主导航示例">
+              <a href="#components">课程浏览</a>
+              <a href="#components">设置与进度</a>
+            </nav>
+            <a class="back-link" href="#components">← 返回</a>
+          </div>
+          <div class="ds-specimen">
+            <p class="specimen-label muted">.lesson-link · 第十七课</p>
+            <a class="lesson-link" href="#components" style="margin-top: 0;">
+              <strong>第十七课 他在做什么呢</strong>
+              <span class="muted"> · 词汇 26 · 练习 9 · 卡片 90</span>
+              <p class="muted" style="margin: 0.5rem 0 0;">开始复习 →</p>
+            </a>
+          </div>
+        </div>
+
+        <h3 class="ds-group-title">复习卡片与摘要</h3>
+        <div class="ds-specimen">
+          <p class="specimen-label muted">.summary · 今日复习概览</p>
+          <section class="summary" aria-label="今日复习概览">
+            <div class="summary-item">
+              <span class="muted">剩余</span>
+              <strong>12</strong>
+            </div>
+            <div class="summary-item">
+              <span class="muted">今日到期</span>
+              <strong>5</strong>
+            </div>
+            <div class="summary-item">
+              <span class="muted">已学</span>
+              <strong>38</strong>
+            </div>
+          </section>
+        </div>
+
+        <div class="ds-grid">
+          <div class="ds-specimen">
+            <p class="specimen-label muted">初始状态 · 帮助隐藏，评分禁用</p>
+            <section class="card review-card" aria-label="复习卡片初始状态">
+              <p class="muted card-meta">认读 · 1 / 12</p>
+              <div class="prompt hanzi">在</div>
+              <div class="audio-area">
+                <button type="button" class="audio-button small">▶ 播放</button>
+                <span class="audio-status"></span>
+              </div>
+              <p class="muted help-hint">悬停或长按 1.5 秒，或按住 ? 键查看帮助</p>
+              <div class="help" hidden>
+                <p><span class="muted">拼音 </span>zài</p>
+                <p><span class="muted">西语 </span>estar (en medio de), estar + gerundio</p>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="skip-button">跳过</button>
+                <div class="grade-buttons" role="group" aria-label="评分（初始禁用）">
+                  <button type="button" class="grade-button" disabled>重来</button>
+                  <button type="button" class="grade-button" disabled>困难</button>
+                  <button type="button" class="grade-button good" disabled>良好</button>
+                  <button type="button" class="grade-button" disabled>容易</button>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="ds-specimen">
+            <p class="specimen-label muted">帮助展开 / 已跳过 · 评分可用</p>
+            <section class="card review-card" aria-label="复习卡片帮助展开状态">
+              <p class="muted card-meta">认读 · 1 / 12</p>
+              <div class="prompt hanzi">在</div>
+              <div class="audio-area">
+                <button type="button" class="audio-button small">▶ 播放</button>
+                <span class="audio-status"></span>
+              </div>
+              <div class="help">
+                <p><span class="muted">拼音 </span>zài</p>
+                <p><span class="muted">西语 </span>estar (en medio de), estar + gerundio</p>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="skip-button">已跳过</button>
+                <div class="grade-buttons" role="group" aria-label="评分">
+                  <button type="button" class="grade-button">重来</button>
+                  <button type="button" class="grade-button">困难</button>
+                  <button type="button" class="grade-button good">良好</button>
+                  <button type="button" class="grade-button">容易</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <h3 class="ds-group-title">音频按钮与状态</h3>
+        <div class="ds-grid">
+          <div class="ds-specimen">
+            <p class="specimen-label muted">.audio-area · 可用（小按钮 / 主按钮）</p>
+            <div class="card">
+              <div class="audio-area">
+                <button type="button" class="audio-button small">▶ 播放</button>
+                <span class="audio-status"></span>
+              </div>
+              <div class="audio-area" style="margin-bottom: 0;">
+                <button type="button" class="audio-button primary">▶ 播放音频</button>
+                <span class="audio-status"></span>
+              </div>
+            </div>
+          </div>
+          <div class="ds-specimen">
+            <p class="specimen-label muted">音频不可用 · 按钮禁用 + 状态文本</p>
+            <div class="card">
+              <div class="audio-area" style="margin-bottom: 0;">
+                <button type="button" class="audio-button small" disabled>▶ 播放</button>
+                <span class="audio-status audio-unavailable">音频不可用</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="ds-group-title">词块与组句</h3>
+        <div class="ds-specimen">
+          <p class="specimen-label muted">.token-list / .token / .token.selected</p>
+          <div class="token-list" style="margin-bottom: 1rem;">
+            <span class="token">教</span>
+            <span class="token">阅读</span>
+            <span class="token">林老师</span>
+            <span class="token">和</span>
+            <span class="token">我们</span>
+            <span class="token">听力</span>
+          </div>
+          <section class="card exercise-item" aria-label="组句练习示例">
+            <div class="exercise-item-head">
+              <p class="exercise-prompt">排列词序</p>
+            </div>
+            <p class="muted help-hint">悬停或长按片刻，或按住 ? 键查看答案</p>
+            <div class="sentence-selection" aria-live="polite">
+              <span class="token selected">林老师</span>
+              <span class="token selected">教</span>
+            </div>
+            <div class="token-bank">
+              <button type="button" class="token-button" disabled>教</button>
+              <button type="button" class="token-button">阅读</button>
+              <button type="button" class="token-button" disabled>林老师</button>
+              <button type="button" class="token-button">和</button>
+              <button type="button" class="token-button">我们</button>
+              <button type="button" class="token-button">听力</button>
+            </div>
+            <div class="button-row exercise-controls">
+              <button type="button">撤销</button>
+              <button type="button">清空</button>
+            </div>
+            <input type="text" class="text-input exercise-input" aria-label="或直接输入句子" placeholder="或直接输入句子">
+            <button type="button" class="primary">检查</button>
+            <p class="exercise-status correct" role="status" aria-live="polite">对</p>
+          </section>
+        </div>
+
+        <h3 class="ds-group-title">练习区 ExerciseIsland（节选）</h3>
+        <section class="exercise-island" aria-label="练习区示例">
+          <h4 class="ds-app-h2" style="margin-bottom: 0;">练习</h4>
+          <p class="muted exercise-hint">组句、填空与清单</p>
+
+          <section class="exercise-section" aria-labelledby="ds-ex-fill">
+            <h5 id="ds-ex-fill" class="ds-app-h3">填空 · 6 题</h5>
+            <p class="muted exercise-instruction">给下列动词加上适当的宾语</p>
+            <section class="card exercise-item" aria-label="填空练习示例">
+              <div class="exercise-item-head">
+                <p class="exercise-prompt">复习 ______ ______ ______ ______</p>
+              </div>
+              <input type="text" class="text-input exercise-input" aria-label="答案" placeholder="输入汉字或拼音" value="复习生词">
+              <button type="button" class="primary">检查</button>
+              <p class="exercise-status correct" role="status" aria-live="polite">对</p>
+              <div class="help exercise-help">
+                <p><span class="muted">答案 </span>复习生词</p>
+              </div>
+            </section>
+          </section>
+
+          <section class="exercise-section" aria-labelledby="ds-ex-checklist">
+            <h5 id="ds-ex-checklist" class="ds-app-h3">清单 · 3 题</h5>
+            <p class="muted exercise-instruction">语音</p>
+            <section class="card exercise-item done" aria-label="清单练习已完成示例">
+              <div class="exercise-item-head">
+                <p class="exercise-prompt checklist-prompt">辨音辨调：zěnme / zhème / shíhou / shítou / yīnyuè / Yīngyǔ / shūdiàn / shuǐdiàn / xiànzài / gāngcái / tǐyù / dìlǐ</p>
+                <span class="spot-check">未核对</span>
+              </div>
+              <label class="checklist-toggle">
+                <input type="checkbox" checked>
+                <span>完成</span>
+              </label>
+              <p class="muted help-hint">悬停或长按片刻，或按住 ? 键查看答案</p>
+              <div class="help exercise-help">
+                <p><span class="muted">答案 </span>怎么</p>
+              </div>
+            </section>
+            <section class="card exercise-item" aria-label="清单练习未完成示例">
+              <div class="exercise-item-head">
+                <p class="exercise-prompt checklist-prompt">多音节连读：gōnggòng cèsuǒ / gōnggòng jiāotōng / gōngyòng diànhuà / gōnggòng chǎngsuǒ</p>
+                <span class="spot-check">未核对</span>
+              </div>
+              <label class="checklist-toggle">
+                <input type="checkbox">
+                <span>完成</span>
+              </label>
+              <p class="muted help-hint">悬停或长按片刻，或按住 ? 键查看答案</p>
+              <div class="help exercise-help" hidden>
+                <p><span class="muted">答案 </span>公共厕所</p>
+              </div>
+            </section>
+          </section>
+        </section>
+
+        <h3 class="ds-group-title">按钮状态</h3>
+        <div class="card">
+          <p class="specimen-label muted">默认 / 主按钮 / 禁用 / 评分按钮</p>
+          <div class="button-row" style="margin-top: 0;">
+            <button type="button">导入进度</button>
+            <button type="button" class="primary">保存设置</button>
+            <button type="button" disabled>禁用按钮</button>
+          </div>
+          <div class="grade-buttons" role="group" aria-label="评分按钮示例">
+            <button type="button" class="grade-button">重来</button>
+            <button type="button" class="grade-button">困难</button>
+            <button type="button" class="grade-button good">良好</button>
+            <button type="button" class="grade-button">容易</button>
+          </div>
+        </div>
+
+        <h3 class="ds-group-title">设置与进度</h3>
+        <div class="ds-grid">
+          <div class="ds-specimen">
+            <p class="specimen-label muted">设置表单 · .card.settings-panel</p>
+            <section class="card settings-panel" aria-label="设置表单示例">
+              <form class="settings-form" id="ds-settings-form" novalidate>
+                <fieldset class="settings-fieldset">
+                  <legend>帮助语言</legend>
+                  <label class="radio-row">
+                    <input type="radio" name="ds-language" value="es" checked>
+                    <span>Español（西班牙语）</span>
+                  </label>
+                  <label class="radio-row">
+                    <input type="radio" name="ds-language" value="en">
+                    <span>English（英语）</span>
+                  </label>
+                </fieldset>
+                <label class="field-label" for="ds-hover-threshold">悬停显示帮助的时间（毫秒）</label>
+                <input id="ds-hover-threshold" class="text-input" name="hoverThresholdMs" type="number" inputmode="numeric" min="300" max="10000" step="100" value="1500" aria-describedby="ds-hover-help">
+                <p id="ds-hover-help" class="muted field-help">范围 300–10000 毫秒（默认 1500）。也可以按住 ? 键或长按屏幕查看帮助。</p>
+                <button type="submit" class="primary">保存设置</button>
+                <p id="ds-settings-status" class="muted status-line" role="status" aria-live="polite"></p>
+              </form>
+            </section>
+          </div>
+          <div class="ds-specimen">
+            <p class="specimen-label muted">进度数据 · .card.settings-panel</p>
+            <section class="card settings-panel" aria-label="进度数据示例">
+              <p class="muted">
+                进度只保存在这台设备的浏览器里。导出 JSON 文件备份；换设备或清除浏览器数据后，可以再导入。
+              </p>
+              <div class="button-row">
+                <button id="ds-export-progress" type="button" class="primary">导出进度</button>
+                <button id="ds-import-progress" type="button">导入进度</button>
+              </div>
+              <p id="ds-progress-status" class="muted status-line" role="status" aria-live="polite"></p>
+            </section>
+
+            <p class="specimen-label muted" style="margin-top: 1rem;">状态文本</p>
+            <div class="card">
+              <p class="exercise-status correct" style="margin-bottom: 0.5rem;">对</p>
+              <p class="exercise-status wrong" style="margin-bottom: 0.75rem;">错</p>
+              <p class="muted status-line" style="margin-bottom: 0.5rem;">已保存：帮助语言 Español，悬停 1500 毫秒</p>
+              <p class="status-line error-text">悬停时间需在 300 到 10000 毫秒之间</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="ds-group-title">课程浏览</h3>
+        <div class="ds-specimen">
+          <p class="specimen-label muted">.lesson-browse · 生词与语言点（节选）</p>
+          <div class="lesson-browse">
+            <p class="muted">生词 26 · 语言点 6（示例节选）</p>
+
+            <section class="browse-section" aria-labelledby="ds-vocab-heading">
+              <h4 id="ds-vocab-heading" class="ds-app-h2">生词</h4>
+              <p class="muted browse-hint">悬停或长按片刻，或按住 ? 键查看拼音和释义</p>
+              <ul class="vocab-list">
+                <li class="vocab-item browse-item" tabindex="0">
+                  <span class="vocab-hanzi">在</span>
+                  <div class="browse-help" hidden>
+                    <p><span class="muted">拼音 </span>zài</p>
+                    <p><span class="muted">西语 </span>estar (en medio de), estar + gerundio</p>
+                  </div>
+                </li>
+                <li class="vocab-item browse-item" tabindex="0">
+                  <span class="vocab-hanzi">出来</span>
+                  <div class="browse-help">
+                    <p><span class="muted">拼音 </span>chūlai</p>
+                    <p><span class="muted">西语 </span>salir (de un lugar hacia fuera)</p>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <section class="browse-section" aria-labelledby="ds-language-heading">
+              <h4 id="ds-language-heading" class="ds-app-h2">语言点</h4>
+              <p class="muted browse-hint">悬停或长按片刻，或按住 ? 键查看说明</p>
+              <ul class="language-point-list">
+                <li class="language-point browse-item" tabindex="0">
+                  <span class="language-point-title">语气助词「呢」用在疑问句句尾</span>
+                  <div class="browse-help">
+                    <p><span class="muted">说明 </span>呢 al final de una pregunta suaviza el tono (no pregunta nada nuevo: no es "what about…", acá el tono es de pregunta amable).</p>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <nav class="browse-actions" aria-label="学习操作示例">
+              <a class="lesson-link" href="#components">
+                <strong>开始复习</strong>
+                <span class="muted"> · 进入复习 →</span>
+              </a>
+              <a class="back-link" href="#components">← 返回课程列表</a>
+            </nav>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ds-footer">
+      <p class="muted card-meta">设计系统图板 · 1440 px 目标宽度 · 无外部请求</p>
+      <p class="muted" style="margin-bottom: 0;">
+        来源：apps/web/src/styles/global.css（唯一设计源）。完整令牌表与组件规则见 design/system.md。
+        本页仅使用已捕获的颜色令牌（含两条规则内状态色）与唯一系统字体栈。
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var checkboxes = document.querySelectorAll('.checklist-toggle input[type="checkbox"]');
+      checkboxes.forEach(function (checkbox) {
+        checkbox.addEventListener('change', function () {
+          var item = checkbox.closest('.exercise-item');
+          if (item) item.classList.toggle('done', checkbox.checked);
+        });
+      });
+
+      var form = document.getElementById('ds-settings-form');
+      if (form) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var status = document.getElementById('ds-settings-status');
+          var threshold = document.getElementById('ds-hover-threshold');
+          var selected = form.querySelector('input[name="ds-language"]:checked');
+          var language = selected ? selected.value : '';
+          if (language !== 'es' && language !== 'en') {
+            status.textContent = '帮助语言无效';
+            status.classList.add('error-text');
+            return;
+          }
+          var raw = threshold.value.trim();
+          if (!/^\d+$/.test(raw)) {
+            status.textContent = '请输入整数毫秒';
+            status.classList.add('error-text');
+            threshold.setAttribute('aria-invalid', 'true');
+            threshold.focus();
+            return;
+          }
+          var value = Number(raw);
+          if (!Number.isSafeInteger(value) || value < 300 || value > 10000) {
+            status.textContent = '悬停时间需在 300 到 10000 毫秒之间';
+            status.classList.add('error-text');
+            threshold.setAttribute('aria-invalid', 'true');
+            threshold.focus();
+            return;
+          }
+          threshold.removeAttribute('aria-invalid');
+          status.classList.remove('error-text');
+          status.textContent =
+            '已保存：帮助语言 ' + (language === 'es' ? 'Español' : 'English') +
+            '，悬停 ' + value + ' 毫秒';
+        });
+      }
+
+      var progressStatus = document.getElementById('ds-progress-status');
+      var exportButton = document.getElementById('ds-export-progress');
+      var importButton = document.getElementById('ds-import-progress');
+      if (progressStatus && exportButton) {
+        exportButton.addEventListener('click', function () {
+          progressStatus.classList.remove('error-text');
+          progressStatus.textContent = '示例：导出在应用中会生成 JSON 文件；本图板不下载文件。';
+        });
+      }
+      if (progressStatus && importButton) {
+        importButton.addEventListener('click', function () {
+          progressStatus.classList.remove('error-text');
+          progressStatus.textContent = '示例：导入在应用中会读取 JSON 文件；本图板不读取本地文件。';
+        });
+      }
+
+      var reducedStatus = document.getElementById('ds-reduced-status');
+      var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function updateReduced() {
+        if (!reducedStatus) return;
+        reducedStatus.textContent = motionQuery.matches
+          ? '减少动态效果：已启用（示意进度条不播放动画，帮助延迟仍为 1500 ms）'
+          : '减少动态效果：未启用（示意进度条以 1500 ms 线性显示等待进度）';
+      }
+      updateReduced();
+      if (motionQuery.addEventListener) {
+        motionQuery.addEventListener('change', updateReduced);
+      } else if (motionQuery.addListener) {
+        motionQuery.addListener(updateReduced);
+      }
+
+      var trigger = document.getElementById('ds-motion-trigger');
+      var skipButton = document.getElementById('ds-motion-skip');
+      var motionHelp = document.getElementById('ds-motion-help');
+      var meterFill = document.getElementById('ds-meter-fill');
+      var hint = document.getElementById('ds-motion-hint');
+      var timer = null;
+
+      function clearTimer() {
+        if (timer !== null) {
+          window.clearTimeout(timer);
+          timer = null;
+        }
+      }
+
+      function hideHelp() {
+        clearTimer();
+        if (motionHelp) motionHelp.hidden = true;
+        if (meterFill) {
+          meterFill.classList.remove('is-waiting');
+          meterFill.classList.remove('is-full');
+        }
+        if (hint) hint.textContent = '将指针悬停在按钮上，或按下并按住 ? 键。';
+      }
+
+      function showHelp(immediate) {
+        clearTimer();
+        if (meterFill) {
+          meterFill.classList.remove('is-waiting');
+          meterFill.classList.add('is-full');
+        }
+        if (motionHelp) motionHelp.hidden = false;
+        if (hint) {
+          hint.textContent = immediate
+            ? '帮助已立即显示（? 键或跳过等待）。'
+            : '等待 1500 ms 后帮助显示。';
+        }
+      }
+
+      function startWait() {
+        if (!motionHelp) return;
+        clearTimer();
+        motionHelp.hidden = true;
+        if (meterFill) {
+          meterFill.classList.remove('is-full');
+          meterFill.classList.remove('is-waiting');
+          void meterFill.offsetWidth;
+          meterFill.classList.add('is-waiting');
+        }
+        if (hint) hint.textContent = '等待中… 1500 ms';
+        timer = window.setTimeout(function () {
+          showHelp(false);
+        }, 1500);
+      }
+
+      if (trigger && motionHelp) {
+        trigger.addEventListener('pointerenter', function (event) {
+          if (event.pointerType === 'touch') return;
+          startWait();
+        });
+        trigger.addEventListener('pointerleave', function (event) {
+          if (event.pointerType === 'touch') return;
+          hideHelp();
+        });
+        trigger.addEventListener('pointerdown', function (event) {
+          if (event.pointerType !== 'touch') return;
+          startWait();
+        });
+        trigger.addEventListener('pointerup', function (event) {
+          if (event.pointerType !== 'touch') return;
+          hideHelp();
+        });
+        trigger.addEventListener('pointercancel', function (event) {
+          if (event.pointerType !== 'touch') return;
+          hideHelp();
+        });
+      }
+
+      if (skipButton) {
+        skipButton.addEventListener('click', function () {
+          showHelp(true);
+        });
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key !== '?') return;
+        var target = event.target;
+        if (
+          target instanceof HTMLElement &&
+          (target.tagName === 'INPUT' ||
+            target.tagName === 'TEXTAREA' ||
+            target.tagName === 'SELECT' ||
+            target.isContentEditable)
+        ) {
+          return;
+        }
+        event.preventDefault();
+        showHelp(true);
+      });
+
+      document.addEventListener('keyup', function (event) {
+        if (event.key !== '?') return;
+        hideHelp();
+      });
+    })();
+  </script>
+</body>
+</html>
