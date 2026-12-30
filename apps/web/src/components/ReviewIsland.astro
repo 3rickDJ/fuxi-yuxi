@@ -5,44 +5,147 @@
 ---
 
 <section class="review-island" id="review-island">
-  <section class="summary" aria-label="今日复习概览">
-    <div class="summary-item">
-      <span class="muted">剩余</span>
-      <strong id="summary-remaining">0</strong>
-    </div>
-    <div class="summary-item">
-      <span class="muted">今日到期</span>
-      <strong id="summary-due-today">0</strong>
-    </div>
-    <div class="summary-item">
-      <span class="muted">已学</span>
-      <strong id="summary-learned">0</strong>
-    </div>
-  </section>
-
-  <p id="review-status" class="muted" role="status"></p>
-
-  <section id="card-panel" class="card review-card" aria-labelledby="card-prompt">
-    <p id="card-meta" class="muted card-meta"></p>
-    <div id="card-prompt" class="prompt" role="heading" aria-level="1"></div>
-    <div id="card-audio" class="audio-area" hidden></div>
-    <p id="help-hint" class="muted help-hint">长按或悬停片刻，或按住 ? 键查看帮助</p>
-    <div id="help-panel" class="help" hidden></div>
-    <div class="card-actions">
-      <button id="skip-button" type="button" class="skip-button">跳过</button>
-      <div class="grade-buttons" role="group" aria-label="评分">
-        <button type="button" class="grade-button" data-grade="again" disabled>重来</button>
-        <button type="button" class="grade-button" data-grade="hard" disabled>困难</button>
-        <button type="button" class="grade-button good" data-grade="good" disabled>良好</button>
-        <button type="button" class="grade-button" data-grade="easy" disabled>容易</button>
+  <header class="rv-top">
+    <div class="head-row">
+      <div>
+        <p class="meta">第 17 课 · 汉语教程 1下</p>
+        <h1>复习</h1>
+      </div>
+      <div class="head-actions">
+        <button
+          id="undo-button"
+          type="button"
+          class="undo-btn"
+          disabled
+          aria-label="撤销上一次评分">↶ 撤销</button>
       </div>
     </div>
-  </section>
+    <div class="count-line" aria-label="复习进度">
+      <span class="meta">进度</span>
+      <strong id="progress-count" class="tabular">0/0</strong>
+      <span class="muted">张卡片</span>
+      <span class="spacer"></span>
+      <span id="progress-meta" class="meta">到期 0 · 已学 0</span>
+    </div>
+  </header>
 
-  <section id="session-done" class="card" hidden>
-    <h2>今日复习完成</h2>
-    <p class="muted">休息一下吧，明天再来。</p>
-  </section>
+  <p id="review-status" class="muted status-line" role="status" aria-live="polite"></p>
+
+  <div class="layout">
+    <div class="rv-main">
+      <section id="card-panel" class="card review-card" aria-labelledby="card-prompt">
+        <div class="card-meta-row">
+          <p id="card-meta" class="meta"></p>
+          <button
+            id="help-button"
+            type="button"
+            class="help-btn"
+            aria-label="打开提示：拼音与意思"
+            aria-haspopup="dialog">?</button>
+        </div>
+
+        <p id="prompt-instruction" class="prompt-instruction"></p>
+        <div id="card-prompt" class="rv-prompt" role="heading" aria-level="1"></div>
+        <div id="card-audio" class="audio-area" hidden></div>
+
+        <div id="attempt-box" class="rv-attempt">
+          <label id="answer-label" class="prompt-instruction" for="answer-input"></label>
+          <input
+            id="answer-input"
+            class="text-input rv-input"
+            type="text"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+          />
+          <div class="rv-attempt-actions">
+            <button id="submit-button" type="button" class="btn primary">提交答案</button>
+            <button id="skip-button" type="button" class="btn">不会，跳过</button>
+          </div>
+        </div>
+
+        <p id="help-hint" class="muted help-hint"></p>
+
+        <section id="answer-panel" class="rv-answer-panel" hidden aria-live="polite">
+          <p id="feedback-status" class="status-line"></p>
+          <p id="answer-ruby" class="answer-ruby" lang="zh-CN"></p>
+          <p id="gloss-line" class="rv-gloss"></p>
+          <div class="rv-lang-toggle" role="group" aria-label="释义语言">
+            <button id="lang-es" type="button" class="btn small" aria-pressed="true">ES 西语</button>
+            <button id="lang-en" type="button" class="btn small" aria-pressed="false">EN 英语</button>
+          </div>
+          <div id="diff-block" class="diff-block" hidden>
+            <p class="diff-label">你的答案与目标对照</p>
+            <div id="diff-tokens" class="diff-tokens"></div>
+            <p id="diff-legend" class="diff-legend"></p>
+          </div>
+          <p id="rule-line" class="rv-rule"></p>
+          <p id="example-line" class="rv-example"></p>
+          <p id="recycle-line" class="muted rv-recycle"></p>
+          <p class="muted rv-calibration">
+            两档（重来 / 良好）是简化默认，不是已证实更准；刚看完答案立即评分容易高估，延迟校准在「进度」。
+          </p>
+        </section>
+
+        <div id="grade-area" class="rv-grade-area" hidden>
+          <p id="grade-hint" class="muted rv-grade-hint">先作答、跳过或看 ? 提示，再评分。</p>
+          <div id="grade-buttons" class="grade-buttons two" role="group" aria-label="评分"></div>
+        </div>
+      </section>
+
+      <section id="session-done" class="card rv-done" hidden aria-live="polite">
+        <div class="card-meta-row">
+          <p class="meta">今日复习</p>
+          <span id="done-count" class="meta tabular"></span>
+        </div>
+        <div class="rv-done-row">
+          <span class="seal">
+            <span class="seal-mark solid" aria-hidden="true">复</span>
+            <span>今日复习完成</span>
+          </span>
+          <div>
+            <h2 id="done-title">今日复习完成</h2>
+            <p class="muted">重来项已排入本轮稍后；良好项按间隔复查。</p>
+          </div>
+        </div>
+        <p class="meta-09">评分是诚实的自我报告；若想校准，去「进度」做延迟自评检查。</p>
+        <div class="rv-attempt-actions rv-done-actions">
+          <a class="btn" href="/progress/">查看进度</a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="margin-note rv-note" aria-label="旁注">
+      <p><strong>先尝试再揭晓。</strong> 先输入或跳过，再看拼音、意思、差异和规则；评分只在揭晓后出现。</p>
+      <p>两档（重来 / 良好）默认、下一间隔标签和撤销都是交互默认，不是已证实的学习增益。</p>
+    </aside>
+  </div>
+
+  <div id="help-sheet-wrap" class="sheet-wrap" hidden>
+    <section
+      id="help-sheet"
+      class="sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="help-title"
+      tabindex="-1">
+      <div class="sheet-head">
+        <h2 id="help-title">提示</h2>
+        <button id="help-close" type="button" class="btn small">关闭</button>
+      </div>
+      <p class="rv-help-line">
+        <strong>汉字</strong> <span id="help-hanzi" lang="zh-CN"></span>
+        · <strong>拼音</strong> <span id="help-pinyin"></span>
+      </p>
+      <div class="rv-lang-toggle" role="group" aria-label="帮助语言">
+        <button id="help-lang-es" type="button" class="btn small" aria-pressed="true">ES 西语</button>
+        <button id="help-lang-en" type="button" class="btn small" aria-pressed="false">EN 英语</button>
+      </div>
+      <p id="help-gloss" lang="es"></p>
+      <p id="help-example" class="rv-help-example"></p>
+      <p id="help-hint-text" class="muted help-hint"></p>
+    </section>
+  </div>
 </section>
 
 <script>

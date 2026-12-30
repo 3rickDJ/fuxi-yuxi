@@ -4,7 +4,144 @@ import ReviewIsland from '../../components/ReviewIsland.astro';
 ---
 
 <BaseLayout title="复习 · 复习预习">
-  <a class="back-link" href="/">← 返回</a>
-  <h1>复习</h1>
   <ReviewIsland />
 </BaseLayout>
+
+<style is:global>
+  .rv-top {
+    padding: 0 0 0.5rem;
+  }
+
+  .rv-main {
+    min-width: 0;
+  }
+
+  .rv-prompt {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .rv-prompt .prompt-hanzi {
+    user-select: none;
+    -webkit-user-select: none;
+    border-radius: 0.6rem;
+    cursor: default;
+  }
+
+  @media (hover: hover) {
+    .rv-prompt .prompt-hanzi {
+      cursor: help;
+    }
+  }
+
+  .rv-prompt .exercise-prompt {
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    line-height: 1.4;
+  }
+
+  .rv-attempt {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .rv-input {
+    width: 100%;
+  }
+
+  .rv-attempt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .rv-answer-panel {
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .rv-gloss {
+    font-size: 1.05rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .rv-lang-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .rv-rule {
+    font-size: 0.9rem;
+    margin: 0 0 0.4rem;
+  }
+
+  .rv-example {
+    font-size: 0.95rem;
+    margin: 0 0 0.4rem;
+  }
+
+  .rv-recycle {
+    font-size: 0.85rem;
+    margin: 0;
+  }
+
+  .rv-calibration {
+    font-size: 0.8rem;
+    margin: 0.6rem 0 0;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .rv-grade-area {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .rv-grade-hint {
+    font-size: 0.85rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .rv-done-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0.75rem 0;
+  }
+
+  .rv-done-actions {
+    margin-top: 0.75rem;
+  }
+
+  .rv-note p {
+    margin: 0 0 0.75rem;
+  }
+
+  .rv-note p:last-child {
+    margin-bottom: 0;
+  }
+
+  .rv-help-line {
+    font-size: 0.95rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .rv-help-example {
+    font-size: 0.95rem;
+    margin: 0 0 0.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rv-prompt,
+    .rv-answer-panel,
+    .rv-grade-area {
+      scroll-behavior: auto;
+    }
+  }
+</style>
