@@ -55,6 +55,6 @@ instead of publishing a site with missing or partial audio.
 The project is deployed at https://fuxi-yuxi-web.vercel.app (live over HTTPS; `/`
 returns 200). Root `vercel.json` holds the install, build and output settings; the
 build command fetches the Lesson 17 and Lesson 18 audio into
-`apps/web/public/audio/` before building `apps/web`. The currently deployed build
-predates `1d4a938`, so it does not yet include the offline audio precache and GET
-probe until the branch is redeployed.
+`apps/web/public/audio/` before building `apps/web`. Production serves the
+`1d4a938` build: `/sw.js` is 4,220 bytes with 8 audio precache entries and
+`/review` references `ReviewIsland.astro_astro_type_script_index_0_lang.DvousNCL.js`.
