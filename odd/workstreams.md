@@ -35,9 +35,9 @@ Board does not repeat feature-doc state; it points to it.
 
 - **Goal:** ship the installable offline Chinese-first PWA and make every unit's change visible to the owner.
 - **Where it lives:** `apps/web/`, `vercel.json`, `docs/prd.md`, `docs/m1-record.md`, `odd/tasks/m1-pwa.md`, `odd/tasks/ui-redesign.md` (T4).
-- **Current state:** M1 closed 7/8 — all `docs/prd.md` §7.3 criteria verified except criterion 6, pending the owner's on-device PWA install; live at `https://fuxi-yuxi-web.vercel.app` (`docs/m1-record.md`). No `apps/web/` change on this branch yet; T4 waits on artboard approval.
-- **Next unit:** owner one-tap install check closes M1 criterion 6; then T4 implements the approved artboards in `apps/web/`.
-- **Gate / decision:** owner confirms physical PWA install; owner approves T3 artboards before T4.
+- **Current state:** M1 closed 8/8 — all `docs/prd.md` §7.3 criteria verified, criterion 6 confirmed on the owner's physical device (PWA installed 2026-12-30); live at `https://fuxi-yuxi-web.vercel.app` (`docs/m1-record.md`). No `apps/web/` change on this branch yet.
+- **Next unit:** T4 implementation of the approved `design/fuxi-redesign` artboards in `apps/web`.
+- **Gate / decision:** owner comments/approval on the T4 result; design approval already given ("ok a T4").
 - **How progress is seen:** commits on `feat/ui-redesign`; checklist and Log in `odd/tasks/m1-pwa.md` and `odd/tasks/ui-redesign.md`; `docs/m1-record.md`; live deploy URL.
 
 ## How to keep this board current

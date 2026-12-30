@@ -200,11 +200,11 @@ are no administrators, teachers or other learners in this version.
       round trip (US-2, US-6).
 - [x] With the network disabled, a full session (review, audio, 组句) completes with
       no lost progress (G4, US-5).
-- [ ] The app is reachable at the D1 deployment target and installs as a PWA on
+- [x] The app is reachable at the D1 deployment target and installs as a PWA on
       mobile. — Verified live at https://fuxi-yuxi-web.vercel.app over HTTPS with
       manifest, 192/512/maskable icons, active service worker and offline precache,
-      and start_url in scope; actual install on a physical mobile device is pending
-      the owner's one-tap step.
+      and start_url in scope; installed on the owner's physical mobile device
+      (owner confirmed 2026-12-30).
 - [x] The JS bundle for the review screen is within the section 11 budget or the
       overage is recorded with its cause.
 - [x] M1 record in the repository names the decisions D1–D8 that affected it and

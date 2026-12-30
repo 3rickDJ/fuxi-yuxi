@@ -1,6 +1,6 @@
 # M1 — Installable Chinese-first review PWA (fuxi-yuxi)
 
-Branch: `feat/m1-pwa` · Status: closed — 7 of 8 §7.3 criteria verified, criterion 6 pending on-device install
+Branch: `feat/m1-pwa` · Status: closed — 8/8 §7.3 criteria verified
 
 fuxi-yuxi M1 is a static Astro PWA that schedules reviews with ts-fsrs.
 
@@ -59,3 +59,5 @@ L5 · Audit findings and fix units: the audit found two gaps after the first imp
 L6 · Verification evidence: `node --test scripts/*.test.mjs` → 44 pass 0 fail; `node scripts/validate-lessons.mjs` → both lessons `valid (0 errors)`; `cd apps/web && npm test` → 57 pass 0 fail; `npm run build` → 6 pages, PWA precache 50 entries (9426.72 KiB), `dist/sw.js` 4,220 bytes. Browser proof on the local build: 24 cards graded, reload fingerprint identical (hash 2269674668), export/import round trip preserved the fingerprint (`导入成功：24 张卡片，24 条复习记录`); offline proof with the preview server stopped (SW precache 46 entries including /audio/17-1..4.mp3 and /audio/18-1..4.mp3, `/audio/17-3.mp3` 200, one more card graded offline, 组句 ex-17-3-item-1 solved with checker 对, `播放音频：17-3.mp3` enabled) on the `1d4a938` build after the `fee2ab2` content-pipeline unit. Live site checks at https://fuxi-yuxi-web.vercel.app: `/`, `/review`, `/lessons/lesson-17`, `/lessons/lesson-18`, `/sw.js` (3,684 bytes, pre-`1d4a938`), `/manifest.webmanifest` and its three icons, and `/audio/17-1.mp3` (1,279,791 bytes) all 200.
 
 L7 · Deploy is done and verified: production at https://fuxi-yuxi-web.vercel.app serves the `1d4a938` build (`/sw.js` 4,220 bytes with 8 audio precache entries; `/review` serves `ReviewIsland.astro_astro_type_script_index_0_lang.DvousNCL.js`). The only remaining open item is criterion 6 — actual PWA install on a physical mobile device has not been observed; all installability inputs are verified live and the install is the owner's one-tap step. Full evidence is recorded in `docs/m1-record.md`.
+
+L8 · Criterion 6 closed (2026-12-30): owner installed the PWA on their phone and confirmed ('ok final'); §7.3 fully ticked; M1 closed 8/8.
