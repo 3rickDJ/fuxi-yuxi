@@ -36,7 +36,12 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+        // Lesson audio is precached so a full session (including audio) works
+        // offline after first load without streaming each mp3 online first.
+        // Mirrored Lesson 17/18 audio is 8 files, 9,355,590 bytes total; the
+        // largest (17-4.mp3) is 2,188,433 bytes, above Workbox's 2 MiB default.
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}', 'audio/*.mp3'],
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true

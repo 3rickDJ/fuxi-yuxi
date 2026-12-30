@@ -11,6 +11,7 @@ import {
   loadHelpSettings,
   type HelpSettings,
 } from '../lib/help-settings.ts';
+import { probeAudio } from '../lib/audio-availability.ts';
 import { summarizeProgress } from '../lib/progress-summary.ts';
 import { createStore, type ProgressStore } from '../lib/store.ts';
 import type { Grade } from '../lib/scheduler.ts';
@@ -327,14 +328,10 @@ function initReview(root: HTMLElement): () => void {
       if (playback) playback.catch(markUnavailable);
     });
 
-    void fetch(url, { method: 'HEAD' })
-      .then((response) => {
-        if (token !== renderToken) return;
-        if (!response.ok) markUnavailable();
-      })
-      .catch(() => {
-        markUnavailable();
-      });
+    void probeAudio(url).then((available) => {
+      if (token !== renderToken) return;
+      if (!available) markUnavailable();
+    });
   }
 
   function renderCard(card: Card): void {
