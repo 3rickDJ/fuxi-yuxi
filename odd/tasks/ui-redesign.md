@@ -23,6 +23,7 @@ T2 · Three direction artboards for the core study loop (review screen), differi
 T3 · Expand the chosen direction to all four screen groups · S2, S3, S5 · gentle-ai-worker · commit: yes
 T4 · Implement the chosen artboards in apps/web (only after the human picks and approves) · S5 · gentle-ai-worker · commit: yes
 T5 · Research digest recorded at docs/design-research.md (evidence→UI mapping, product patterns, PWA feasibility, ergonomics, the three directions) · S1, S3 · gentle-ai-worker · commit: yes
+T6 · Visual references digest recorded at docs/design-references.md (13 real screens with URLs, grouped by direction, what to steal / what to avoid) · S1, S3 · gentle-ai-worker · commit: yes
 
 ## Log
 
@@ -33,3 +34,5 @@ L2 · User scope + criterion answers (verbatim): "Repaso (review), Inicio + nave
 L3 · Design gate: gentle_design list reported no designs in design/, no design/system.md, one design source (apps/web/src/styles/global.css), canvas not running — so the design system sync (T1) runs before any artboard.
 
 L4 · Design research digest (explorer, sources kept in docs/design-research.md): retrieval practice g≈0.50 and immediate corrective feedback (answer + diff + one-line rule + recycle later); interleaving g≈0.40 so sessions mix lessons/tones, not blocked by lesson; default Again/Good grade with next-interval labels and undo (4-button optional); input before output in the same session; separate listening/speaking/reading/writing tracking (input practice barely transfers to speaking); listening via dictation with replay, blurred transcript and peek; speaking via native→record→A/B compare→short rubric self-grade (never label ASR as pronunciation mastery); honest progress (retention, due forecast, front balance, tone map) instead of streak as main metric; on mobile replace hover-help with a visible ? + press/long-press, keep hover as desktop shortcut. Three directions the evidence suggests: 1. Cuatro Frentes, una sesión (home = 听/说/读/写 fronts + a mixed 15-min session weighted to listening/speaking); 2. Estudio de voz sin nota (speaking studio: shadow→record→A/B compare→self-grade, tone minimal pairs); 3. Dificultad honesta (reveal-before-grade 2-button loop, immediate diff+rule feedback, honest progress).
+
+L5 · Slice boundaries so far on feat/ui-redesign: c27fa53 = T5 research digest + this feature document (docs/design-research.md 81 lines, odd/tasks/ui-redesign.md); cabcd95 = T1 design system sync (design/system.md 408 lines + design/system.html 1,929 lines, a capture of global.css tokens and components); T2 three artboards under design/study-loop/ lands next.
